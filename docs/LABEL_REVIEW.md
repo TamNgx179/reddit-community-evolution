@@ -100,26 +100,26 @@ review cases. Do not distribute coordinator material with the reviewer ZIP.
 
 ## Two independent reviewers
 
-### Proposed rubric v1.1 from the coordinator's message
+### Frozen rubric v1.1 from the coordinator's message
 
-The [Vietnamese rubric proposal v1.1](REVIEW-RUBRIC-V1.1.md) records Tâm's
-clarifications supplied by Phúc on 3 November. It remains proposed, not frozen.
-In particular, no graph membership or authored activity can support an
-observed-network dissolve judgment only when the two-month data scope and
-filters are established; missing or unknown observation warrants unresolved.
-Internal packet consistency alone does not establish that observation condition.
-Small groups entering large groups and diffuse memberships require explicit
-continuation evidence before grow/merge/split judgments. Keep AI suggestions and
-actual human decisions separate, disclose assistance and preserve every version.
-Record actual pilot agreement and a freeze date before main annotation.
+The [Vietnamese rubric v1.1](REVIEW-RUBRIC-V1.1.md) records Tâm's
+clarifications supplied by Phúc on 3 November and is frozen as `frozen_v1.1`
+for this review round. In particular, no graph membership or authored activity
+can support an observed-network dissolve judgment unless the two-month data
+scope and filters are established; missing or unknown observation warrants
+`unresolved`. Internal packet consistency alone does not establish that
+observation condition. Small groups entering large groups and diffuse
+memberships require explicit continuation evidence before grow/merge/split
+judgments. Keep AI suggestions and actual reviewer decisions separate, disclose
+assistance and preserve every version.
 
-On 4 November, Phúc selected this v1.1 proposal as the working guidance he
-asks Đăng to use. The [Vietnamese practical guide](PHUC-DANG-CACH-CHAM.md)
-provides a case checklist, label explanations, responsibilities and a draft
-handoff message without publishing case-level recommendations. It changes no
-label definitions or thresholds. Đăng's acknowledgement and a shared post-pilot
-freeze remain unconfirmed; Phúc's selection is not recorded as someone else's
-agreement.
+On 4 November, Tâm confirmed this v1.1 guidance for the independent review
+round. The [Vietnamese practical guide](PHUC-DANG-CACH-CHAM.md) provides a case
+checklist, label explanations, responsibilities and a draft handoff message
+without publishing case-level recommendations. It changes no label definitions
+or thresholds. A reviewer submission still requires its own provenance,
+timestamp and checksum; freezing the rubric does not mean either reviewer has
+submitted a form.
 
 ### Recipient helpers for Phúc
 
@@ -191,6 +191,32 @@ The coordinator records completion timestamps and exposure history, then compare
 Report sampled/annotated/adjudicated counts by hidden sampling stratum, missing submissions, disagreements, unresolved cases and confidence. Compare algorithm labels only after adjudication and include both all-reviewed coverage and the eligible subset; do not discard disagreement to inflate agreement. Distinguish exact rule conformance from independent structural plausibility and from social ground truth. Preserve failed/negative cases. Do not revise thresholds using inspected held-out cases and then call the same cases independent validation.
 
 Current generated status is `prepared_pending_human_annotation`. No human labels, agreement scores or social validation are produced automatically by the tool.
+
+### CSV reviewer agreement helper
+
+For the 31-case CSV handoff, use `scripts/merge_label_review.py` only after both
+reviewers have submitted their locked forms and the coordinator has recorded the
+two SHA-256 values. The command validates exact `case_id` order, reviewer role,
+nonblank labels/confidence/rationale, hashes, and optional tracker-key joins.
+It writes a seven-label confusion table (including `unresolved`), raw
+agreement, Cohen kappa, disagreements and an optional reviewer-vs-tracker table
+without changing the original CSVs.
+
+```powershell
+$env:PYTHONPATH = 'src'
+python scripts/merge_label_review.py `
+  --cases artifacts/review/label-review-20261122-001/reviewer/cases.json `
+  --reviewer-a <locked-reviewer-a.csv> `
+  --reviewer-b <locked-reviewer-b.csv> `
+  --reviewer-a-sha256 <hash-a> `
+  --reviewer-b-sha256 <hash-b> `
+  --answer-key <coordinator-answer-key.json> `
+  --output artifacts/review/label-review-agreement-<run-id>
+```
+
+Do not run this command on blank forms or before the coordinator confirms both
+receipts. AI-assisted forms must retain their provenance and cannot be reported
+as unassisted human agreement.
 
 ## Full-study panels and submitted assessments
 
