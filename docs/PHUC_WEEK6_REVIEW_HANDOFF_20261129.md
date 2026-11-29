@@ -10,6 +10,8 @@
   `unresolved` và đối chiếu tracker.
 - `docs/LABEL_REVIEW.md`: ghi `frozen_v1.1` là rubric áp dụng và thêm lệnh
   ghép CSV.
+- `scripts/generate_phuc_ai_assisted_reviewer_a.py`: tạo bản nháp A bảo thủ từ
+  evidence mù, có provenance và checksum; bản nháp không phải phiếu đã khóa.
 
 ## Cách kiểm tra đã chạy
 
@@ -22,6 +24,18 @@ python -m unittest `
 ```
 
 Kết quả hiện tại: **20/20 PASS**.
+
+## Bản nháp A đã tạo
+
+Bản nháp local nằm ở
+`artifacts/review/phuc-week6-ai-assisted-reviewer-a-20261129-001/` và bản CSV
+tiện mở nằm trong Downloads. Có 31 dòng, gồm 12 `merge` và 19 `unresolved`.
+SHA-256 của CSV là:
+
+`934aa0c9614639da38c365a271deda34d344dfa96f524a899816bf0f7fa7c016`
+
+Đây là **AI-assisted draft**, chưa có human judgment nào được tuyên bố. Phúc
+phải đọc từng dòng, sửa nếu cần và ghi thời điểm gửi thật trước khi khóa.
 
 ## Ranh giới chưa chạy
 
