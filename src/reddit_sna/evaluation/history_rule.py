@@ -166,3 +166,73 @@ def route_features(rows: Iterable[Mapping], *, allow_missing: bool = False) -> l
     if not routes:
         raise HistoryRuleError("no feature rows to route")
     return routes
+
+
+def count_states(routes: Iterable[Mapping]) -> list[dict]:
+    """Case counts per cohort x state x lineage, with zero cells kept explicit."""
+    routes = list(routes)
+    counts = Counter((r["cohort"], r["state"], r["lineage"]) for r in routes)
+    table = []
+    for cohort in sorted({r["cohort"] for r in routes}):
+        total = sum(n for (c, _, _), n in counts.items() if c == cohort)
+        for state in STATES:
+            for lineage in LINEAGES:
+                n = counts[(cohort, state, lineage)]
+                table.append(dict(cohort=cohort, state=state, lineage=lineage,
+                                  route=STATE_ROUTE[state] or "stop", n=n,
+                                  share=round(n / total, 6) if total else 0.0))
+    return table
+
+
+def _check_prediction(row: Mapping) -> None:
+    if str(row.get("y_pred", "")).strip() not in LABELS:
+        raise HistoryRuleError(f"invalid y_pred for {_key_text(row)}")
+    try:
+        probabilities = json.loads(row["probabilities"])
+    except (KeyError, TypeError, ValueError) as error:
+        raise HistoryRuleError(f"unreadable probabilities for {_key_text(row)}") from error
+    if (not isinstance(probabilities, list) or len(probabilities) != len(LABELS)
+            or not all(isinstance(p, (int, float)) and math.isfinite(p) for p in probabilities)):
+        raise HistoryRuleError(f"probabilities must be six finite numbers for {_key_text(row)}")
+
+
+def apply_rule(routes: Iterable[Mapping], predictions: Iterable[Mapping]) -> list[dict]:
+    """Copy each sample/seed row from the routed source model, unchanged.
+
+    Both source models must exist exactly once for every routed key and seed,
+    and no source prediction may lack a routed key. No value is recomputed.
+    """
+    routes = list(routes)
+    routed = {_key(r): r for r in routes}
+    index: dict[tuple, dict] = {}
+    for row in predictions:
+        model = str(row.get("model", "")).strip()
+        if model not in (FULL_MODEL, NO_D_MODEL):
+            continue
+        try:
+            seed = int(str(row.get("seed", "")).strip())
+        except ValueError as error:
+            raise HistoryRuleError(f"invalid seed for {_key_text(row)}") from error
+        key = _key(row)
+        if key not in routed:
+            raise HistoryRuleError(f"{model} prediction has no routed sample: {'|'.join(key)}")
+        if seed not in SEEDS:
+            raise HistoryRuleError(f"unexpected seed {seed}")
+        slot = (key, model, seed)
+        if slot in index:
+            raise HistoryRuleError(f"duplicate prediction: {'|'.join(key)} {model} {seed}")
+        index[slot] = dict(row)
+    output = []
+    for route in routes:
+        if route["state"] == STATE_MISSING:
+            raise HistoryRuleError(f"cannot apply rule with missing gate: {_key_text(route)}")
+        key = _key(route)
+        for seed in SEEDS:
+            for model in (FULL_MODEL, NO_D_MODEL):
+                if (key, model, seed) not in index:
+                    raise HistoryRuleError(f"missing {model} seed {seed} for {'|'.join(key)}")
+            source = index[(key, route["source_model"], seed)]
+            _check_prediction(source)
+            output.append({**source, "model": RULE_MODEL, "prediction_origin": RULE_ORIGIN,
+                           "source_model": route["source_model"], "history_state": route["state"]})
+    return output
