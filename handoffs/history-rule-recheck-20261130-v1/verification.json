@@ -1,0 +1,46 @@
+{
+  "status": "verified",
+  "zip_sha256": "2fb669cad77f9e773db16c7340af3fc8f6f331fb0c5dcbfd07b8cc82557479dd",
+  "zip_bytes": 3072101,
+  "protocol_commit": "579662613bf4c435c9de72e2a4a667df99f020e1",
+  "protocol_sha256": "d951a789bd3e510f1b87968b1d9a852d4e51b2276c9272c5a4f42a2f23d39611",
+  "checksummed_files": 41,
+  "cohorts": {
+    "college-admissions-001": {
+      "samples": 843,
+      "features": 843,
+      "prediction_rows": 7587,
+      "label_status_rows": 1395,
+      "all_nine_model_seed_groups_aligned": true,
+      "class_support": {
+        "split": 6,
+        "dissolve": 781,
+        "shrink": 42,
+        "grow": 6,
+        "merge": 6,
+        "stable": 2
+      },
+      "archive_crc_and_hashes": "pass",
+      "source_reproduction_mismatches": 0,
+      "conditional_rule_executed": false
+    },
+    "hockey-community-001": {
+      "samples": 914,
+      "features": 914,
+      "prediction_rows": 8226,
+      "label_status_rows": 1752,
+      "all_nine_model_seed_groups_aligned": true,
+      "class_support": {
+        "dissolve": 828,
+        "split": 14,
+        "shrink": 31,
+        "grow": 16,
+        "merge": 24,
+        "stable": 1
+      },
+      "archive_crc_and_hashes": "pass",
+      "source_reproduction_mismatches": 0,
+      "conditional_rule_executed": false
+    }
+  }
+}

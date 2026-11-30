@@ -62,3 +62,9 @@ Use the exact same package for Thanh and Trâm. Join by `cohort` plus `reference
 The package must contain evaluation features, operational labels/statuses, resolved sample keys, archived full LR/HGB predictions, supplemental no-D predictions, pre-2017 development samples, source manifests, freeze records, a manifest and SHA-256 checksums. It must exclude raw users, review-case evidence, the 31-case tracker answer key and all reviewer submissions. The answer key remains under coordinator control until both real submissions have been locked.
 
 Thanh returns rule predictions and a protocol-hash acknowledgement. Trâm uses the same sealed keys for baseline comparisons. The new rule must not be described as validated before those results exist.
+
+## Prepared input delivery
+
+The protocol was committed at `579662613bf4c435c9de72e2a4a667df99f020e1` before the supplemental fits. The shared [input handoff](../handoffs/history-rule-recheck-20261130-v1/README.md) now contains a 3,072,101-byte ZIP, a manifest, external SHA-256 checksums and an independent verification record. Download the [ZIP](../handoffs/history-rule-recheck-20261130-v1/history-rule-recheck-20261130-v1.zip) and [checksums](../handoffs/history-rule-recheck-20261130-v1/SHA256SUMS.txt) together.
+
+All 10,542 archived full LR/HGB predictions reproduced with zero prediction mismatches. The package contains 15,813 aligned prediction rows across three models, three seeds and 1,757 evaluation cases. Supplemental no-D fits use only archived development labels before January 2017. The conditional-rule execution and Thanh's protocol acknowledgement are still separate next actions, not claimed as completed by preparing these inputs.
