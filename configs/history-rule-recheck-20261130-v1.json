@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "protocol_id": "history-rule-recheck-20261130-v1",
+  "created_utc": "2026-11-30T05:36:37.997213+00:00",
+  "title": "Retrospective recheck on already observed cohorts",
+  "base_commit": "bafeab2a204cc56db161ed0b8d4fb5b107d9392c",
+  "scope": "Preparation and supplemental fixed no-D baseline only. Conditional-rule execution belongs to Thanh after receipt and acknowledgement.",
+  "exposure": {
+    "status": "retrospective_already_observed",
+    "development_context": "Week 4-5 error and history-stratum analysis motivated the history gate. Exact week labels are administrative, not timestamps proving preregistration.",
+    "original_results_used": "2018-01..2018-09, 1269 samples: full minus no-D +0.0569 with activity history, -0.0053 without. Conditional replay on the same exposed sample was already inspected.",
+    "political_results_seen": "2018-01..2018-09, 286 samples: conditional replay versus full LR -0.0016666 and versus HGB +0.017325, intervals contained zero.",
+    "selected_cohorts_already_seen": "LR/HGB evaluated on 2017-01..2018-09: college delta +0.0095, hockey delta +0.0106. These are not new untouched cohorts.",
+    "remote_or_teammate_candidate_runs": "Unknown. A new coordinator lock does not establish that other team members have not run the rule.",
+    "evidence_files": {
+      "reports/tables/sna-feedback-20261111/history_conditional_seed42.csv": "e4d6c215d8b26ccf6475b80954322252b6b997cfaeef5dc98cee1ee5ec7c2081",
+      "reports/tables/sna-feedback-20261111/history_conditional_intervals.csv": "92c4ae1d58ad58c0b40e35d27769fc6744814516056f7553d7b090dfbd66d3d0",
+      "reports/tables/sna-feedback-20261111/history_interaction_sensitivity.csv": "c62eedb828adb5cd7bd94870465677d075c63adae745bfbea97bda2d7dd8492d",
+      "reports/tables/sna-feedback-20261111/external_history_replication_protocol.json": "28044bac8635edb3fae11cb4e4e69d6aec28d08a7a7cff54b3d42072e6bb7437",
+      "reports/tables/sna-feedback-20261111/external_history_replication_results.json": "fc11a80e3107ce5e99590462984a5b7f71483121b13c3f13de3830791efe79dd",
+      "reports/tables/sna-feedback-20261111/lr_hgb_cross_cohort_intervals.csv": "cc702878811a227e7bc1adafe8bf1b121a914dd8b191f121c72ccf2ab83dff62"
+    }
+  },
+  "cohorts": {
+    "college-admissions-001": {
+      "corpora": [
+        "Cornell",
+        "ApplyingToCollege"
+      ],
+      "label_month_start": "2017-01",
+      "label_month_end_inclusive": "2018-09",
+      "feature_month_start": "2016-12",
+      "feature_month_end_inclusive": "2018-08",
+      "n_samples": 843,
+      "n_training": 564,
+      "months": [
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09",
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03",
+        "2018-04",
+        "2018-05",
+        "2018-06",
+        "2018-07",
+        "2018-08",
+        "2018-09"
+      ],
+      "class_support": {
+        "split": 6,
+        "dissolve": 781,
+        "shrink": 42,
+        "grow": 6,
+        "merge": 6,
+        "stable": 2
+      },
+      "reference_ids": [
+        "prospective-ideological-v1:a3706b412806cd2fc59bcbb10880b648cfe9151d7977b87cd8265ac1c53c1340"
+      ],
+      "label_reference_ids": [
+        "2af0f3c9944944ef9b334f8ea1be1f5533e07bb6ab2e7753f68297519d503e47"
+      ],
+      "history_gate_counts": {
+        "0": 578,
+        "1": 265
+      },
+      "saved_prediction_models": {
+        "hier_lr_dynamic": 2529,
+        "hier_hgb_dynamic": 2529
+      },
+      "missing_saved_prediction_model": "A_no_dynamics_matched",
+      "source_files": {
+        "artifacts/prospective/college-admissions-001/protocol.json": "a3706b412806cd2fc59bcbb10880b648cfe9151d7977b87cd8265ac1c53c1340",
+        "artifacts/prospective/college-admissions-001/freeze.json": "7b7a73719fc54e87e02a0a922523c1440338e61be59a9fb94d1291826943bbcb",
+        "artifacts/prospective/college-admissions-001/stages/development-samples/attempt-001/samples.csv": "fd4b61e3d4481900f32b5484660022eea058d7b09a46ee1b337b4583c08f8d72",
+        "artifacts/prospective/college-admissions-001/stages/development-samples/attempt-001/complete.json": "ec972a993cd781ad3782762f24b28249f4125cbf3535fad4ed7355e90be1c6ab",
+        "artifacts/prospective/college-admissions-001/stages/evaluation-samples/attempt-001/samples.csv": "8b5a530512f0e888021e7fd3eb76e2dd9916bfa451ecb22d4958f8444246d997",
+        "artifacts/prospective/college-admissions-001/stages/evaluation-samples/attempt-001/features.csv": "704b480f178cdf694a68fa8ea36827a1572732233ce3221d8268cb92cb7bcdca",
+        "artifacts/prospective/college-admissions-001/stages/evaluation-samples/attempt-001/labels.csv": "3d2a209dc6e28a8d36c1832eb56cfb552ec32bcf20d087425f1b5d7447dd6279",
+        "artifacts/prospective/college-admissions-001/stages/evaluation-samples/attempt-001/complete.json": "404f38704744e8a27a92e7d801f82c8f213e86b501d430dd098ce98cb70fc7e3",
+        "artifacts/prospective/college-admissions-001/stages/evaluation/attempt-001/predictions.csv": "fa85ade337b36d5907149fbc2a58dc9f8d922a9e1714e13eb041920c24b5ee80",
+        "artifacts/prospective/college-admissions-001/stages/evaluation/attempt-001/complete.json": "85f42e9cba74d3424b272c975a2658b356de0a1b036dc4addff5b73ec04cb386",
+        "artifacts/prospective/college-admissions-001/stages/selection/attempt-001/selection.json": "da510657bb5a8b6ef32c882d34db32a9a0a405573a7255640f285db8d2e4515d",
+        "artifacts/prospective/college-admissions-001/stages/selection/attempt-001/complete.json": "9efca342f5a288719f597ea30951fac6248afcd0341f6d0448ae92ad217a49d8"
+      }
+    },
+    "hockey-community-001": {
+      "corpora": [
+        "hockey",
+        "hockeyplayers"
+      ],
+      "label_month_start": "2017-01",
+      "label_month_end_inclusive": "2018-09",
+      "feature_month_start": "2016-12",
+      "feature_month_end_inclusive": "2018-08",
+      "n_samples": 914,
+      "n_training": 674,
+      "months": [
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09",
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03",
+        "2018-04",
+        "2018-05",
+        "2018-06",
+        "2018-07",
+        "2018-08",
+        "2018-09"
+      ],
+      "class_support": {
+        "dissolve": 828,
+        "split": 14,
+        "shrink": 31,
+        "grow": 16,
+        "merge": 24,
+        "stable": 1
+      },
+      "reference_ids": [
+        "prospective-ideological-v1:489310f897b7807f8ae97e01adf9482bb2fa15e1b0738ea45af5b4db04dfcb5a"
+      ],
+      "label_reference_ids": [
+        "4efc77b841ed57f50687e4ee28321b3538d57ce63cf25bc6e784285c94afff44"
+      ],
+      "history_gate_counts": {
+        "0": 608,
+        "1": 306
+      },
+      "saved_prediction_models": {
+        "hier_lr_dynamic": 2742,
+        "hier_hgb_dynamic": 2742
+      },
+      "missing_saved_prediction_model": "A_no_dynamics_matched",
+      "source_files": {
+        "artifacts/prospective/hockey-community-001/protocol.json": "489310f897b7807f8ae97e01adf9482bb2fa15e1b0738ea45af5b4db04dfcb5a",
+        "artifacts/prospective/hockey-community-001/freeze.json": "332c4dea973b8b2f2a54aacf344a39e9eca96a97a62de59e055232ee2757280a",
+        "artifacts/prospective/hockey-community-001/stages/development-samples/attempt-001/samples.csv": "ac793848b42cbb2978799484e2b16e5475de21db6d863ade050c6f5a3e662fb5",
+        "artifacts/prospective/hockey-community-001/stages/development-samples/attempt-001/complete.json": "6e96d1deb4e461094d09f6bc390a215e2eb0285495248f7067a2679cc90c6c25",
+        "artifacts/prospective/hockey-community-001/stages/evaluation-samples/attempt-001/samples.csv": "c9df5fe8812b26a43ae8107771f4bad9ceb424610bc167c84385ffa3f9a970f1",
+        "artifacts/prospective/hockey-community-001/stages/evaluation-samples/attempt-001/features.csv": "2b6ee8b6a2d1744845e35414617018dff3df43e43a813a7179f719299127f686",
+        "artifacts/prospective/hockey-community-001/stages/evaluation-samples/attempt-001/labels.csv": "25863a0b95f77d9d89723892ec5512b6373669cdd484d9b72b1d09e240a630d7",
+        "artifacts/prospective/hockey-community-001/stages/evaluation-samples/attempt-001/complete.json": "ec7f423ffae2be7e473d31bf195d23b81a90a9b9b0d52d226612973f0853fe98",
+        "artifacts/prospective/hockey-community-001/stages/evaluation/attempt-001/predictions.csv": "dcd84be4b9a7eb214b4ff175106ad2476b538e7ce70f21ef146b8c9d19cba134",
+        "artifacts/prospective/hockey-community-001/stages/evaluation/attempt-001/complete.json": "122b75f4729f0cb315c355b608cf47e9a03fc918cd04d0d760ffb427a82aac58",
+        "artifacts/prospective/hockey-community-001/stages/selection/attempt-001/selection.json": "4c8b64611a1ab80c6bbf73973ec546d9258406c384d0ccff5d048dc0433e9e65",
+        "artifacts/prospective/hockey-community-001/stages/selection/attempt-001/complete.json": "c9bfffa8f7a0fa1072fbfdbc62d3590b7052b8fddb4f6741c781f643a49f6a84"
+      }
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "sample_key": [
+    "reference_id",
+    "feature_month",
+    "community_id",
+    "label_month",
+    "label_reference_id"
+  ],
+  "labels": [
+    "stable",
+    "grow",
+    "shrink",
+    "merge",
+    "split",
+    "dissolve"
+  ],
+  "history_gate": {
+    "field": "context_history_missing",
+    "allowed_values": [
+      0,
+      1
+    ],
+    "history_available": "context_history_missing == 0",
+    "operational_definition": "For the fixed member set C_t, at least one authored record in month t AND at least one authored record in month t-1. Records are observed at or before t.",
+    "not_equivalent_to": [
+      "accepted GED predecessor",
+      "history_missing == 0",
+      "previous_reply_missing == 0",
+      "complete observation of every member",
+      "nonzero internal reply history"
+    ],
+    "missing_invalid_policy": "Stop on absent, null, nonbinary or duplicate gate values. Do not convert missing data into observed zero.",
+    "acknowledgement": "Code-grounded definition frozen by this protocol. Thanh must acknowledge the protocol hash before executing the new rule. No joint acknowledgement is invented."
+  },
+  "rule": {
+    "name": "history_conditional_lr_v1",
+    "when_available": "Copy the full six-probability vector and prediction from hier_lr_dynamic for the same sample and seed.",
+    "otherwise": "Copy the full six-probability vector and prediction from A_no_dynamics_matched for the same sample and seed.",
+    "refit": false,
+    "tuning": false,
+    "post_result_rule_changes": false
+  },
+  "models": {
+    "full": {
+      "kind": "activity",
+      "hierarchical": true,
+      "settings": {
+        "estimator": "lr",
+        "C": 1.0,
+        "class_weight": "balanced",
+        "transform": "standard"
+      },
+      "fields": [
+        "size",
+        "internal_edges",
+        "internal_weight",
+        "boundary_weight",
+        "density",
+        "community_age",
+        "history_missing",
+        "predecessor_count",
+        "past_growth",
+        "past_retention",
+        "inflow_fraction",
+        "outflow_fraction",
+        "lag_size",
+        "lag_density",
+        "lag_internal_weight",
+        "lag_missing",
+        "subreddit_entropy",
+        "thread_activity",
+        "active_member_fraction",
+        "co_thread_external_exposure",
+        "records_per_member_log",
+        "active_day_fraction",
+        "recent_record_fraction",
+        "top_member_fraction",
+        "internal_reply_fraction",
+        "weighted_reciprocity",
+        "activity_missing",
+        "reply_missing",
+        "returning_member_fraction",
+        "past_active_month_fraction",
+        "record_log_growth",
+        "reply_log_growth",
+        "repeated_dyad_fraction",
+        "context_drift_js",
+        "past_window_fraction",
+        "context_history_missing",
+        "previous_reply_missing"
+      ]
+    },
+    "no_D": {
+      "kind": "activity",
+      "hierarchical": true,
+      "settings": {
+        "estimator": "lr",
+        "C": 1.0,
+        "class_weight": "balanced",
+        "transform": "standard"
+      },
+      "fields": [
+        "size",
+        "internal_edges",
+        "internal_weight",
+        "boundary_weight",
+        "density",
+        "community_age",
+        "history_missing",
+        "predecessor_count",
+        "past_growth",
+        "past_retention",
+        "inflow_fraction",
+        "outflow_fraction",
+        "lag_size",
+        "lag_density",
+        "lag_internal_weight",
+        "lag_missing",
+        "subreddit_entropy",
+        "thread_activity",
+        "active_member_fraction",
+        "co_thread_external_exposure",
+        "records_per_member_log",
+        "active_day_fraction",
+        "recent_record_fraction",
+        "top_member_fraction",
+        "internal_reply_fraction",
+        "weighted_reciprocity",
+        "activity_missing",
+        "reply_missing"
+      ]
+    },
+    "hgb": {
+      "kind": "activity",
+      "hierarchical": true,
+      "settings": {
+        "estimator": "hgb",
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced"
+      },
+      "fields": [
+        "size",
+        "internal_edges",
+        "internal_weight",
+        "boundary_weight",
+        "density",
+        "community_age",
+        "history_missing",
+        "predecessor_count",
+        "past_growth",
+        "past_retention",
+        "inflow_fraction",
+        "outflow_fraction",
+        "lag_size",
+        "lag_density",
+        "lag_internal_weight",
+        "lag_missing",
+        "subreddit_entropy",
+        "thread_activity",
+        "active_member_fraction",
+        "co_thread_external_exposure",
+        "records_per_member_log",
+        "active_day_fraction",
+        "recent_record_fraction",
+        "top_member_fraction",
+        "internal_reply_fraction",
+        "weighted_reciprocity",
+        "activity_missing",
+        "reply_missing",
+        "returning_member_fraction",
+        "past_active_month_fraction",
+        "record_log_growth",
+        "reply_log_growth",
+        "repeated_dyad_fraction",
+        "context_drift_js",
+        "past_window_fraction",
+        "context_history_missing",
+        "previous_reply_missing"
+      ]
+    }
+  },
+  "supplemental_no_D": {
+    "reason": "No archived no-D predictions exist in either selected cohort evaluation directory.",
+    "action": "After protocol commit, fit the fixed hierarchical LR on the archived development samples with label_month < 2017-01, removing exactly nine D fields. No validation search, threshold fitting or final-score selection.",
+    "origin": "new supplemental baseline predictions, not historical frozen predictions",
+    "reproduction_gate": "Refit fixed full LR and HGB and require zero y_pred mismatches against archived predictions for every key and seed before packaging supplemental no-D.",
+    "no_new_rule_run": true
+  },
+  "evaluation": {
+    "primary_metric": "Mean across seeds of six-class Macro-F1 computed on all cases, not mean monthly F1. Absent class F1=0.",
+    "comparisons": [
+      "history_conditional_lr_v1 minus hier_lr_dynamic",
+      "history_conditional_lr_v1 minus hier_hgb_dynamic"
+    ],
+    "bootstrap": {
+      "draws": 2000,
+      "block_length_months": 3,
+      "seed": 2026,
+      "algorithm": "Contiguous non-circular moving month blocks, start uniformly 0..M-3 inclusive, ceil(M/3) blocks, concatenate and truncate to M months. Same sampled months for all models and seeds. Compute six-class F1 per seed from summed confusions, then average seed scores.",
+      "interval": "2.5th and 97.5th percentile of paired deltas",
+      "multiplicity": "Descriptive unadjusted intervals for four prespecified cohort/comparator contrasts. No independent replication or multiplicity-controlled general superiority claim."
+    },
+    "dissolve_false_alarm": "Count(y_true == dissolve and y_pred != dissolve). Not the reverse error.",
+    "decision": "For each cohort AND each comparator, CI95 lower > 0 AND dissolve false-alarm count does not exceed comparator for every seed. Mark unavailable if inputs or CI unavailable. Report all four outcomes, overall pass only if all four pass.",
+    "diagnostics": [
+      "Macro-F1 per seed",
+      "class support and F1/recall",
+      "grow and merge correct counts",
+      "grow/merge predicted dissolve",
+      "dissolve false alarms per seed",
+      "month-level errors",
+      "gate strata sizes"
+    ],
+    "exclusions": "Only pre-existing resolved evaluation keys. Unresolved and terminal censored remain in labels/status, outside six-class scoring. No dropping difficult months, classes or failed seeds."
+  },
+  "source_code_sha256": {
+    "features/activity.py": "9c56574bf69de7895a80a52ac89079f527c2682672e4dc97a0647050e03ce43d",
+    "models/activity_forecast.py": "31f157b868f10d7f6cbafcbf8d7bbf975db9ed9beb8af312988ffd08ae5efe07",
+    "evaluation/locked_metrics.py": "28be7fb6a8de811cbeb3c9e257d583964bd5b26376d4d3b1c705df4dbfdec86c",
+    "evaluation/temporal_protocol.py": "91ec898751d197a3962a64a68bad3e858fbdafeae9042b1d3064c93b5f30d53a"
+  },
+  "handoff": {
+    "recipients": [
+      "Thanh",
+      "Tram"
+    ],
+    "same_input_bytes": true,
+    "blind_review_keys_included": false,
+    "raw_user_ids_included": false,
+    "reviewer_annotations_included": false,
+    "coordinator_tracker_answers": "Remain separate. Never attach the 31-case answer key to this modelling handoff or any reviewer package."
+  }
+}
