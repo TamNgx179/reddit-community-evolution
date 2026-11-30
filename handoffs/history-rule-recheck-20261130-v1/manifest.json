@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "package_id": "history-rule-recheck-20261130-v1",
+  "protocol_commit": "579662613bf4c435c9de72e2a4a667df99f020e1",
+  "protocol_sha256": "d951a789bd3e510f1b87968b1d9a852d4e51b2276c9272c5a4f42a2f23d39611",
+  "cohorts": {
+    "college-admissions-001": {
+      "cases": 843,
+      "months": 21,
+      "training_cases": 564,
+      "predicted_rows": 7587,
+      "model_seed_count": 9,
+      "reproduction_mismatches": 0,
+      "supplemental_no_D": true,
+      "conditional_rule_executed": false,
+      "history_gate": {
+        "0": 578,
+        "1": 265
+      }
+    },
+    "hockey-community-001": {
+      "cases": 914,
+      "months": 21,
+      "training_cases": 674,
+      "predicted_rows": 8226,
+      "model_seed_count": 9,
+      "reproduction_mismatches": 0,
+      "supplemental_no_D": true,
+      "conditional_rule_executed": false,
+      "history_gate": {
+        "0": 608,
+        "1": 306
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "college-admissions-001/development_samples.csv",
+      "bytes": 275614,
+      "sha256": "131943fe990aa6b1c3f588dde16aa4edd933b52fe5d0f957844038a6e2c8aeae",
+      "rows": 564
+    },
+    {
+      "path": "college-admissions-001/features.csv",
+      "bytes": 401204,
+      "sha256": "d0f313b780565862ca8d76f209971186a74da41d3d3a438e92eed97f09e98b69",
+      "rows": 843
+    },
+    {
+      "path": "college-admissions-001/labels_status.csv",
+      "bytes": 329148,
+      "sha256": "05083093ba91015b92d2ca24dbccceea650564c16bbaa5cfe0a345d41a50ff9a",
+      "rows": 1395
+    },
+    {
+      "path": "college-admissions-001/predictions.csv",
+      "bytes": 2921194,
+      "sha256": "7c19a22ac3925fb3ee236aa732c4e9e9d32a1489ec537e0c16d5c2cb11e898e5",
+      "rows": 7587
+    },
+    {
+      "path": "college-admissions-001/predictions_archived_lr_hgb.csv",
+      "bytes": 1698284,
+      "sha256": "fa85ade337b36d5907149fbc2a58dc9f8d922a9e1714e13eb041920c24b5ee80",
+      "rows": 5058
+    },
+    {
+      "path": "college-admissions-001/predictions_supplemental_no_D.csv",
+      "bytes": 861356,
+      "sha256": "40391657c9dc0a6d54c204c64c4a5a4946c8e303d2267aa97c0cda3de8bb2d3c",
+      "rows": 2529
+    },
+    {
+      "path": "college-admissions-001/reproduction_audit.json",
+      "bytes": 1110,
+      "sha256": "dde8f2626042a267114caeb9ce133dc54a820f995fb6e9e12318a82dfd5335b8"
+    },
+    {
+      "path": "college-admissions-001/sample_keys.csv",
+      "bytes": 176874,
+      "sha256": "e62a5dd50c8e84b3da0ee21f533b1660a6af704f1256ddb6df9e3ef6ab9be2b7",
+      "rows": 843
+    },
+    {
+      "path": "college-admissions-001/samples.csv",
+      "bytes": 402920,
+      "sha256": "5a34eaad249d1f995895d614048bc3de22b4438e7cc55404f4f0395fca2bf3d7",
+      "rows": 843
+    },
+    {
+      "path": "college-admissions-001/source_bindings.json",
+      "bytes": 2200,
+      "sha256": "3afbdba945fc421f8736090eae1ab62cd95809c716b2dc919fa244a67364d0a5"
+    },
+    {
+      "path": "college-admissions-001/source_manifests/freeze.json",
+      "bytes": 12173,
+      "sha256": "7b7a73719fc54e87e02a0a922523c1440338e61be59a9fb94d1291826943bbcb"
+    },
+    {
+      "path": "college-admissions-001/source_manifests/protocol.json",
+      "bytes": 4225,
+      "sha256": "a3706b412806cd2fc59bcbb10880b648cfe9151d7977b87cd8265ac1c53c1340"
+    },
+    {
+      "path": "college-admissions-001/source_manifests/stages__development-samples__attempt-001__complete.json",
+      "bytes": 3857,
+      "sha256": "ec972a993cd781ad3782762f24b28249f4125cbf3535fad4ed7355e90be1c6ab"
+    },
+    {
+      "path": "college-admissions-001/source_manifests/stages__evaluation-samples__attempt-001__complete.json",
+      "bytes": 6020,
+      "sha256": "404f38704744e8a27a92e7d801f82c8f213e86b501d430dd098ce98cb70fc7e3"
+    },
+    {
+      "path": "college-admissions-001/source_manifests/stages__evaluation__attempt-001__complete.json",
+      "bytes": 661,
+      "sha256": "85f42e9cba74d3424b272c975a2658b356de0a1b036dc4addff5b73ec04cb386"
+    },
+    {
+      "path": "college-admissions-001/source_manifests/stages__selection__attempt-001__complete.json",
+      "bytes": 14137,
+      "sha256": "9efca342f5a288719f597ea30951fac6248afcd0341f6d0448ae92ad217a49d8"
+    },
+    {
+      "path": "college-admissions-001/source_manifests/stages__selection__attempt-001__selection.json",
+      "bytes": 3142,
+      "sha256": "da510657bb5a8b6ef32c882d34db32a9a0a405573a7255640f285db8d2e4515d"
+    },
+    {
+      "path": "hockey-community-001/development_samples.csv",
+      "bytes": 327139,
+      "sha256": "5209ceb4cd9efe8dfd268265d5c8c82c40fd6564a8426aa5251bc7ef48893e05",
+      "rows": 674
+    },
+    {
+      "path": "hockey-community-001/features.csv",
+      "bytes": 437435,
+      "sha256": "0119124b002bceb01fa8c012c781c6211b8bbaebd527f48b7b90f1b227ad8913",
+      "rows": 914
+    },
+    {
+      "path": "hockey-community-001/labels_status.csv",
+      "bytes": 408337,
+      "sha256": "b6614c99d15f32c08459d1bcc881708fdb8cab05fa33f1ff5478f0924529f173",
+      "rows": 1752
+    },
+    {
+      "path": "hockey-community-001/predictions.csv",
+      "bytes": 3301918,
+      "sha256": "baeb61e02ad052f215470b15fff8f263638097c00bb57ae62d92721a3818addd",
+      "rows": 8226
+    },
+    {
+      "path": "hockey-community-001/predictions_archived_lr_hgb.csv",
+      "bytes": 1943819,
+      "sha256": "dcd84be4b9a7eb214b4ff175106ad2476b538e7ce70f21ef146b8c9d19cba134",
+      "rows": 5484
+    },
+    {
+      "path": "hockey-community-001/predictions_supplemental_no_D.csv",
+      "bytes": 982538,
+      "sha256": "9a4d04057c9a6cb3ed25a8a13cd1150d1a678bf880478fe26286af743df43f00",
+      "rows": 2742
+    },
+    {
+      "path": "hockey-community-001/reproduction_audit.json",
+      "bytes": 1110,
+      "sha256": "cc4bedf72087fcc6312d025a9098f617b9ad51432dad0697909a08475aa0a112"
+    },
+    {
+      "path": "hockey-community-001/sample_keys.csv",
+      "bytes": 189940,
+      "sha256": "04e60610d3ead44a5b4911ea3c292d3d653762144b74ddcfb73fc0f547466516",
+      "rows": 914
+    },
+    {
+      "path": "hockey-community-001/samples.csv",
+      "bytes": 439248,
+      "sha256": "45bd4e1b2eabc3a74f2582f35ad6b202f075a40c32a300ff546dc7cc38f9aeb4",
+      "rows": 914
+    },
+    {
+      "path": "hockey-community-001/source_bindings.json",
+      "bytes": 2174,
+      "sha256": "d916179561b4a8805a69622bf5dd14170dcf1f15abb1ef0831501019ca5cd856"
+    },
+    {
+      "path": "hockey-community-001/source_manifests/freeze.json",
+      "bytes": 12173,
+      "sha256": "332c4dea973b8b2f2a54aacf344a39e9eca96a97a62de59e055232ee2757280a"
+    },
+    {
+      "path": "hockey-community-001/source_manifests/protocol.json",
+      "bytes": 4183,
+      "sha256": "489310f897b7807f8ae97e01adf9482bb2fa15e1b0738ea45af5b4db04dfcb5a"
+    },
+    {
+      "path": "hockey-community-001/source_manifests/stages__development-samples__attempt-001__complete.json",
+      "bytes": 3852,
+      "sha256": "6e96d1deb4e461094d09f6bc390a215e2eb0285495248f7067a2679cc90c6c25"
+    },
+    {
+      "path": "hockey-community-001/source_manifests/stages__evaluation-samples__attempt-001__complete.json",
+      "bytes": 6015,
+      "sha256": "ec7f423ffae2be7e473d31bf195d23b81a90a9b9b0d52d226612973f0853fe98"
+    },
+    {
+      "path": "hockey-community-001/source_manifests/stages__evaluation__attempt-001__complete.json",
+      "bytes": 661,
+      "sha256": "122b75f4729f0cb315c355b608cf47e9a03fc918cd04d0d760ffb427a82aac58"
+    },
+    {
+      "path": "hockey-community-001/source_manifests/stages__selection__attempt-001__complete.json",
+      "bytes": 14137,
+      "sha256": "c9bfffa8f7a0fa1072fbfdbc62d3590b7052b8fddb4f6741c781f643a49f6a84"
+    },
+    {
+      "path": "hockey-community-001/source_manifests/stages__selection__attempt-001__selection.json",
+      "bytes": 3142,
+      "sha256": "4c8b64611a1ab80c6bbf73973ec546d9258406c384d0ccff5d048dc0433e9e65"
+    },
+    {
+      "path": "predictions_all_cohorts.csv",
+      "bytes": 6222955,
+      "sha256": "17460d3c67540d8d6b93e24f575feedc8a521d15284a12490c4f50d487830739",
+      "rows": 15813
+    },
+    {
+      "path": "preparation_audit.json",
+      "bytes": 1458,
+      "sha256": "c68e297a08f1cf5839943435da1edcc23c16c78b22f551844fc462b075e8a286"
+    },
+    {
+      "path": "protocol.json",
+      "bytes": 17592,
+      "sha256": "d951a789bd3e510f1b87968b1d9a852d4e51b2276c9272c5a4f42a2f23d39611"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "bytes": 7534,
+      "sha256": "aa0273a57001088687b724a6d45f9daeff0e87812bcb41b1e81df74a108e0c27"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3853,
+      "sha256": "564fef94b0c1ba78a4fa12d897158311f514dffe8da53214eaa2c106d4021ffc"
+    },
+    {
+      "path": "supplemental_fit_log.json",
+      "bytes": 7875,
+      "sha256": "1cd95b98479308df0f540ddfd7870f09a6c7727f198e4e056ad8325a5432474e"
+    }
+  ],
+  "excluded": [
+    "raw identifiers",
+    "raw text",
+    "blind cases",
+    "31-case tracker answer key",
+    "reviewer submissions"
+  ],
+  "execution": "Fixed no-D supplemental baseline preparation only, no conditional-rule scoring."
+}
