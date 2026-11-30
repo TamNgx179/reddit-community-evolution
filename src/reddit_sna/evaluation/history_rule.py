@@ -236,3 +236,98 @@ def apply_rule(routes: Iterable[Mapping], predictions: Iterable[Mapping]) -> lis
             output.append({**source, "model": RULE_MODEL, "prediction_origin": RULE_ORIGIN,
                            "source_model": route["source_model"], "history_state": route["state"]})
     return output
+
+
+def read_csv(path: str | Path) -> tuple[list[str], list[dict]]:
+    with open(path, newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        return list(reader.fieldnames or []), list(reader)
+
+
+def write_csv(path: str | Path, rows: list[dict], fieldnames: Iterable[str] | None = None) -> None:
+    fieldnames = list(fieldnames or (rows[0].keys() if rows else []))
+    with open(path, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _new_directory(path: str | Path) -> Path:
+    path = Path(path)
+    if path.exists():
+        raise HistoryRuleError(f"output directory already exists: {path}")
+    path.mkdir(parents=True)
+    return path
+
+
+def _package_cohorts(package: Path) -> tuple[dict, str]:
+    protocol_path = package / "protocol.json"
+    digest = verify_protocol(protocol_path)
+    protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
+    return protocol, digest
+
+
+def _cohort_features(package: Path, cohort: str) -> tuple[Path, list[dict]]:
+    path = package / cohort / "features.csv"
+    _, rows = read_csv(path)
+    for row in rows:
+        if str(row.get("cohort", "")).strip() != cohort:
+            raise HistoryRuleError(f"{path} contains a row for another cohort")
+    return path, rows
+
+
+def write_state_counts(package: str | Path, output: str | Path) -> dict:
+    """Count cases per state on the real cohorts. Reads only ``features.csv``.
+
+    Labels, statuses and predictions are not opened. Gate totals are checked
+    against the locked protocol counts before anything is written.
+    """
+    package = Path(package)
+    protocol, digest = _package_cohorts(package)
+    routes, inputs, checks = [], {}, {}
+    for cohort, spec in sorted(protocol["cohorts"].items()):
+        path, rows = _cohort_features(package, cohort)
+        inputs[f"{cohort}/features.csv"] = sha256_file(path)
+        cohort_routes = route_features(rows, allow_missing=True)
+        gates = Counter(r["state"] for r in cohort_routes)
+        observed = {"0": gates[STATE_AVAILABLE], "1": gates[STATE_ZERO]}
+        expected = {k: int(v) for k, v in spec["history_gate_counts"].items()}
+        checks[cohort] = dict(n_samples=len(cohort_routes), expected_n_samples=spec["n_samples"],
+                              gate_counts=observed, expected_gate_counts=expected,
+                              missing_gate=gates[STATE_MISSING],
+                              matches_protocol=(len(cohort_routes) == spec["n_samples"]
+                                                and observed == expected and not gates[STATE_MISSING]))
+        routes.extend(cohort_routes)
+    table = count_states(routes)
+    out = _new_directory(output)
+    write_csv(out / "state_counts.csv", table)
+    summary = dict(protocol_id=PROTOCOL_ID, protocol_sha256=digest, rule=RULE_MODEL,
+                   inputs_sha256=inputs, files_read=sorted(inputs), labels_read=False,
+                   predictions_read=False, cohort_checks=checks,
+                   all_match_protocol=all(c["matches_protocol"] for c in checks.values()))
+    (out / "state_counts.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return summary
+
+
+def write_rule_predictions(package: str | Path, predictions: str | Path, output: str | Path,
+                           acknowledged_sha256: str) -> dict:
+    """Apply the locked rule to a package after explicit protocol-hash acknowledgement."""
+    package = Path(package)
+    verify_protocol(package / "protocol.json", acknowledged_sha256)
+    protocol = json.loads((package / "protocol.json").read_text(encoding="utf-8"))
+    routes = []
+    for cohort in sorted(protocol["cohorts"]):
+        routes.extend(route_features(_cohort_features(package, cohort)[1]))
+    fieldnames, rows = read_csv(predictions)
+    rule_rows = apply_rule(routes, rows)
+    out = _new_directory(output)
+    extra = [name for name in ("source_model", "history_state") if name not in fieldnames]
+    write_csv(out / "rule_predictions.csv", rule_rows, [*fieldnames, *extra])
+    combined = [{**row, "source_model": "", "history_state": ""} for row in rows] + rule_rows
+    write_csv(out / "predictions_with_rule.csv", combined, [*fieldnames, *extra])
+    summary = dict(protocol_id=PROTOCOL_ID, protocol_sha256=PROTOCOL_SHA256,
+                   acknowledged_sha256=acknowledged_sha256.strip().lower(), rule=RULE_MODEL,
+                   predictions_sha256=sha256_file(predictions), rule_rows=len(rule_rows),
+                   routes=dict(Counter(r["source_model"] for r in routes)))
+    (out / "rule_run.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return summary
