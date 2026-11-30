@@ -1,0 +1,46 @@
+{
+  "protocol_id": "history-rule-recheck-20261130-v1",
+  "protocol_sha256": "d951a789bd3e510f1b87968b1d9a852d4e51b2276c9272c5a4f42a2f23d39611",
+  "rule": "history_conditional_lr_v1",
+  "inputs_sha256": {
+    "college-admissions-001/features.csv": "d0f313b780565862ca8d76f209971186a74da41d3d3a438e92eed97f09e98b69",
+    "hockey-community-001/features.csv": "0119124b002bceb01fa8c012c781c6211b8bbaebd527f48b7b90f1b227ad8913"
+  },
+  "files_read": [
+    "college-admissions-001/features.csv",
+    "hockey-community-001/features.csv"
+  ],
+  "labels_read": false,
+  "predictions_read": false,
+  "cohort_checks": {
+    "college-admissions-001": {
+      "n_samples": 843,
+      "expected_n_samples": 843,
+      "gate_counts": {
+        "0": 578,
+        "1": 265
+      },
+      "expected_gate_counts": {
+        "0": 578,
+        "1": 265
+      },
+      "missing_gate": 0,
+      "matches_protocol": true
+    },
+    "hockey-community-001": {
+      "n_samples": 914,
+      "expected_n_samples": 914,
+      "gate_counts": {
+        "0": 608,
+        "1": 306
+      },
+      "expected_gate_counts": {
+        "0": 608,
+        "1": 306
+      },
+      "missing_gate": 0,
+      "matches_protocol": true
+    }
+  },
+  "all_match_protocol": true
+}

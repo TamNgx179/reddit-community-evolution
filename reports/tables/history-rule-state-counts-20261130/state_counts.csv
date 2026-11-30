@@ -1,0 +1,13 @@
+cohort,state,lineage,route,n,share
+college-admissions-001,history_available,new_community,hier_lr_dynamic,544,0.645314
+college-admissions-001,history_available,has_predecessor,hier_lr_dynamic,34,0.040332
+college-admissions-001,history_zero,new_community,A_no_dynamics_matched,265,0.314353
+college-admissions-001,history_zero,has_predecessor,A_no_dynamics_matched,0,0.0
+college-admissions-001,history_data_missing,new_community,stop,0,0.0
+college-admissions-001,history_data_missing,has_predecessor,stop,0,0.0
+hockey-community-001,history_available,new_community,hier_lr_dynamic,564,0.617068
+hockey-community-001,history_available,has_predecessor,hier_lr_dynamic,44,0.04814
+hockey-community-001,history_zero,new_community,A_no_dynamics_matched,306,0.334792
+hockey-community-001,history_zero,has_predecessor,A_no_dynamics_matched,0,0.0
+hockey-community-001,history_data_missing,new_community,stop,0,0.0
+hockey-community-001,history_data_missing,has_predecessor,stop,0,0.0
