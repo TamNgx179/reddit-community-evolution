@@ -1,0 +1,23 @@
+{
+  "protocol_sha256": "74728e47737d6566f5046476f2f29317d84d6e29f2105d2881f88b1f2ebb8d56",
+  "primary_runtime": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "files": {
+    "observation-history-v1.zip": {
+      "sha256": "3176def0940c0fda9d19741328110c2d2a8d95a8341b15f7e4f3a59465141d93",
+      "bytes": 6416926
+    },
+    "runtime-sensitivity-1.7.2.zip": {
+      "sha256": "41c9abd503dace9b207f504d97619b2877845407d7036fe1e5c43d639c349cd9",
+      "bytes": 6414966
+    }
+  },
+  "scope": "Numeric unblinded modelling data. No reviewer submissions, identity mappings or tracker answer keys.",
+  "source_snapshot_refit_all_match": true
+}

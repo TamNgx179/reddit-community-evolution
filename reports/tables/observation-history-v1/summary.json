@@ -1,0 +1,634 @@
+{
+  "candidate_passes_all_reported_contrasts": false,
+  "configuration_fits": 378,
+  "elapsed_seconds": 755.4210788000055,
+  "exposure": "retrospective_already_observed",
+  "interpretation": "Training-data and representation effects are separate. No final-score selection or untouched-cohort claim.",
+  "primary_replaced": false,
+  "selected": [
+    {
+      "cohort": "college-admissions-001",
+      "development_metrics": {
+        "augmented_hgb41/42": {
+          "dissolve_errors": 21,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.19578134284016638,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_hgb41/43": {
+          "dissolve_errors": 21,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.19578134284016638,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_hgb41/44": {
+          "dissolve_errors": 21,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.19578134284016638,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "local_hgb37/42": {
+          "dissolve_errors": 10,
+          "grow_hits": 1,
+          "grow_support": 1,
+          "macro_f1": 0.37515723270440254,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "local_hgb37/43": {
+          "dissolve_errors": 10,
+          "grow_hits": 1,
+          "grow_support": 1,
+          "macro_f1": 0.37515723270440254,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "local_hgb37/44": {
+          "dissolve_errors": 10,
+          "grow_hits": 1,
+          "grow_support": 1,
+          "macro_f1": 0.37515723270440254,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "local_lr37/42": {
+          "dissolve_errors": 31,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.23124098124098125,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "local_lr37/43": {
+          "dissolve_errors": 31,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.23124098124098125,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "local_lr37/44": {
+          "dissolve_errors": 31,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.23124098124098125,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "local_lr41/42": {
+          "dissolve_errors": 35,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.19809281627463446,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "local_lr41/43": {
+          "dissolve_errors": 35,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.19809281627463446,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "local_lr41/44": {
+          "dissolve_errors": 35,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.19809281627463446,
+          "merge_hits": 0,
+          "merge_support": 2
+        }
+      },
+      "eligible": false,
+      "reason": "candidate_rejected",
+      "regime": "local",
+      "selected": "local_lr37"
+    },
+    {
+      "cohort": "college-admissions-001",
+      "development_metrics": {
+        "augmented_hgb37/42": {
+          "dissolve_errors": 20,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.19590850135597215,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_hgb37/43": {
+          "dissolve_errors": 20,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.19590850135597215,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_hgb37/44": {
+          "dissolve_errors": 20,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.19590850135597215,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_hgb41/42": {
+          "dissolve_errors": 21,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.19578134284016638,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_hgb41/43": {
+          "dissolve_errors": 21,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.19578134284016638,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_hgb41/44": {
+          "dissolve_errors": 21,
+          "grow_hits": 0,
+          "grow_support": 1,
+          "macro_f1": 0.19578134284016638,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_lr37/42": {
+          "dissolve_errors": 61,
+          "grow_hits": 1,
+          "grow_support": 1,
+          "macro_f1": 0.1982804232804233,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_lr37/43": {
+          "dissolve_errors": 61,
+          "grow_hits": 1,
+          "grow_support": 1,
+          "macro_f1": 0.1982804232804233,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_lr37/44": {
+          "dissolve_errors": 61,
+          "grow_hits": 1,
+          "grow_support": 1,
+          "macro_f1": 0.1982804232804233,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_lr41/42": {
+          "dissolve_errors": 61,
+          "grow_hits": 1,
+          "grow_support": 1,
+          "macro_f1": 0.2549176680017802,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_lr41/43": {
+          "dissolve_errors": 61,
+          "grow_hits": 1,
+          "grow_support": 1,
+          "macro_f1": 0.2549176680017802,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_lr41/44": {
+          "dissolve_errors": 61,
+          "grow_hits": 1,
+          "grow_support": 1,
+          "macro_f1": 0.2549176680017802,
+          "merge_hits": 0,
+          "merge_support": 2
+        }
+      },
+      "eligible": false,
+      "reason": "candidate_rejected",
+      "regime": "augmented",
+      "selected": "augmented_lr37"
+    },
+    {
+      "cohort": "hockey-community-001",
+      "development_metrics": {
+        "augmented_hgb41/42": {
+          "dissolve_errors": 32,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.18872549019607843,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_hgb41/43": {
+          "dissolve_errors": 32,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.18872549019607843,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_hgb41/44": {
+          "dissolve_errors": 32,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.18872549019607843,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "local_hgb37/42": {
+          "dissolve_errors": 22,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.2824675324675325,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "local_hgb37/43": {
+          "dissolve_errors": 22,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.2824675324675325,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "local_hgb37/44": {
+          "dissolve_errors": 22,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.2824675324675325,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "local_lr37/42": {
+          "dissolve_errors": 31,
+          "grow_hits": 1,
+          "grow_support": 3,
+          "macro_f1": 0.26259232081707656,
+          "merge_hits": 1,
+          "merge_support": 2
+        },
+        "local_lr37/43": {
+          "dissolve_errors": 31,
+          "grow_hits": 1,
+          "grow_support": 3,
+          "macro_f1": 0.26259232081707656,
+          "merge_hits": 1,
+          "merge_support": 2
+        },
+        "local_lr37/44": {
+          "dissolve_errors": 31,
+          "grow_hits": 1,
+          "grow_support": 3,
+          "macro_f1": 0.26259232081707656,
+          "merge_hits": 1,
+          "merge_support": 2
+        },
+        "local_lr41/42": {
+          "dissolve_errors": 30,
+          "grow_hits": 1,
+          "grow_support": 3,
+          "macro_f1": 0.26190476190476186,
+          "merge_hits": 1,
+          "merge_support": 2
+        },
+        "local_lr41/43": {
+          "dissolve_errors": 30,
+          "grow_hits": 1,
+          "grow_support": 3,
+          "macro_f1": 0.26190476190476186,
+          "merge_hits": 1,
+          "merge_support": 2
+        },
+        "local_lr41/44": {
+          "dissolve_errors": 30,
+          "grow_hits": 1,
+          "grow_support": 3,
+          "macro_f1": 0.26190476190476186,
+          "merge_hits": 1,
+          "merge_support": 2
+        }
+      },
+      "eligible": false,
+      "reason": "candidate_rejected",
+      "regime": "local",
+      "selected": "local_lr37"
+    },
+    {
+      "cohort": "hockey-community-001",
+      "development_metrics": {
+        "augmented_hgb37/42": {
+          "dissolve_errors": 32,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.18872549019607843,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_hgb37/43": {
+          "dissolve_errors": 32,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.18872549019607843,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_hgb37/44": {
+          "dissolve_errors": 32,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.18872549019607843,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_hgb41/42": {
+          "dissolve_errors": 32,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.18872549019607843,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_hgb41/43": {
+          "dissolve_errors": 32,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.18872549019607843,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_hgb41/44": {
+          "dissolve_errors": 32,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.18872549019607843,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_lr37/42": {
+          "dissolve_errors": 57,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.15659340659340662,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_lr37/43": {
+          "dissolve_errors": 57,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.15659340659340662,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_lr37/44": {
+          "dissolve_errors": 57,
+          "grow_hits": 0,
+          "grow_support": 3,
+          "macro_f1": 0.15659340659340662,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_lr41/42": {
+          "dissolve_errors": 60,
+          "grow_hits": 1,
+          "grow_support": 3,
+          "macro_f1": 0.1877348884569101,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_lr41/43": {
+          "dissolve_errors": 60,
+          "grow_hits": 1,
+          "grow_support": 3,
+          "macro_f1": 0.1877348884569101,
+          "merge_hits": 0,
+          "merge_support": 2
+        },
+        "augmented_lr41/44": {
+          "dissolve_errors": 60,
+          "grow_hits": 1,
+          "grow_support": 3,
+          "macro_f1": 0.1877348884569101,
+          "merge_hits": 0,
+          "merge_support": 2
+        }
+      },
+      "eligible": false,
+      "reason": "candidate_rejected",
+      "regime": "augmented",
+      "selected": "augmented_lr37"
+    }
+  ],
+  "source_augmentation": {
+    "college-admissions-001": {
+      "augmentation_available": true,
+      "n_training": 564,
+      "reason": "compatible_graph_tracker_schema_disjoint_corpora",
+      "semantics": {
+        "checked_months": [
+          "2015-01",
+          "2015-02",
+          "2015-03",
+          "2015-04",
+          "2015-05",
+          "2015-06",
+          "2015-07",
+          "2015-08",
+          "2015-09",
+          "2015-10",
+          "2015-11",
+          "2015-12",
+          "2016-01",
+          "2016-02",
+          "2016-03",
+          "2016-04",
+          "2016-05",
+          "2016-06",
+          "2016-07",
+          "2016-08",
+          "2016-09",
+          "2016-10",
+          "2016-11",
+          "2016-12"
+        ],
+        "corpora": [
+          "ApplyingToCollege",
+          "Cornell"
+        ],
+        "entropy_denominator": 2,
+        "entropy_semantics": "Shannon entropy divided by log(number of declared corpora)",
+        "feature_fields": [
+          "size",
+          "internal_edges",
+          "internal_weight",
+          "boundary_weight",
+          "density",
+          "community_age",
+          "history_missing",
+          "predecessor_count",
+          "past_growth",
+          "past_retention",
+          "inflow_fraction",
+          "outflow_fraction",
+          "lag_size",
+          "lag_density",
+          "lag_internal_weight",
+          "lag_missing",
+          "subreddit_entropy",
+          "thread_activity",
+          "active_member_fraction",
+          "co_thread_external_exposure",
+          "records_per_member_log",
+          "active_day_fraction",
+          "recent_record_fraction",
+          "top_member_fraction",
+          "internal_reply_fraction",
+          "weighted_reciprocity",
+          "activity_missing",
+          "reply_missing",
+          "returning_member_fraction",
+          "past_active_month_fraction",
+          "record_log_growth",
+          "reply_log_growth",
+          "repeated_dyad_fraction",
+          "context_drift_js",
+          "past_window_fraction",
+          "context_history_missing",
+          "previous_reply_missing"
+        ],
+        "graph": {
+          "canonical_seed": 0,
+          "gamma": 1.0,
+          "graph_protocol": "reply-r-v3-order1",
+          "iterations": "until no improvement",
+          "node_order_policy": "causal anchor and canonical edge indices",
+          "objective": "RBConfigurationVertexPartition"
+        },
+        "identity_scope": "No assertion of user-disjoint cohorts.",
+        "tracker": {
+          "alpha": 0.5,
+          "beta": 0.5,
+          "dissolve": 0.1,
+          "method": "ged-strength-topology-v1"
+        }
+      },
+      "support": {
+        "dissolve": 523,
+        "grow": 8,
+        "merge": 2,
+        "shrink": 25,
+        "stable": 6
+      }
+    },
+    "hockey-community-001": {
+      "augmentation_available": true,
+      "n_training": 674,
+      "reason": "compatible_graph_tracker_schema_disjoint_corpora",
+      "semantics": {
+        "checked_months": [
+          "2015-01",
+          "2015-02",
+          "2015-03",
+          "2015-04",
+          "2015-05",
+          "2015-06",
+          "2015-07",
+          "2015-08",
+          "2015-09",
+          "2015-10",
+          "2015-11",
+          "2015-12",
+          "2016-01",
+          "2016-02",
+          "2016-03",
+          "2016-04",
+          "2016-05",
+          "2016-06",
+          "2016-07",
+          "2016-08",
+          "2016-09",
+          "2016-10",
+          "2016-11",
+          "2016-12"
+        ],
+        "corpora": [
+          "hockey",
+          "hockeyplayers"
+        ],
+        "entropy_denominator": 2,
+        "entropy_semantics": "Shannon entropy divided by log(number of declared corpora)",
+        "feature_fields": [
+          "size",
+          "internal_edges",
+          "internal_weight",
+          "boundary_weight",
+          "density",
+          "community_age",
+          "history_missing",
+          "predecessor_count",
+          "past_growth",
+          "past_retention",
+          "inflow_fraction",
+          "outflow_fraction",
+          "lag_size",
+          "lag_density",
+          "lag_internal_weight",
+          "lag_missing",
+          "subreddit_entropy",
+          "thread_activity",
+          "active_member_fraction",
+          "co_thread_external_exposure",
+          "records_per_member_log",
+          "active_day_fraction",
+          "recent_record_fraction",
+          "top_member_fraction",
+          "internal_reply_fraction",
+          "weighted_reciprocity",
+          "activity_missing",
+          "reply_missing",
+          "returning_member_fraction",
+          "past_active_month_fraction",
+          "record_log_growth",
+          "reply_log_growth",
+          "repeated_dyad_fraction",
+          "context_drift_js",
+          "past_window_fraction",
+          "context_history_missing",
+          "previous_reply_missing"
+        ],
+        "graph": {
+          "canonical_seed": 0,
+          "gamma": 1.0,
+          "graph_protocol": "reply-r-v3-order1",
+          "iterations": "until no improvement",
+          "node_order_policy": "causal anchor and canonical edge indices",
+          "objective": "RBConfigurationVertexPartition"
+        },
+        "identity_scope": "No assertion of user-disjoint cohorts.",
+        "tracker": {
+          "alpha": 0.5,
+          "beta": 0.5,
+          "dissolve": 0.1,
+          "method": "ged-strength-topology-v1"
+        }
+      },
+      "support": {
+        "dissolve": 617,
+        "grow": 15,
+        "merge": 4,
+        "shrink": 25,
+        "split": 10,
+        "stable": 3
+      }
+    }
+  },
+  "status": "complete"
+}

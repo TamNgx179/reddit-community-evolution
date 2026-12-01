@@ -1,0 +1,83 @@
+{
+  "status": "pass",
+  "independent_groups": 54,
+  "runtime": {
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  },
+  "maximum_absolute_metric_error": 5.551115123125783e-17,
+  "new_cells": 9,
+  "real_configuration_fits": 378,
+  "reconciliation": [
+    {
+      "cohort": "college-admissions-001",
+      "old_model": "hier_lr_dynamic",
+      "new_model": "local_lr37",
+      "prediction_mismatches": 0,
+      "truth_mismatches": 0,
+      "max_probability_difference": 0.0,
+      "training_row_order_changed": false,
+      "feature_order_changed": false,
+      "feature_set_equal": true
+    },
+    {
+      "cohort": "hockey-community-001",
+      "old_model": "hier_lr_dynamic",
+      "new_model": "local_lr37",
+      "prediction_mismatches": 0,
+      "truth_mismatches": 0,
+      "max_probability_difference": 0.0,
+      "training_row_order_changed": false,
+      "feature_order_changed": false,
+      "feature_set_equal": true
+    },
+    {
+      "cohort": "college-admissions-001",
+      "old_model": "hier_hgb_dynamic",
+      "new_model": "local_hgb37",
+      "prediction_mismatches": 0,
+      "truth_mismatches": 0,
+      "max_probability_difference": 0.0,
+      "training_row_order_changed": false,
+      "feature_order_changed": false,
+      "feature_set_equal": true
+    },
+    {
+      "cohort": "hockey-community-001",
+      "old_model": "hier_hgb_dynamic",
+      "new_model": "local_hgb37",
+      "prediction_mismatches": 0,
+      "truth_mismatches": 0,
+      "max_probability_difference": 0.0,
+      "training_row_order_changed": false,
+      "feature_order_changed": false,
+      "feature_set_equal": true
+    },
+    {
+      "cohort": "college-admissions-001",
+      "old_model": "A_no_dynamics_matched",
+      "new_model": "local_lr28",
+      "prediction_mismatches": 0,
+      "truth_mismatches": 0,
+      "max_probability_difference": 0.0,
+      "training_row_order_changed": false,
+      "feature_order_changed": false,
+      "feature_set_equal": true
+    },
+    {
+      "cohort": "hockey-community-001",
+      "old_model": "A_no_dynamics_matched",
+      "new_model": "local_lr28",
+      "prediction_mismatches": 0,
+      "truth_mismatches": 0,
+      "max_probability_difference": 0.0,
+      "training_row_order_changed": false,
+      "feature_order_changed": false,
+      "feature_set_equal": true
+    }
+  ],
+  "supplementary_analysis": "Retrospective comparisons against all five frozen baselines and frozen primary. These do not alter the prereplay development selections.",
+  "note": "Training and feature ordering are measured. Frozen baselines remain distinct controls if predictions differ across runtimes. No cause is inferred from ordering alone.",
+  "original_failure_preserved": true
+}

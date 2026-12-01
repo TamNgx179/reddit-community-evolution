@@ -1,0 +1,5 @@
+cohort,comparator,delta_rule_minus_comparator,ci_low,ci_high,dissolve_guard_all_seeds,decision
+college-admissions-001,hier_lr_dynamic,-0.0036089724980488402,-0.008778918211465434,0.014415529736262455,True,fail
+college-admissions-001,hier_hgb_dynamic,0.005930041947158848,-0.02995086848501028,0.061209285448990444,False,fail
+hockey-community-001,hier_lr_dynamic,-0.00042378446069818443,-0.009588056681150488,0.012381156203763939,False,fail
+hockey-community-001,hier_hgb_dynamic,0.01017911517552611,-0.026373122031814335,0.05092553684622226,False,fail

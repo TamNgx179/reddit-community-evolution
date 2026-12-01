@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "protocol_id": "observation-history-v1",
+  "exposure": "retrospective_already_observed",
+  "cutoff": "2017-01",
+  "origins": [
+    "2016-07",
+    "2016-08",
+    "2016-09",
+    "2016-10",
+    "2016-11",
+    "2016-12"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "bootstrap": {
+    "draws": 2000,
+    "block_length": 3,
+    "seed": 2026
+  },
+  "maximum_configuration_fits": 378,
+  "targets": [
+    "college-admissions-001",
+    "hockey-community-001"
+  ],
+  "source": {
+    "name": "full-study",
+    "freeze_sha256": "7adc4242e2575e6732cdacf526277e2125e1759bdc76debc85b39a8d4cc30927",
+    "samples_sha256": "a61389fb8da4679df14f516849271610d9f6b6b01f6508feeea7257eb7dc3e96",
+    "protocol_sha256": "9fb19fff5540ec01c7979ebbd6c6c121b842d03f5116cf5832110c73557948ad"
+  },
+  "settings": {
+    "lr": {
+      "estimator": "lr",
+      "C": 1,
+      "class_weight": "balanced",
+      "transform": "standard"
+    },
+    "hgb": {
+      "estimator": "hgb",
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced"
+    }
+  },
+  "interactions": [
+    "returning_member_fraction",
+    "past_active_month_fraction",
+    "record_log_growth",
+    "reply_log_growth"
+  ],
+  "cells": [
+    "local_lr37",
+    "local_hgb37",
+    "local_lr41",
+    "augmented_lr37",
+    "augmented_hgb37",
+    "augmented_lr41",
+    "local_lr28",
+    "local_lr31",
+    "augmented_hgb41"
+  ],
+  "selection": "Development OOF only. Strict Macro-F1 gain over same-data LR37/HGB37, nondecreasing grow/merge hits and nonincreasing true-dissolve-to-other errors versus LR37 for every seed. Augmented also noninferior to matched HGB41 on all criteria. Otherwise same-data LR37 fallback.",
+  "promotion": "Each target and comparator CI95 lower > 0 and no seed increases true-dissolve-to-other errors. Descriptive retrospective evidence only."
+}

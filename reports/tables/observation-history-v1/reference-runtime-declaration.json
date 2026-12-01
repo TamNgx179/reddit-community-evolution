@@ -1,0 +1,25 @@
+{
+  "declared_utc": "2026-12-01T15:04:22.255018+00:00",
+  "reason": "Restore project reference runtime after the isolated older environment failed to reproduce frozen HGB. Two preflight HGB fits reproduce every frozen prediction and probability exactly.",
+  "runtime": {
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  },
+  "source_matches_installed_wheel": {
+    "src/reddit_sna/features/observation_history.py": true,
+    "src/reddit_sna/pipelines/observation_history.py": true,
+    "src/reddit_sna/models/activity_forecast.py": true,
+    "src/reddit_sna/evaluation/locked_metrics.py": true,
+    "src/reddit_sna/evaluation/core_rule_acceptance.py": true,
+    "src/reddit_sna/evaluation/temporal_protocol.py": true,
+    "src/reddit_sna/evaluation/research.py": true,
+    "src/reddit_sna/evaluation/research_protocol.py": true,
+    "src/reddit_sna/features/activity.py": true,
+    "src/reddit_sna/contracts.py": true
+  },
+  "previous_1_7_results_retained": true,
+  "configuration_changes": false,
+  "selection_or_threshold_changes": false,
+  "reference_result_exposure": "Not yet scored. Earlier 1.7.2 results were already inspected and remain a runtime-sensitivity run."
+}

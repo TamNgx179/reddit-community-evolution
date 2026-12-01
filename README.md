@@ -157,6 +157,14 @@ after these stages complete. Missing inputs fail explicitly.
 
 ## Development observability audit
 
+The bounded [observation-history study](reports/OBSERVATION_HISTORY_STUDY.md)
+tests missingness interactions separately from historical training support.
+Its [executed notebook](notebooks/core/09_observation_history_study.ipynb)
+contains five charts and the actual development decisions. The
+[portable handoff](handoffs/observation-history-v1/README.md) includes pinned
+runtime requirements, numeric inputs, results and checksums for a full refit.
+The existing primary method and five headline baseline roles remain unchanged.
+
 `audit-continuity --protocol configs/continuity_audit.toml --study <completed-study>
 --output <fresh-artifacts-directory>` measures direct membership-match candidates
 at one, two and three months using development observations before January 2018.
