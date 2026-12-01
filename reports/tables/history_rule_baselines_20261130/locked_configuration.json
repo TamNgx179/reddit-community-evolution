@@ -1,0 +1,172 @@
+{
+  "protocol_id": "history-rule-recheck-20261130-v1",
+  "cohorts": [
+    "college-admissions-001",
+    "hockey-community-001"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "class_labels": [
+    "stable",
+    "grow",
+    "shrink",
+    "merge",
+    "split",
+    "dissolve"
+  ],
+  "sample_key_columns": [
+    "reference_id",
+    "feature_month",
+    "community_id",
+    "label_month",
+    "label_reference_id"
+  ],
+  "model_definitions": {
+    "B1_majority": {
+      "role": "B1 Majority Baseline",
+      "kind": "legacy",
+      "family": "trivial",
+      "hierarchical": false
+    },
+    "B1_persistence": {
+      "role": "B2 Persistence Heuristic Baseline",
+      "kind": "legacy",
+      "family": "heuristic",
+      "hierarchical": false
+    },
+    "flat_lr_dynamic": {
+      "role": "B3 Flat LR Dynamic Baseline",
+      "kind": "activity",
+      "family": "dynamic",
+      "hierarchical": false,
+      "settings": {
+        "estimator": "lr",
+        "C": 0.1,
+        "class_weight": null,
+        "transform": "standard"
+      }
+    },
+    "hier_hgb_static": {
+      "role": "B4 Hierarchical HGB Static Baseline",
+      "kind": "activity",
+      "family": "static",
+      "hierarchical": true,
+      "settings": {
+        "estimator": "hgb",
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20,
+        "class_weight": "balanced"
+      }
+    },
+    "hier_hgb_dynamic": {
+      "role": "B5 Hierarchical HGB Dynamic Baseline (and Two-tier HGB)",
+      "kind": "activity",
+      "family": "dynamic",
+      "hierarchical": true,
+      "settings": {
+        "estimator": "hgb",
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced"
+      }
+    },
+    "hier_lr_dynamic": {
+      "role": "Two-tier Hierarchical LR Dynamic (Proposed)",
+      "kind": "activity",
+      "family": "dynamic",
+      "hierarchical": true,
+      "settings": {
+        "estimator": "lr",
+        "C": 1.0,
+        "class_weight": "balanced",
+        "transform": "standard"
+      }
+    },
+    "A_no_dynamics_matched": {
+      "role": "Two-tier Hierarchical LR No-D (Ablation Control)",
+      "kind": "activity",
+      "family": "static",
+      "hierarchical": true,
+      "settings": {
+        "estimator": "lr",
+        "C": 1.0,
+        "class_weight": "balanced",
+        "transform": "standard"
+      }
+    }
+  },
+  "feature_families": {
+    "static": [
+      "size",
+      "internal_edges",
+      "internal_weight",
+      "boundary_weight",
+      "density",
+      "community_age",
+      "history_missing",
+      "predecessor_count",
+      "past_growth",
+      "past_retention",
+      "inflow_fraction",
+      "outflow_fraction",
+      "lag_size",
+      "lag_density",
+      "lag_internal_weight",
+      "lag_missing",
+      "subreddit_entropy",
+      "thread_activity",
+      "active_member_fraction",
+      "co_thread_external_exposure",
+      "records_per_member_log",
+      "active_day_fraction",
+      "recent_record_fraction",
+      "top_member_fraction",
+      "internal_reply_fraction",
+      "weighted_reciprocity",
+      "activity_missing",
+      "reply_missing"
+    ],
+    "dynamic": [
+      "size",
+      "internal_edges",
+      "internal_weight",
+      "boundary_weight",
+      "density",
+      "community_age",
+      "history_missing",
+      "predecessor_count",
+      "past_growth",
+      "past_retention",
+      "inflow_fraction",
+      "outflow_fraction",
+      "lag_size",
+      "lag_density",
+      "lag_internal_weight",
+      "lag_missing",
+      "subreddit_entropy",
+      "thread_activity",
+      "active_member_fraction",
+      "co_thread_external_exposure",
+      "records_per_member_log",
+      "active_day_fraction",
+      "recent_record_fraction",
+      "top_member_fraction",
+      "internal_reply_fraction",
+      "weighted_reciprocity",
+      "activity_missing",
+      "reply_missing",
+      "returning_member_fraction",
+      "past_active_month_fraction",
+      "record_log_growth",
+      "reply_log_growth",
+      "repeated_dyad_fraction",
+      "context_drift_js",
+      "past_window_fraction",
+      "context_history_missing",
+      "previous_reply_missing"
+    ]
+  }
+}
