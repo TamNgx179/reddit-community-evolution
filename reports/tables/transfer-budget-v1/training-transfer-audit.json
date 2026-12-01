@@ -1,0 +1,232 @@
+{
+  "status": "read_only_no_fits",
+  "sources": "sealed pre-2017 training and already saved development predictions only",
+  "cohorts": [
+    {
+      "cohort": "college-admissions-001",
+      "source_rows": 4179,
+      "target_rows": 564,
+      "class_domain_support": {
+        "dissolve": {
+          "target": 523,
+          "source": 3816,
+          "source_fraction_within_class": 0.8794653145886149
+        },
+        "grow": {
+          "target": 8,
+          "source": 35,
+          "source_fraction_within_class": 0.813953488372093
+        },
+        "merge": {
+          "target": 2,
+          "source": 181,
+          "source_fraction_within_class": 0.9890710382513661
+        },
+        "shrink": {
+          "target": 25,
+          "source": 63,
+          "source_fraction_within_class": 0.7159090909090909
+        },
+        "split": {
+          "target": 0,
+          "source": 75,
+          "source_fraction_within_class": 1.0
+        },
+        "stable": {
+          "target": 6,
+          "source": 9,
+          "source_fraction_within_class": 0.6
+        }
+      },
+      "gate_source_fraction": {
+        "other": 0.8985148514851485,
+        "dissolve": 0.8794653145886149
+      },
+      "development_comparison": [
+        {
+          "model": "lr37",
+          "label": "dissolve",
+          "n": 136,
+          "local_only_correct": 40,
+          "pooled_only_correct": 10
+        },
+        {
+          "model": "lr37",
+          "label": "grow",
+          "n": 1,
+          "local_only_correct": 0,
+          "pooled_only_correct": 1
+        },
+        {
+          "model": "lr37",
+          "label": "merge",
+          "n": 2,
+          "local_only_correct": 0,
+          "pooled_only_correct": 0
+        },
+        {
+          "model": "lr37",
+          "label": "shrink",
+          "n": 3,
+          "local_only_correct": 0,
+          "pooled_only_correct": 1
+        },
+        {
+          "model": "lr37",
+          "label": "stable",
+          "n": 3,
+          "local_only_correct": 2,
+          "pooled_only_correct": 0
+        },
+        {
+          "model": "hgb37",
+          "label": "dissolve",
+          "n": 136,
+          "local_only_correct": 14,
+          "pooled_only_correct": 4
+        },
+        {
+          "model": "hgb37",
+          "label": "grow",
+          "n": 1,
+          "local_only_correct": 1,
+          "pooled_only_correct": 0
+        },
+        {
+          "model": "hgb37",
+          "label": "merge",
+          "n": 2,
+          "local_only_correct": 0,
+          "pooled_only_correct": 0
+        },
+        {
+          "model": "hgb37",
+          "label": "shrink",
+          "n": 3,
+          "local_only_correct": 0,
+          "pooled_only_correct": 1
+        },
+        {
+          "model": "hgb37",
+          "label": "stable",
+          "n": 3,
+          "local_only_correct": 2,
+          "pooled_only_correct": 0
+        }
+      ]
+    },
+    {
+      "cohort": "hockey-community-001",
+      "source_rows": 4179,
+      "target_rows": 674,
+      "class_domain_support": {
+        "dissolve": {
+          "target": 617,
+          "source": 3816,
+          "source_fraction_within_class": 0.8608166027520866
+        },
+        "grow": {
+          "target": 15,
+          "source": 35,
+          "source_fraction_within_class": 0.7
+        },
+        "merge": {
+          "target": 4,
+          "source": 181,
+          "source_fraction_within_class": 0.9783783783783784
+        },
+        "shrink": {
+          "target": 25,
+          "source": 63,
+          "source_fraction_within_class": 0.7159090909090909
+        },
+        "split": {
+          "target": 10,
+          "source": 75,
+          "source_fraction_within_class": 0.8823529411764706
+        },
+        "stable": {
+          "target": 3,
+          "source": 9,
+          "source_fraction_within_class": 0.75
+        }
+      },
+      "gate_source_fraction": {
+        "other": 0.8642857142857143,
+        "dissolve": 0.8608166027520866
+      },
+      "development_comparison": [
+        {
+          "model": "lr37",
+          "label": "dissolve",
+          "n": 167,
+          "local_only_correct": 31,
+          "pooled_only_correct": 5
+        },
+        {
+          "model": "lr37",
+          "label": "grow",
+          "n": 3,
+          "local_only_correct": 1,
+          "pooled_only_correct": 0
+        },
+        {
+          "model": "lr37",
+          "label": "merge",
+          "n": 2,
+          "local_only_correct": 1,
+          "pooled_only_correct": 0
+        },
+        {
+          "model": "lr37",
+          "label": "shrink",
+          "n": 4,
+          "local_only_correct": 0,
+          "pooled_only_correct": 1
+        },
+        {
+          "model": "lr37",
+          "label": "split",
+          "n": 2,
+          "local_only_correct": 0,
+          "pooled_only_correct": 0
+        },
+        {
+          "model": "hgb37",
+          "label": "dissolve",
+          "n": 167,
+          "local_only_correct": 17,
+          "pooled_only_correct": 7
+        },
+        {
+          "model": "hgb37",
+          "label": "grow",
+          "n": 3,
+          "local_only_correct": 0,
+          "pooled_only_correct": 0
+        },
+        {
+          "model": "hgb37",
+          "label": "merge",
+          "n": 2,
+          "local_only_correct": 0,
+          "pooled_only_correct": 0
+        },
+        {
+          "model": "hgb37",
+          "label": "shrink",
+          "n": 4,
+          "local_only_correct": 0,
+          "pooled_only_correct": 1
+        },
+        {
+          "model": "hgb37",
+          "label": "split",
+          "n": 2,
+          "local_only_correct": 1,
+          "pooled_only_correct": 0
+        }
+      ]
+    }
+  ]
+}

@@ -165,6 +165,12 @@ contains five charts and the actual development decisions. The
 runtime requirements, numeric inputs, results and checksums for a full refit.
 The existing primary method and five headline baseline roles remain unchanged.
 
+The [source-budget study](reports/TRANSFER_BUDGET_STUDY.md) separately tests
+within-event source influence, total loss mass and weighted normalization.
+Its [executed notebook](notebooks/core/10_transfer_budget_study.ipynb) and
+[portable handoff](handoffs/transfer-budget-v1/README.md) retain the fixed
+development decisions and matched LR/HGB controls.
+
 `audit-continuity --protocol configs/continuity_audit.toml --study <completed-study>
 --output <fresh-artifacts-directory>` measures direct membership-match candidates
 at one, two and three months using development observations before January 2018.

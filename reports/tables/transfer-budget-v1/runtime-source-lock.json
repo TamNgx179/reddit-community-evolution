@@ -1,0 +1,28 @@
+{
+  "runtime": {
+    "python": "3.13.3",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  },
+  "source_sha256": {
+    "src/reddit_sna/features/observation_history.py": "9be9dbc80484674652984faed1176f181ee16f0c5451541483c03765ddf8c11f",
+    "src/reddit_sna/pipelines/observation_history.py": "f320364f279abe64e8e8cb7bd5347ac69607a419dd3ab5878e5b8635ced563bb",
+    "src/reddit_sna/models/activity_forecast.py": "a5e2333a02cd45657a77c65f6741c58ac95b84dc5a78896034b116726e2be0db",
+    "src/reddit_sna/evaluation/locked_metrics.py": "4cb9172da68a21fc09272321ecffe59259edc4e087ca5099c6e7d57d48af39d3",
+    "src/reddit_sna/evaluation/core_rule_acceptance.py": "e2576ad543179a91174697b2b9f83a6336b7e9b684101979b5f972bce511f65d",
+    "src/reddit_sna/evaluation/temporal_protocol.py": "b32349760b9a1a9b559301f5b80178a134356835c0abbec31194b2a21b76df9a",
+    "src/reddit_sna/evaluation/research.py": "37794a0ed012dadd53ac7685887e5adb486279e7661164a40f08679fc4e29962",
+    "src/reddit_sna/evaluation/research_protocol.py": "1796da267f07178573dfef603f1eaf13f9e8a5fb05c15f6b85353b38aefb4793",
+    "src/reddit_sna/features/activity.py": "7e1c1d53eac0f23cf1fc21cb9b2f557a8896793d0437ceaf6c73dc4cebc80127",
+    "src/reddit_sna/contracts.py": "1327adeac7351266ac364afdf9b458b62bbc7282189845195dfc2bf9e884dcd8",
+    "scripts/run_observation_history.py": "712cf0252c09cd0be3e7a8e9be88195f8536eb8d20a10147878a00fe41145c75",
+    "src/reddit_sna/models/transfer_budget.py": "efba42ce10c8173515a0b69258db5852d3da321feab4af704fa85b09a6eb107c",
+    "src/reddit_sna/pipelines/transfer_budget.py": "0fecbb437971ef20f9a272a0952799f25b2310ee6ae03d2fa6c29b51f05ff13c",
+    "scripts/run_transfer_budget.py": "477ad4b63b2b9ef9b1c95079edec9add7c3234b3be264b4a04c20796810aee94"
+  },
+  "installed_wheel_matches": {
+    "src\\reddit_sna\\models\\transfer_budget.py": true,
+    "src\\reddit_sna\\pipelines\\transfer_budget.py": true
+  }
+}

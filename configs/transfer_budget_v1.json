@@ -1,0 +1,66 @@
+{
+  "protocol_id": "transfer-budget-v1",
+  "prior_sha256": "3176def0940c0fda9d19741328110c2d2a8d95a8341b15f7e4f3a59465141d93",
+  "headline_sha256": "fe989f725d42af983f853da02f78fd36202cd0418717c5e90e4210f98b3925e8",
+  "cells": [
+    "pooled_budget_lr",
+    "domain_budget_lr",
+    "domain_budget_scaled_lr",
+    "pooled_budget_hgb",
+    "domain_budget_hgb"
+  ],
+  "candidate": "domain_budget_scaled_lr",
+  "comparators": [
+    "local_lr37",
+    "local_hgb37",
+    "augmented_lr37",
+    "augmented_hgb37",
+    "pooled_budget_lr",
+    "pooled_budget_hgb",
+    "domain_budget_hgb"
+  ],
+  "cohorts": [
+    "college-admissions-001",
+    "hockey-community-001"
+  ],
+  "origins": [
+    "2016-07",
+    "2016-08",
+    "2016-09",
+    "2016-10",
+    "2016-11",
+    "2016-12"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "cutoff": "2017-01",
+  "new_fit_budget": 210,
+  "preflight_fit_budget": 8,
+  "maximum_configuration_fits": 218,
+  "bootstrap": {
+    "draws": 2000,
+    "block_length": 3,
+    "seed": 2026
+  },
+  "exposure": "retrospective_already_observed",
+  "lr": {
+    "C": 1.0,
+    "max_iter": 3000,
+    "class_weight": null
+  },
+  "hgb": {
+    "learning_rate": 0.05,
+    "max_iter": 150,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 5,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "class_weight": null
+  },
+  "weight_policy": "N_target_head/(K*D_y*n_domain_y)",
+  "pooled_control": "N_target_head/(K*n_y)",
+  "source_only_class": "retain_and_disclose"
+}

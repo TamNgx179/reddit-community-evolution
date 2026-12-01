@@ -1,0 +1,17 @@
+{
+  "all_match": true,
+  "checks": {
+    "confusion_month": true,
+    "confusion_overall": true,
+    "decisions": true,
+    "keys": true,
+    "labels": true,
+    "monthly": true,
+    "overall": true,
+    "paired_bootstrap": true,
+    "per_class_month": true,
+    "probabilities": true,
+    "selection": true
+  },
+  "refit": true
+}
