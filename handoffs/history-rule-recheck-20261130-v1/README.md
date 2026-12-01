@@ -42,3 +42,13 @@ python scripts/run_locked_evaluation.py --predictions <extracted-package>/predic
 ```
 
 After Thanh adds the rule predictions, run the same evaluator on the combined table in a NEW output directory. Orient each paired difference as rule minus comparator. Evaluate dissolve false alarms separately for every seed. Require all four cohort/comparator contrasts to satisfy the protocol before reporting an overall pass. No rule acceptance result has been generated in this handoff.
+
+## Integration acceptance on 1 December
+
+The original ZIP and its bytes remain unchanged. The updated [protocol and recipient setup](../../docs/HISTORY_RULE_PROTOCOL.md#coordinator-acceptance--1-december-2026) documents the coordinator's acceptance of the newly merged Thanh/Trâm work. The [acceptance record](../../reports/tables/core-acceptance-20261201/acceptance.json) covers 25 passing checks, all 15,813 matching shared predictions, 42 independently recomputed model/seed scores and exact replay of six evaluation tables. The conditional rule's real-data execution is still a separate next step after Thanh's acknowledgement.
+
+Trâm's expanded seven-model CSV and evaluation are available at `reports/tables/history_rule_baselines_20261130` on main. They use exactly the same 1,757 evaluation cases. When combining them with Thanh's future output, add only `history_conditional_lr_v1` rows rather than appending duplicate LR/no-D/HGB rows. Keep reviewer submissions and the tracker answer key separate from this modelling package.
+
+## Coordinator evaluation
+
+The prediction-only acceptance command and complete freeze/evaluate/package/replay instructions are maintained in [HISTORY_RULE_PROTOCOL](../../docs/HISTORY_RULE_PROTOCOL.md#locked-coordinator-evaluator-and-replay). The [structured delivery state](../../reports/tables/core-acceptance-20261201/week7_week8_status.json) separates verified input preparation from the producer's still-required rule submission. Original ZIP contents, protocol and archived predictions are unchanged.

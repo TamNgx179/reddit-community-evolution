@@ -1,0 +1,39 @@
+{
+  "scope": "Coordinator-owned week 7 and week 8 acceptance tooling",
+  "status": "tooling_verified_awaiting_producer_predictions",
+  "week7": {
+    "evaluator_implemented": true,
+    "software_lock_created": true,
+    "software_lock_committed": false,
+    "preflight_real_frozen_cases": 1757,
+    "real_rule_predictions_received": false,
+    "four_real_acceptance_decisions": "awaiting_rule_predictions"
+  },
+  "week8": {
+    "evidence_packager_implemented": true,
+    "separate_process_clean_source_snapshot_test": "passed_synthetic_only",
+    "committed_clean_clone_real_replay": "pending_real_predictions_and_delivery_commit"
+  },
+  "verification": {
+    "command": "python -m unittest tests.unit.test_core_rule_acceptance tests.integration.test_core_rule_replay tests.unit.test_history_rule tests.unit.test_cohort_baselines tests.unit.test_locked_evaluation -v",
+    "tests": 38,
+    "failures": 0,
+    "errors": 0,
+    "runtime": {
+      "numpy": "2.3.3",
+      "pandas": "2.3.3",
+      "python": "3.13.3"
+    },
+    "original_archive_sha256": "2fb669cad77f9e773db16c7340af3fc8f6f331fb0c5dcbfd07b8cc82557479dd",
+    "evaluator_lock_sha256": "c22e9e921417623037728a77b18b8922e46fcc41d3f269f69adc5a7e006c6b21",
+    "source_hash_mode": "utf8_bytes_crlf_to_lf",
+    "teammate_source_modified": false
+  },
+  "required_input": [
+    "Producer rule_predictions.csv or predictions_with_rule.csv",
+    "Producer rule_run.json binding the original protocol acknowledgement and input hash"
+  ],
+  "protocol_changes": [],
+  "scope_boundary": "No model training, rule execution on behalf of another member, review annotation or report rewrite.",
+  "conclusion": "Input preparation and software checks are complete. No new rule performance or superiority result is claimed."
+}
