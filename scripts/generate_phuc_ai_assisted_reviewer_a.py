@@ -145,13 +145,12 @@ def generate(cases_path: Path, output: Path):
 - Status: **draft; not locked and not submitted**
 - Source read: blinded `reviewer/cases.json` only
 - Tracker answer key read before draft: no
-- Reviewer-B labels read before draft: no
+- Reviewer-B exposure: disclose the actual exposure history separately; this
+  generator cannot determine what its operator has previously seen.
 - AI assistance: yes; deterministic conservative rule implemented in
   `scripts/generate_phuc_ai_assisted_reviewer_a.py`
-- Important provenance limitation: the assistant had previously inspected the
-  existence/metadata of a reviewer-B ZIP in this conversation. Therefore this
-  draft must not be presented as unassisted human agreement or as a completely
-  independent AI assessment.
+- The generated draft must not be presented as unassisted human agreement.
+  Prior exposure to other reviewers' decisions may also affect independence.
 - Human adoption required: Phúc must inspect every row, change any judgment he
   disagrees with, record actual submission time, and only then compute a final
   SHA-256.

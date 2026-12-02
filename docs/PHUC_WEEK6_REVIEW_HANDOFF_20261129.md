@@ -37,6 +37,14 @@ SHA-256 của CSV là:
 Đây là **AI-assisted draft**, chưa có human judgment nào được tuyên bố. Phúc
 phải đọc từng dòng, sửa nếu cần và ghi thời điểm gửi thật trước khi khóa.
 
+Đính chính 02/12: Trước khi tạo nháp A, trợ lý đã đọc phân bố nhãn B và một số
+quyết định cụ thể trong provenance của ZIP B cũ. Vì vậy không tuyên bố A được
+chấm mù độc lập với B. File provenance gốc của bản nháp ghi chưa chính xác; giữ
+nguyên bản đó và cung cấp thêm bản đính chính riêng. Generator đã dùng các
+ngưỡng heuristic do AI chọn, không phải ngưỡng được rubric v1.1 phê duyệt; cần
+người chấm rà từng ca, đặc biệt các nhãn merge. Tóm tắt không chứng minh 31 ca
+đều được con người chấp nhận.
+
 ## Ranh giới chưa chạy
 
 Không chạy merger trên phiếu thật trong bước này. Theo protocol, cần chờ:
