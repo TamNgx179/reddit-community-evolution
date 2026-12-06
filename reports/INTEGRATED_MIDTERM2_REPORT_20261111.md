@@ -1,8 +1,9 @@
 # Integrated Midterm 2 Report
 ## Forecasting Structural Events in Reddit User Communities
 
-**Reporting scope:** Full-study diagnostics, Week 4 model comparison, human review and tracker audit, and the separate H1 HeTCo pilot  
-**Evidence cutoff:** 11 November 2026  
+**Reporting scope:** Full-study forecasting and label audit, the separate H1 pilot, and explicitly separated two-cohort sensitivity and transfer studies
+
+**Evidence cutoff:** 6 December 2026. The November full-study exports retain their original dates, references and evaluation protocol.
 **Primary full-study model:** `hier_lr_dynamic`
 
 > **Study-boundary note.** The full-study evaluation (1,269 community-month samples from January–September 2018) and the H1 HeTCo pilot (571 main-window samples from 2015) are separate studies with different reference labels and protocols. Their scores must not be pooled or placed in one model-ranking table. H1 does not replace or modify the full-study primary model.
@@ -37,6 +38,18 @@ The integrated analysis addresses four questions:
 The evidence is descriptive and comparative. It does not establish causal effects of features, universal superiority, or prospective performance on unseen future data.
 
 # 2. Dataset and Graph Construction
+
+## 2.1 What counts as a community?
+
+The substantive object of interest is a group of users whose interactions form a relatively cohesive part of a network. The observable object used here is more specific: **one block of a weighted Leiden partition of the monthly user reply graph**. This is a structural definition of an interaction community. It does not require that its users recognize a shared identity, discuss one topic, or belong to one named subreddit. A subreddit is a data-collection and activity context. A detected community is a set of users, and these two units must not be treated as interchangeable.
+
+For month t, let G_t=(V_t,E_t,w_t). V_t contains the users incident to retained reply interactions, and w_t(u,v) is the aggregated number of retained replies between u and v in either direction. Leiden returns a hard partition P_t of V_t. A community C_t is one block of P_t. Each observed user belongs to one block in that snapshot, although the same person can participate in several social settings. Users with no retained reply edge are outside this interaction graph, even if they authored other content.
+
+The implementation optimizes the weighted RBConfiguration objective at resolution gamma=1. This rewards within-block interaction weight relative to a degree-based null model. It is not a fixed minimum-density rule, a connected-component detector, or a manually selected list of large groups. Small and sparse blocks can therefore remain in the analysis. The pipeline records partition quality and connectivity, but neither quantity proves social-group identity. Monthly partitions are estimated independently. Numeric community IDs such as c12 are local identifiers, not persistent identities across months.
+
+Temporal continuity is established only afterwards by the declared overlap-and-importance rule. A community at t may have zero, one or several plausible successors at t+1. Consequently, the prediction unit is a **source community-month**, not an individual user, a subreddit, or an entire community lifetime. The operational question is: given C_t and information available through t, which of the six structural transitions will its membership support in the next observed snapshot? This connects community detection to the forecasting task without assuming that a stable social identity has already been observed.
+
+## 2.2 From records to the monthly interaction graph
 
 The full study uses 15 ConvoKit Reddit corpora and 45 monthly snapshots from January 2015 through September 2018. Each subreddit supplies an activity context. Detected communities consist of users who interact in the monthly reply network. Valid replies are represented as directed author-to-parent-author interactions, assigned to the UTC month of the child record. The undirected user projection aggregates reply counts in both directions.
 
@@ -327,9 +340,50 @@ We applied the locked ratio to the existing model probabilities in the three pre
 
 Counts are for seed 42. The full-study paired Macro-F1 difference is **−0.0283**, with a two-month-block 95% interval of **[−0.0759, +0.0088]**. The rule reduces false alarms in each cohort but loses grow and merge hits on the full study. Its development improvement therefore does not satisfy the intended tradeoff across cohorts. We retain the original decision rule for the primary report. [Selection protocol](tables/sna-feedback-20261111/dissolve_guard_protocol.json), [validation trials](tables/sna-feedback-20261111/dissolve_guard_selection.json), [cohort counts](tables/sna-feedback-20261111/dissolve_guard_counts.csv), and [paired intervals](tables/sna-feedback-20261111/dissolve_guard_intervals.csv).
 
+## 6.12 External-cohort paired errors and measurement sensitivity
+
+The separate college-admissions cohort contains 843 resolved evaluation cases and the hockey cohort 914, with label months January 2017–September 2018 and seeds 42/43/44. The new paired-case tables preserve each cohort, reference, month and seed. Joining their 5,271 seed-expanded records to the archived predictions reproduces every LR prediction and true label. These are 1,757 distinct evaluated cases repeated across seeds, not 5,271 independent observations. The case export contains 11 distinct examples from correct/incorrect and grow/merge-to-dissolve categories, despite its historical filename referring to 12. Categories without a qualifying distinct case are not filled with invented examples. These cases illustrate mechanisms and counterexamples rather than estimate their prevalence. Their features at t are not a new blinded review of the event labels.
+
+The external GED sensitivity study reconstructs the baseline from all retained inclusion pairs, then changes link thresholds to 0.45/0.55 or the dissolve threshold to 0.05/0.15, keeping the partitions and predictions fixed. Across all observed transitions, baseline resolved counts are 1,407 of 2,097 for college and 1,588 of 2,868 for hockey. These are full-period label-eligibility counts, not the 843/914 final prediction denominators. Lowering the dissolve threshold to 0.05 reduces these resolved counts to 1,331 and 1,394. This shows that apparent disappearance versus ambiguity depends materially on the observation rule.
+
+Alternative labels are scored only where frozen predictions exist. Comparing original labels on the original case set, original labels on the common retained set, and alternative labels on that same retained set separates selection changes from relabelling. No forecaster or partition was retrained in this sensitivity analysis. A score change under a different target definition is therefore not a model improvement. Raw graph/membership inputs were not part of the sensitivity analyst's aggregate handoff, although their source manifests are retained by the coordinator. This is an input-scope distinction, not evidence that the project lost those snapshots. Detailed results remain in the separate GED sensitivity report and paired-case tables.
+
+## 6.13 What do the history and transfer controls establish?
+
+Two bounded studies preserve the same external cohort keys and labels. The observation-history study retains the original 37 inputs and tests four availability interactions separately from adding historical training rows. Its development selection rejects the interaction candidate on both cohorts. The transfer-budget study then isolates total loss mass, source/target influence within an event and weighted normalization using five fixed LR/HGB cells. All weights and scaler statistics use training rows preceding the relevant development origin.
+
+| Fixed comparison | College Macro-F1 | Hockey Macro-F1 | Interpretation |
+|---|---:|---:|---|
+| Existing local LR37 | 0.2508 | 0.3584 | Retained external reference method. |
+| Original pooled HGB37 | 0.2443 | 0.3667 | Same historical source mixture without the new domain budget. |
+| Predeclared domain-budget LR with weighted scaler | 0.2486 | 0.3591 | Fails the development gate on both cohorts. |
+| Matched domain-budget HGB control | 0.2591 | 0.3894 | Favorable retrospective point estimates, not a selected proposed replacement. |
+
+The HGB control's gain over original pooled HGB is +0.0148 on college and +0.0227 on hockey. Both paired 95% intervals include zero. The loss-only domain-balanced LR and weighted-scaler LR also differ, so the contribution cannot be attributed simply to adding more data or to historical features. These controls narrow the next hypothesis to training-source influence and dissolve/event tradeoffs. They do not establish a consistently superior proposed method. The existing primary models remain unchanged. Per-class/month errors, conserved loss budgets, original-anchor checks and separate full-refit replay are recorded in the two study reports and their portable handoffs.
+
 # 7. Human Review, Adjudication, Tracker Comparison, and Lineage
 
 ## 7.1 Reviewer agreement and provenance
+
+### What are the 60 diagnostic cases?
+
+A case is one focal source community C_t and its transition to the next observed month. It is not a single post, a user account, or 60 different subreddits. The panel was sampled from the original full-study development period, with feature months January–March 2017. It is separate from the 1,269-case final forecast comparison, the two external cohorts and the later 31-case review cycle.
+
+| Hidden machine stratum used for sampling | Cases | Diagnostic question |
+|---|---:|---|
+| dissolve | 24 | Does the evidence support loss of observed structural continuity, or only insufficient observation? |
+| unresolved | 24 | Is the ambiguity due to weak overlap, competing predecessors/successors, or insufficient evidence? |
+| grow | 6 | Is there one identifiable continuation with increased size rather than absorption into a larger group? |
+| merge | 6 | Do multiple predecessors support a common successor rather than one survivor inside a large group? |
+| Total | 60 | Inspect the distinction between the tracker rule and evidence-based structural interpretation. |
+
+The seed is 20261031. Selection uses round-robin month/size bins within each machine-event stratum, not model predictions or reviewer disagreements. These are called difficult cases because their **sampling design targets difficult interpretation boundaries**, especially dissolve versus unresolved and grow versus merge. It does not mean that all 60 were proven mislabelled or objectively difficult by a measured score. Stable, shrink and split were not separate sampling strata, so the panel does not validate all six event classes equally.
+
+Review evidence includes the focal members, overlapping next-month groups, relevant predecessors, relative group sizes and available interaction/lineage evidence. Case-local identifiers conceal raw identities. Tracker labels, inclusion thresholds, model predictions and the other submission are excluded from the intended reviewer view. Six earlier pilot cases from October–December 2016 are excluded from these 60. Review decisions, confidence and reasons are retained separately from the machine labels and original forecast targets.
+
+The panel asks whether the supplied observations justify an event interpretation. For example, no visible successor can satisfy the tracker dissolve rule while a reviewer chooses unresolved because the original members are no longer observable. Neither decision alone establishes that a real social group ceased to exist. Agreement between submitted forms, comparison with the tracker and social validity are therefore three distinct questions. The panel is a diagnostic audit, not a random-sample estimate of whole-dataset label accuracy. Sampling and distribution details are documented in the label-review procedure.
+
+### Recorded outcomes
 
 The diagnostic panel contains 60 stratified cases. The two submitted review forms agreed on 47 of 60 cases (78.33%), with unweighted nominal Cohen's kappa of 0.4433. There were 13 disagreements.
 
@@ -515,15 +569,15 @@ The paired difference was +0.0106 Macro-F1 (95% interval [−0.0268, +0.0559], 2
 
 # 10. Conclusion
 
-This integrated analysis combines label coverage, predictive evaluation, error diagnostics, reviewer agreement, tracker comparison, lineage verification, Week 4 paired model comparison, and a separately scoped H1 pilot.
+The study demonstrates a reproducible pipeline for forecasting **structural transitions of observed reply communities**. It does not treat a subreddit, an algorithmic partition and a socially recognized group as the same object. The contribution is the connection between a precise community-month definition, explicit label eligibility, matched forecasting comparisons and evidence that explains when a model or target definition changes the conclusion.
 
-The full-study community-month label coverage is 64.78%, with 7,490 resolved, 4,072 unresolved, and 183 terminally censored records. The final 2018 prediction cohort contains 1,269 resolved cases and is highly imbalanced. `hier_lr_dynamic` achieves Macro-F1 0.4117, compared with 0.3880 for `hier_hgb_dynamic`, but the paired comparison yields 29 proposed-only correct versus 35 HGB-only correct cases. Weak grow, merge, and stable recall remains a central limitation.
+Three findings answer the research questions. First, the tracker resolves 7,490 of 11,562 observed transitions, giving community-month coverage of 64.78%, with 183 terminal records censored separately. Model performance therefore describes the resolved subset. Both the full-study and external threshold analyses show that the dissolve/unresolved boundary changes coverage. The 60-case targeted panel explains one important interpretation gap: insufficient next-month observation can produce review-unresolved versus tracker-dissolve. Its 47/60 submitted-form agreement and 26/60 tracker matches describe that panel, not the accuracy of every dataset label.
 
-The 60-case review panel shows 78.33% agreement between submitted forms (kappa 0.4433), followed by 13 adjudications and 26/60 matches with the frozen tracker. AI-assistance provenance and stratified sampling limit the scope of this evidence. The separate six-case automated supplement is not human review. The source-lineage audit distinguishes predecessor status from member-activity history.
+Second, hierarchical LR achieves 0.4117 Macro-F1 versus 0.3880 for hierarchical HGB on the 1,269-case full-study comparison, while HGB has six more individually correct cases per seed. The paired interval includes zero. Higher Macro-F1 is a class-weighted performance result, not proof of a uniformly better predictor. Class/month and paired-case analyses locate the main challenge in sparse grow/merge events and the tradeoff between missing such events and raising false events on true dissolve communities.
 
-Finally, the separate 2015 H1 pilot does not support its predicted mechanism. Although v5 raises Macro-F1 slightly, it increases missed events and reduces event recall in the overlap stratum. HeTCo v4 therefore remains the pilot primary, while the full-study `hier_lr_dynamic` primary remains unchanged.
+Third, matched ablations provide actionable evidence without changing the problem to obtain a favorable score. The separate H1 pilot does not support its predicted event-recall mechanism. The external observation and source-budget studies do not select a replacement LR candidate. Domain-balanced HGB gives higher point estimates on both external cohorts, but its intervals still include zero. These findings support investigating source influence and the dissolve/event decision using locked controls, rather than claiming that more complexity or more training rows have solved community evolution forecasting.
 
-Future work should prioritize better resolution and independent validation of ambiguous transitions, improved discrimination of grow and merge from dissolve, and prospective evaluation on genuinely unseen time periods. Any future model change should be assessed on matched cases and reported with both class-balanced metrics and paired correctness outcomes.
+The full-study LR and separate H1 v4 primaries are retained. A stronger superiority claim requires a fixed method evaluated on a genuinely new cohort or period with adequate rare-event support and independently justified event interpretations. Until then, the defensible result is a working, auditable structural forecasting system with a quantified applicability boundary, explicit measurement sensitivity and concrete evidence about its error mechanisms.
 
 ---
 
@@ -615,6 +669,7 @@ Future work should prioritize better resolution and independent validation of am
 
 # References and reproducibility
 
+- S. Fortunato, “Community Detection in Graphs,” *Physics Reports*, vol. 486, pp. 75–174, 2010. [Paper](https://arxiv.org/abs/0906.0612).
 - CornellNLP, *Reddit Corpus by subreddit*. [Corpus documentation](https://convokit.cornell.edu/documentation/subreddit.html).
 - J. P. Chang et al., “ConvoKit: A Toolkit for the Analysis of Conversations,” *SIGDIAL*, 2020. [Paper](https://www.cs.cornell.edu/~cristian/ConvoKit_Demo_Paper_files/convokit-demo-paper.pdf).
 - J. Baumgartner et al., “The Pushshift Reddit Dataset,” *ICWSM*, 2020. [Paper](https://doi.org/10.1609/icwsm.v14i1.7347).
@@ -622,6 +677,8 @@ Future work should prioritize better resolution and independent validation of am
 - P. Bródka, S. Saganowski, and P. Kazienko, “GED: The Method for Group Evolution Discovery in Social Networks,” *Social Network Analysis and Mining*, 2013. [Paper](https://doi.org/10.1007/s13278-012-0058-8).
 
 The [Week 4 handoff](../docs/WEEK4_HANDOFF.md) provides the frozen inputs, checksums and replay commands. The [executed notebook](../notebooks/INTEGRATED_MIDTERM2_NOTEBOOK_20261111.ipynb) shows figures and outputs. For the paired interval, use `paired_tables` with 1,000 draws, block length 2 and bootstrap seed 20261031 on the full-study final predictions, normalizing the legacy window field to `final`.
+
+The separate external-cohort studies use 2,000 draws, three-month blocks and seed 2026. Their result protocols do not retroactively change the historical full-study interval. See [GED sensitivity](ANH_GED_THRESHOLD_SENSITIVITY.md), [paired case analysis](tables/tram_cohort_paired_analysis_20261206/REPRESENTATIVE_CASES_NOTES.md), [observation-history controls](OBSERVATION_HISTORY_STUDY.md) and [source-budget controls](TRANSFER_BUDGET_STUDY.md). Portable replay inputs are in [the observation handoff](../handoffs/observation-history-v1/README.md) and [the source-budget handoff](../handoffs/transfer-budget-v1/README.md).
 
 
 # Appendix — Experimental plan and evidence

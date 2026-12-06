@@ -49,6 +49,16 @@ population prevalence or whole-dataset label accuracy.
 The coordinator keeps `coordinator/answer_key.json`, sampling strata and source
 mapping private. Distribute **only** the appropriate reviewer ZIP:
 
+### What “60 difficult cases” means
+
+The case unit is one source community and its next-month transition. The 24/24/6/6 allocation deliberately emphasizes dissolve versus unresolved and grow versus merge. “Difficult” describes this diagnostic selection purpose. It is not a measured hardness score, proof that every selected tracker label is wrong, or a sample of model disagreements. Stable, shrink and split are not separate sampling strata in this panel.
+
+Reviewers inspect the focal members, overlapping successors, relevant predecessor structure, group sizes and supplied interaction evidence. They must distinguish affirmative evidence of structural continuation or fragmentation from missing observation. Seeing no old members in the next graph alone cannot establish social dissolution. A reviewer can select unresolved even when the machine's observed-network rule assigns dissolve. Such disagreements test interpretation and evidence sufficiency, rather than automatically invalidating the algorithm.
+
+The original 60-case panel has a saved 47/60 submitted-form agreement result, 13 adjudications and a subsequent 26/60 tracker match result. Its recorded submission provenance remains part of the interpretation. These outcomes belong to the original cycle and must not be confused with the later 31-case cycle in the current coordinator status above. The 60-case aggregate outcome files are under `reports/tables/human-review-20261107/`. Preserve their dated intake summaries rather than treating an earlier “pending adjudication” flag as the latest final outcome. The [integrated report, Section 7](../reports/INTEGRATED_MIDTERM2_REPORT_20261111.md#7-human-review-adjudication-tracker-comparison-and-lineage) explains sampling, recorded outcomes and what they can support.
+
+### Reviewer files
+
 | Phase | Reviewer 1 | Reviewer 2 |
 |---|---|---|
 | Pilot | `pilot-reviewer_1.zip` | `pilot-reviewer_2.zip` |
