@@ -1,0 +1,7 @@
+cohort,old_model,new_model,prediction_mismatches,truth_mismatches,max_probability_difference,training_row_order_changed,feature_order_changed,feature_set_equal
+college-admissions-001,hier_lr_dynamic,local_lr37,0,0,0.0,False,False,True
+hockey-community-001,hier_lr_dynamic,local_lr37,0,0,0.0,False,False,True
+college-admissions-001,hier_hgb_dynamic,local_hgb37,0,0,0.0,False,False,True
+hockey-community-001,hier_hgb_dynamic,local_hgb37,0,0,0.0,False,False,True
+college-admissions-001,A_no_dynamics_matched,local_lr28,0,0,0.0,False,False,True
+hockey-community-001,A_no_dynamics_matched,local_lr28,0,0,0.0,False,False,True

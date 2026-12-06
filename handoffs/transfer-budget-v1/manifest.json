@@ -1,0 +1,16 @@
+{
+  "protocol_sha256": "0a11d39c6458a9479e17c0814c997975a6b0c42eb61cd2785839e54c763b547f",
+  "config_sha256": "4de86cbac8406f8a2a71deca37ef5a7d84eace20d23622b685a30a379cfd3764",
+  "bundle_sha256": "a0bfb8c4fc6f563efaf215880cc4803bcc0f9a3063cd2ad524edc63b821f45a9",
+  "bundle_bytes": 10551631,
+  "source_snapshot_refit_all_match": true,
+  "runtime": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.7.0"
+  },
+  "scope": "Unblinded numeric model inputs/results. No raw corpora, reviewer submissions, identity mappings, answer keys or model pickles."
+}

@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "independent_score_groups": 84,
+  "maximum_absolute_metric_error": 8.326672684688674e-17,
+  "new_configuration_fits": 210,
+  "original_anchor_preflight_fits": 8,
+  "total_configuration_fits": 218,
+  "all_cutoffs_valid": true,
+  "all_training_keys_matched": true,
+  "head_class_and_domain_masses_conserved": true,
+  "loss_only_and_scaled_lr_weights_match": true,
+  "automatic_class_weights_disabled": true
+}

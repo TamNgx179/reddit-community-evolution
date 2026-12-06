@@ -1,0 +1,27 @@
+{
+  "archive_sha256": "2fb669cad77f9e773db16c7340af3fc8f6f331fb0c5dcbfd07b8cc82557479dd",
+  "chronology": "Local software lock only. A committed lock and producer submission record are needed to establish execution order.",
+  "cohorts": [
+    "college-admissions-001",
+    "hockey-community-001"
+  ],
+  "created_utc": "2026-12-01T14:07:25.359755+00:00",
+  "exposure": "retrospective_already_observed",
+  "git_base_commit": "b4006e0e23a2420fef5ee998649a6ca51c54896f",
+  "protocol_sha256": "d951a789bd3e510f1b87968b1d9a852d4e51b2276c9272c5a4f42a2f23d39611",
+  "runtime": {
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "python": "3.13.3"
+  },
+  "schema_version": 1,
+  "source_hash_mode": "utf8_bytes_crlf_to_lf",
+  "source_sha256": {
+    "scripts/run_core_rule_acceptance.py": "9316578c0a452a222898f68b0e3fa19a1c4b7d2cf2323027158032885718e8af",
+    "src/reddit_sna/contracts.py": "1327adeac7351266ac364afdf9b458b62bbc7282189845195dfc2bf9e884dcd8",
+    "src/reddit_sna/evaluation/core_rule_acceptance.py": "e2576ad543179a91174697b2b9f83a6336b7e9b684101979b5f972bce511f65d",
+    "src/reddit_sna/evaluation/history_rule.py": "e103825ae7d30c3fabac2f767eb694ae76dcaac647fea094282e5ac61335bf30",
+    "src/reddit_sna/evaluation/locked_metrics.py": "4cb9172da68a21fc09272321ecffe59259edc4e087ca5099c6e7d57d48af39d3"
+  },
+  "status": "awaiting_rule_predictions"
+}

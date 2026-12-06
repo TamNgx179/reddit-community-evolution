@@ -1,0 +1,7 @@
+table,rows,differing_cells_beyond_tolerance,max_numeric_difference
+confusion_month.csv,31752,0,0.0
+confusion_overall.csv,1512,0,0.0
+monthly.csv,882,0,0.0
+overall.csv,42,0,0.0
+paired_bootstrap.csv,42,0,0.0
+per_class_month.csv,5292,0,0.0

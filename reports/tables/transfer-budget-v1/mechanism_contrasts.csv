@@ -1,0 +1,9 @@
+cohort,mechanism,left,right,delta,ci_low,ci_high
+college-admissions-001,Loss normalization,pooled_budget_lr,augmented_lr37,0.0116145580618477,0.0014532553698242,0.0292748847190857
+college-admissions-001,Domain balance in LR,domain_budget_lr,pooled_budget_lr,0.0049267198367529,-0.0534164899289992,0.0671943656294587
+college-admissions-001,Weighted LR scaler,domain_budget_scaled_lr,domain_budget_lr,-2.908338417997869e-05,-0.0049937394774017,0.0051280341132088
+college-admissions-001,Domain balance in HGB,domain_budget_hgb,pooled_budget_hgb,0.0079633197456221,-0.0160377763212667,0.0291400002344022
+hockey-community-001,Loss normalization,pooled_budget_lr,augmented_lr37,-0.012761796071108,-0.0326760351340436,0.0067187660359481
+hockey-community-001,Domain balance in LR,domain_budget_lr,pooled_budget_lr,0.054024827212802,0.0022076604991047,0.0865953835716583
+hockey-community-001,Weighted LR scaler,domain_budget_scaled_lr,domain_budget_lr,-0.0092822238284398,-0.0254589251108561,0.0117436033626339
+hockey-community-001,Domain balance in HGB,domain_budget_hgb,pooled_budget_hgb,0.0202203708676623,-0.032949736912377,0.0740229074884602

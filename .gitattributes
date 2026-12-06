@@ -19,3 +19,18 @@ data/processed/**/*.sqlite filter=lfs diff=lfs merge=lfs -text
 /configs/history-rule-recheck-20261130-v1.json text eol=lf
 /docs/history-rule-recheck-20261130-v1.sha256 text eol=lf
 /handoffs/history-rule-recheck-20261130-v1/** -text
+
+# Numeric coordinator acceptance evidence is also verified by its original bytes.
+/reports/tables/core-acceptance-20261201/** -text
+
+# Preserve the observation-study locks, inputs and numeric evidence byte for byte.
+/configs/observation_history_v1.json -text
+/reports/tables/observation-history-v1/** -text
+/handoffs/observation-history-v1/** -text
+
+# Preserve the independent transfer-budget study's frozen numeric bytes.
+/configs/transfer_budget_v1.json -text
+/reports/tables/transfer-budget-v1/** -text
+/handoffs/transfer-budget-v1/** -text
+# The archived headline CSV was frozen with CRLF bytes. Preserve that hash on all hosts.
+/reports/tables/history_rule_baselines_20261130/predictions_cohort_baselines.csv text eol=crlf

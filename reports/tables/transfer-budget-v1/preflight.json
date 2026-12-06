@@ -1,0 +1,58 @@
+[
+  {
+    "cohort": "college-admissions-001",
+    "max_probability_difference": 0.0,
+    "model": "local_lr37",
+    "n": 843,
+    "prediction_mismatches": 0
+  },
+  {
+    "cohort": "college-admissions-001",
+    "max_probability_difference": 0.0,
+    "model": "local_hgb37",
+    "n": 843,
+    "prediction_mismatches": 0
+  },
+  {
+    "cohort": "college-admissions-001",
+    "max_probability_difference": 0.0,
+    "model": "augmented_lr37",
+    "n": 843,
+    "prediction_mismatches": 0
+  },
+  {
+    "cohort": "college-admissions-001",
+    "max_probability_difference": 0.0,
+    "model": "augmented_hgb37",
+    "n": 843,
+    "prediction_mismatches": 0
+  },
+  {
+    "cohort": "hockey-community-001",
+    "max_probability_difference": 0.0,
+    "model": "local_lr37",
+    "n": 914,
+    "prediction_mismatches": 0
+  },
+  {
+    "cohort": "hockey-community-001",
+    "max_probability_difference": 0.0,
+    "model": "local_hgb37",
+    "n": 914,
+    "prediction_mismatches": 0
+  },
+  {
+    "cohort": "hockey-community-001",
+    "max_probability_difference": 0.0,
+    "model": "augmented_lr37",
+    "n": 914,
+    "prediction_mismatches": 0
+  },
+  {
+    "cohort": "hockey-community-001",
+    "max_probability_difference": 0.0,
+    "model": "augmented_hgb37",
+    "n": 914,
+    "prediction_mismatches": 0
+  }
+]

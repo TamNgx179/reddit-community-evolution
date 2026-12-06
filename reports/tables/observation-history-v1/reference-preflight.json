@@ -1,0 +1,23 @@
+{
+  "all_frozen_labels_reproduced": true,
+  "comparisons": [
+    {
+      "cohort": "college-admissions-001",
+      "max_probability_difference": 0.0,
+      "n": 843,
+      "ypred_mismatches": 0
+    },
+    {
+      "cohort": "hockey-community-001",
+      "max_probability_difference": 0.0,
+      "n": 914,
+      "ypred_mismatches": 0
+    }
+  ],
+  "runtime": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "sklearn": "1.9.1"
+  },
+  "verification_configuration_fits": 2
+}

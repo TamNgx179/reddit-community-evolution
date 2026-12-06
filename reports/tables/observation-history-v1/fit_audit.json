@@ -1,0 +1,22 @@
+{
+  "configuration_fits": 378,
+  "all_fold_cutoffs_valid": true,
+  "same_regime_training_keys_equal": true,
+  "source_snapshot_refit": {
+    "all_match": true,
+    "checks": {
+      "confusion_month": true,
+      "confusion_overall": true,
+      "labels": true,
+      "monthly": true,
+      "overall": true,
+      "paired_bootstrap": true,
+      "per_class_month": true,
+      "probabilities": true,
+      "selection": true
+    },
+    "note": "Source-snapshot or Git-clone status requires an external provenance record.",
+    "refit": true
+  },
+  "snapshot_scope": "Base commit plus explicit uncommitted feature overlay. Not a committed feature-clone certificate."
+}

@@ -49,6 +49,7 @@ All seven demonstration, analysis and research notebooks listed above contain ex
 | [Runbook](docs/RUNBOOK.md) | Data download, environment/kernel setup, pipeline/notebook commands, verification and offline handoff |
 | [Results and evidence](docs/RESULTS.md) | Current acceptance, scores/support, limitations, historical run provenance and presentation outline |
 | [Label review](docs/LABEL_REVIEW.md) | Blinded sampling, independent annotation and adjudication |
+| [History-rule protocol and shared handoff](docs/HISTORY_RULE_PROTOCOL.md) | Locked cohort inputs, exact recipient setup, coordinator acceptance and remaining rule-evaluation steps |
 | [Phúc week 3–4 work plan](docs/PHUC-WEEK3-WEEK4.md) | Vietnamese task board, dependencies, recipient review intake and frozen-input coverage commands |
 | [Phúc week 4 results](docs/PHUC-WEEK4-RESULTS.md) | Agreement provenance, full-study coverage and 45-month graph-audit handoff |
 | [Eight-week assignment](PHAN-CONG-SNA-8-TUAN.md) | Individual responsibilities and pair milestones |
@@ -155,6 +156,20 @@ The integrated notebook presents aggregate confirmation and agreement evidence
 after these stages complete. Missing inputs fail explicitly.
 
 ## Development observability audit
+
+The bounded [observation-history study](reports/OBSERVATION_HISTORY_STUDY.md)
+tests missingness interactions separately from historical training support.
+Its [executed notebook](notebooks/core/09_observation_history_study.ipynb)
+contains five charts and the actual development decisions. The
+[portable handoff](handoffs/observation-history-v1/README.md) includes pinned
+runtime requirements, numeric inputs, results and checksums for a full refit.
+The existing primary method and five headline baseline roles remain unchanged.
+
+The [source-budget study](reports/TRANSFER_BUDGET_STUDY.md) separately tests
+within-event source influence, total loss mass and weighted normalization.
+Its [executed notebook](notebooks/core/10_transfer_budget_study.ipynb) and
+[portable handoff](handoffs/transfer-budget-v1/README.md) retain the fixed
+development decisions and matched LR/HGB controls.
 
 `audit-continuity --protocol configs/continuity_audit.toml --study <completed-study>
 --output <fresh-artifacts-directory>` measures direct membership-match candidates

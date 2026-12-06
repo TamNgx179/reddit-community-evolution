@@ -4,6 +4,20 @@ Use [the runbook](RUNBOOK.md) to produce matching inputs and [methods](METHODS.m
 
 The generated tracker labels are operational pseudo-labels. This procedure reviews whether observed membership transitions support the documented structural labels. Membership evidence alone cannot establish that a social group formed or dissolved. Independent social validation would also require an ethically reviewed, separately specified context/annotation design.
 
+## Current coordinator status — 1 December 2026
+
+The official guidance is [rubric v1.1](REVIEW-RUBRIC-V1.1.md), status `frozen_v1.1`. The historical preparation notes below describe earlier stages and do not override the frozen guidance. Freezing the rubric does not certify that reviewers have submitted their forms or that observed social groups have been independently validated.
+
+The current November cycle contains **31 diagnostic cases**, distinct from the earlier 60-case development panel. Its preparation is documented on branch `codex/phuc-label-review-20261122` in `docs/PHUC_DANG_LABEL_REVIEW_HANDOFF_20261122.md`. Do not pair a 31-case form with a reviewer submission from the 60-case cycle.
+
+Reviewer B's 31-row CSV was received and locked on 1 December, after the coordinator confirmed that the supplied ZIP is authoritative. The accepted CSV SHA-256 is `5783e08e094e43e08940d166d630d5691e4e61bb23a7813b056f8e31c4cfd6a3`. The earlier message digest beginning `fa161ddb` did not match the submitted ZIP or its members and is superseded, rather than treated as a successful verification. The original ZIP and all original files were preserved locally. A new coordinator checksum inventory records their actual filenames and bytes, because the submitted checksum list contains a concatenated line and an outdated provenance filename.
+
+The file contains 31 unique IDs with valid nonblank labels, confidence and rationales. Matching its IDs to the actual 31-case packet still requires that packet's blinded index. The submission's original provenance declares automated/AI-assisted label preparation and is retained unchanged. Coordinator acceptance records receipt and byte integrity, not unaided human independence, packet-level evidence sufficiency or correctness of the judgments.
+
+The latest available Phúc week-six branch documents a 31-case **draft** on Phúc's machine. No final reviewer-A CSV or ZIP for this cycle was found in the checked remote branches, repository releases or coordinator's local files. It is not a locked submission. Do not reconstruct A from the generator, use an older review form or open the tracker key to fill this gap.
+
+After A arrives, preserve and hash its submitted original, record the actual submission confirmation and provenance, and compare the A/B ID sets with the same blinded packet. Only after both forms are locked may the coordinator release the two forms and the corresponding tracker answer key for agreement and comparison. Preserve the two pre-discussion forms, report seven-label confusion and Cohen kappa with undefined cases explicit, and record adjudication separately. Until then, agreement and tracker comparison for this cycle remain uncomputed. Keep the answer key and raw case files out of modelling handoffs and public commits.
+
 ## Prepare a local blinded package
 
 ```powershell
@@ -34,6 +48,16 @@ population prevalence or whole-dataset label accuracy.
 
 The coordinator keeps `coordinator/answer_key.json`, sampling strata and source
 mapping private. Distribute **only** the appropriate reviewer ZIP:
+
+### What “60 difficult cases” means
+
+The case unit is one source community and its next-month transition. The 24/24/6/6 allocation deliberately emphasizes dissolve versus unresolved and grow versus merge. “Difficult” describes this diagnostic selection purpose. It is not a measured hardness score, proof that every selected tracker label is wrong, or a sample of model disagreements. Stable, shrink and split are not separate sampling strata in this panel.
+
+Reviewers inspect the focal members, overlapping successors, relevant predecessor structure, group sizes and supplied interaction evidence. They must distinguish affirmative evidence of structural continuation or fragmentation from missing observation. Seeing no old members in the next graph alone cannot establish social dissolution. A reviewer can select unresolved even when the machine's observed-network rule assigns dissolve. Such disagreements test interpretation and evidence sufficiency, rather than automatically invalidating the algorithm.
+
+The original 60-case panel has a saved 47/60 submitted-form agreement result, 13 adjudications and a subsequent 26/60 tracker match result. Its recorded submission provenance remains part of the interpretation. These outcomes belong to the original cycle and must not be confused with the later 31-case cycle in the current coordinator status above. The 60-case aggregate outcome files are under `reports/tables/human-review-20261107/`. Preserve their dated intake summaries rather than treating an earlier “pending adjudication” flag as the latest final outcome. The [integrated report, Section 7](../reports/INTEGRATED_MIDTERM2_REPORT_20261111.md#7-human-review-adjudication-tracker-comparison-and-lineage) explains sampling, recorded outcomes and what they can support.
+
+### Reviewer files
 
 | Phase | Reviewer 1 | Reviewer 2 |
 |---|---|---|
@@ -100,10 +124,10 @@ review cases. Do not distribute coordinator material with the reviewer ZIP.
 
 ## Two independent reviewers
 
-### Proposed rubric v1.1 from the coordinator's message
+### Official rubric v1.1 and historical preparation notes
 
-The [Vietnamese rubric proposal v1.1](REVIEW-RUBRIC-V1.1.md) records Tâm's
-clarifications supplied by Phúc on 3 November. It remains proposed, not frozen.
+The [Vietnamese rubric v1.1](REVIEW-RUBRIC-V1.1.md) records Tâm's
+clarifications supplied by Phúc on 3 November and the recorded coordinator confirmation on 4 November. It is the official `frozen_v1.1` guidance.
 In particular, no graph membership or authored activity can support an
 observed-network dissolve judgment only when the two-month data scope and
 filters are established; missing or unknown observation warrants unresolved.
@@ -111,7 +135,7 @@ Internal packet consistency alone does not establish that observation condition.
 Small groups entering large groups and diffuse memberships require explicit
 continuation evidence before grow/merge/split judgments. Keep AI suggestions and
 actual human decisions separate, disclose assistance and preserve every version.
-Record actual pilot agreement and a freeze date before main annotation.
+Record actual packet receipt, exposure and submission dates separately from the rubric freeze.
 
 On 4 November, Phúc selected this v1.1 proposal as the working guidance he
 asks Đăng to use. The [Vietnamese practical guide](PHUC-DANG-CACH-CHAM.md)
@@ -190,7 +214,7 @@ The coordinator records completion timestamps and exposure history, then compare
 
 Report sampled/annotated/adjudicated counts by hidden sampling stratum, missing submissions, disagreements, unresolved cases and confidence. Compare algorithm labels only after adjudication and include both all-reviewed coverage and the eligible subset; do not discard disagreement to inflate agreement. Distinguish exact rule conformance from independent structural plausibility and from social ground truth. Preserve failed/negative cases. Do not revise thresholds using inspected held-out cases and then call the same cases independent validation.
 
-Current generated status is `prepared_pending_human_annotation`. No human labels, agreement scores or social validation are produced automatically by the tool.
+The preparation tool's initial generated status is `prepared_pending_human_annotation`. It is not a live submission ledger. Use the dated coordinator status above for the current 31-case cycle. No human labels, agreement scores or social validation are produced automatically by the preparation tool.
 
 ## Full-study panels and submitted assessments
 

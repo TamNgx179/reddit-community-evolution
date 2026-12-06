@@ -1,0 +1,168 @@
+{
+  "status": "passed_preparation_and_existing_baseline_acceptance",
+  "checked_utc": "2026-12-01T13:39:48.211700+00:00",
+  "base_commit": "b4006e0e23a2420fef5ee998649a6ca51c54896f",
+  "protocol_sha256": "d951a789bd3e510f1b87968b1d9a852d4e51b2276c9272c5a4f42a2f23d39611",
+  "package_zip_sha256": "2fb669cad77f9e773db16c7340af3fc8f6f331fb0c5dcbfd07b8cc82557479dd",
+  "cohorts": {
+    "college-admissions-001": {
+      "samples": 843,
+      "training_cases": 564,
+      "models": 7,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "evaluation_months": [
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09",
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03",
+        "2018-04",
+        "2018-05",
+        "2018-06",
+        "2018-07",
+        "2018-08",
+        "2018-09"
+      ],
+      "history_available": 578,
+      "history_unavailable": 265,
+      "class_support": {
+        "split": 6,
+        "dissolve": 781,
+        "shrink": 42,
+        "grow": 6,
+        "merge": 6,
+        "stable": 2
+      },
+      "all_keys_and_labels_matched": true
+    },
+    "hockey-community-001": {
+      "samples": 914,
+      "training_cases": 674,
+      "models": 7,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "evaluation_months": [
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09",
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03",
+        "2018-04",
+        "2018-05",
+        "2018-06",
+        "2018-07",
+        "2018-08",
+        "2018-09"
+      ],
+      "history_available": 608,
+      "history_unavailable": 306,
+      "class_support": {
+        "dissolve": 828,
+        "split": 14,
+        "shrink": 31,
+        "grow": 16,
+        "merge": 24,
+        "stable": 1
+      },
+      "all_keys_and_labels_matched": true
+    }
+  },
+  "matched_archived_predictions": 15813,
+  "baseline_prediction_rows": 36897,
+  "independent_metric_groups": 42,
+  "maximum_absolute_metric_error": 5.551115123125783e-17,
+  "replay_tables": [
+    {
+      "table": "confusion_month.csv",
+      "rows": 31752,
+      "differing_cells_beyond_tolerance": 0,
+      "max_numeric_difference": 0.0
+    },
+    {
+      "table": "confusion_overall.csv",
+      "rows": 1512,
+      "differing_cells_beyond_tolerance": 0,
+      "max_numeric_difference": 0.0
+    },
+    {
+      "table": "monthly.csv",
+      "rows": 882,
+      "differing_cells_beyond_tolerance": 0,
+      "max_numeric_difference": 0.0
+    },
+    {
+      "table": "overall.csv",
+      "rows": 42,
+      "differing_cells_beyond_tolerance": 0,
+      "max_numeric_difference": 0.0
+    },
+    {
+      "table": "paired_bootstrap.csv",
+      "rows": 42,
+      "differing_cells_beyond_tolerance": 0,
+      "max_numeric_difference": 0.0
+    },
+    {
+      "table": "per_class_month.csv",
+      "rows": 5292,
+      "differing_cells_beyond_tolerance": 0,
+      "max_numeric_difference": 0.0
+    }
+  ],
+  "history_state_counts_match": true,
+  "reviewed_checks": {
+    "targeted_tests": 25,
+    "test_failures_after_documented_input_setup": 0,
+    "initial_environment_failure": "One test required the supplied ZIP extracted at artifacts/handoff/history-rule-recheck-20261130-v1. It passed after the documented recipient setup. No source or test was changed."
+  },
+  "reviewer_intake": {
+    "B": "31-case final ZIP accepted and locked by user confirmation",
+    "B_csv_sha256": "5783e08e094e43e08940d166d630d5691e4e61bb23a7813b056f8e31c4cfd6a3",
+    "A": "No final submission available, local and remote searches found only draft documentation",
+    "answer_key_opened": false,
+    "agreement_computed": false,
+    "provenance": "Original disclosed submission provenance preserved, no independent human verification claim",
+    "B_case_ids_matched_to_blinded_packet": false,
+    "B_case_id_match_status": "Pending the actual 31-case blinded index. Receipt verifies uniqueness, schema and submitted bytes only."
+  },
+  "conditional_rule_real_predictions_executed": false,
+  "reason_not_executed": "Protocol requires Thanh acknowledgement. No acknowledgement is recorded on Thanh behalf. Coordinator acceptance covers inputs, code tests and baseline replay.",
+  "pending": [
+    "Receive final A and lock before opening review answers",
+    "Thanh hash acknowledgement and actual rule run",
+    "Anh evaluation of actual rule predictions and four acceptance decisions"
+  ],
+  "source_hashes": {
+    "reports/tables/history_rule_baselines_20261130/predictions_cohort_baselines.csv": "fe989f725d42af983f853da02f78fd36202cd0418717c5e90e4210f98b3925e8",
+    "reports/tables/history_rule_baselines_20261130/locked_configuration.json": "217b11f426b9dc9dc0633f8e487c724b23baf0326951852e88f64d2b0323a8f9",
+    "src/reddit_sna/evaluation/history_rule.py": "563de264148fda1278218d419ddd9d03427eb1c045e59802b8bf340343a277b0",
+    "src/reddit_sna/evaluation/locked_metrics.py": "28be7fb6a8de811cbeb3c9e257d583964bd5b26376d4d3b1c705df4dbfdec86c"
+  }
+}

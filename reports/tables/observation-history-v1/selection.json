@@ -1,0 +1,422 @@
+[
+  {
+    "cohort": "college-admissions-001",
+    "development_metrics": {
+      "augmented_hgb41/42": {
+        "dissolve_errors": 21,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.19578134284016638,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_hgb41/43": {
+        "dissolve_errors": 21,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.19578134284016638,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_hgb41/44": {
+        "dissolve_errors": 21,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.19578134284016638,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "local_hgb37/42": {
+        "dissolve_errors": 10,
+        "grow_hits": 1,
+        "grow_support": 1,
+        "macro_f1": 0.37515723270440254,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "local_hgb37/43": {
+        "dissolve_errors": 10,
+        "grow_hits": 1,
+        "grow_support": 1,
+        "macro_f1": 0.37515723270440254,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "local_hgb37/44": {
+        "dissolve_errors": 10,
+        "grow_hits": 1,
+        "grow_support": 1,
+        "macro_f1": 0.37515723270440254,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "local_lr37/42": {
+        "dissolve_errors": 31,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.23124098124098125,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "local_lr37/43": {
+        "dissolve_errors": 31,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.23124098124098125,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "local_lr37/44": {
+        "dissolve_errors": 31,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.23124098124098125,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "local_lr41/42": {
+        "dissolve_errors": 35,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.19809281627463446,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "local_lr41/43": {
+        "dissolve_errors": 35,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.19809281627463446,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "local_lr41/44": {
+        "dissolve_errors": 35,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.19809281627463446,
+        "merge_hits": 0,
+        "merge_support": 2
+      }
+    },
+    "eligible": false,
+    "reason": "candidate_rejected",
+    "regime": "local",
+    "selected": "local_lr37"
+  },
+  {
+    "cohort": "college-admissions-001",
+    "development_metrics": {
+      "augmented_hgb37/42": {
+        "dissolve_errors": 20,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.19590850135597215,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_hgb37/43": {
+        "dissolve_errors": 20,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.19590850135597215,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_hgb37/44": {
+        "dissolve_errors": 20,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.19590850135597215,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_hgb41/42": {
+        "dissolve_errors": 21,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.19578134284016638,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_hgb41/43": {
+        "dissolve_errors": 21,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.19578134284016638,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_hgb41/44": {
+        "dissolve_errors": 21,
+        "grow_hits": 0,
+        "grow_support": 1,
+        "macro_f1": 0.19578134284016638,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_lr37/42": {
+        "dissolve_errors": 61,
+        "grow_hits": 1,
+        "grow_support": 1,
+        "macro_f1": 0.1982804232804233,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_lr37/43": {
+        "dissolve_errors": 61,
+        "grow_hits": 1,
+        "grow_support": 1,
+        "macro_f1": 0.1982804232804233,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_lr37/44": {
+        "dissolve_errors": 61,
+        "grow_hits": 1,
+        "grow_support": 1,
+        "macro_f1": 0.1982804232804233,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_lr41/42": {
+        "dissolve_errors": 61,
+        "grow_hits": 1,
+        "grow_support": 1,
+        "macro_f1": 0.2549176680017802,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_lr41/43": {
+        "dissolve_errors": 61,
+        "grow_hits": 1,
+        "grow_support": 1,
+        "macro_f1": 0.2549176680017802,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_lr41/44": {
+        "dissolve_errors": 61,
+        "grow_hits": 1,
+        "grow_support": 1,
+        "macro_f1": 0.2549176680017802,
+        "merge_hits": 0,
+        "merge_support": 2
+      }
+    },
+    "eligible": false,
+    "reason": "candidate_rejected",
+    "regime": "augmented",
+    "selected": "augmented_lr37"
+  },
+  {
+    "cohort": "hockey-community-001",
+    "development_metrics": {
+      "augmented_hgb41/42": {
+        "dissolve_errors": 32,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.18872549019607843,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_hgb41/43": {
+        "dissolve_errors": 32,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.18872549019607843,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_hgb41/44": {
+        "dissolve_errors": 32,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.18872549019607843,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "local_hgb37/42": {
+        "dissolve_errors": 22,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.2824675324675325,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "local_hgb37/43": {
+        "dissolve_errors": 22,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.2824675324675325,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "local_hgb37/44": {
+        "dissolve_errors": 22,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.2824675324675325,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "local_lr37/42": {
+        "dissolve_errors": 31,
+        "grow_hits": 1,
+        "grow_support": 3,
+        "macro_f1": 0.26259232081707656,
+        "merge_hits": 1,
+        "merge_support": 2
+      },
+      "local_lr37/43": {
+        "dissolve_errors": 31,
+        "grow_hits": 1,
+        "grow_support": 3,
+        "macro_f1": 0.26259232081707656,
+        "merge_hits": 1,
+        "merge_support": 2
+      },
+      "local_lr37/44": {
+        "dissolve_errors": 31,
+        "grow_hits": 1,
+        "grow_support": 3,
+        "macro_f1": 0.26259232081707656,
+        "merge_hits": 1,
+        "merge_support": 2
+      },
+      "local_lr41/42": {
+        "dissolve_errors": 30,
+        "grow_hits": 1,
+        "grow_support": 3,
+        "macro_f1": 0.26190476190476186,
+        "merge_hits": 1,
+        "merge_support": 2
+      },
+      "local_lr41/43": {
+        "dissolve_errors": 30,
+        "grow_hits": 1,
+        "grow_support": 3,
+        "macro_f1": 0.26190476190476186,
+        "merge_hits": 1,
+        "merge_support": 2
+      },
+      "local_lr41/44": {
+        "dissolve_errors": 30,
+        "grow_hits": 1,
+        "grow_support": 3,
+        "macro_f1": 0.26190476190476186,
+        "merge_hits": 1,
+        "merge_support": 2
+      }
+    },
+    "eligible": false,
+    "reason": "candidate_rejected",
+    "regime": "local",
+    "selected": "local_lr37"
+  },
+  {
+    "cohort": "hockey-community-001",
+    "development_metrics": {
+      "augmented_hgb37/42": {
+        "dissolve_errors": 32,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.18872549019607843,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_hgb37/43": {
+        "dissolve_errors": 32,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.18872549019607843,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_hgb37/44": {
+        "dissolve_errors": 32,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.18872549019607843,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_hgb41/42": {
+        "dissolve_errors": 32,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.18872549019607843,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_hgb41/43": {
+        "dissolve_errors": 32,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.18872549019607843,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_hgb41/44": {
+        "dissolve_errors": 32,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.18872549019607843,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_lr37/42": {
+        "dissolve_errors": 57,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.15659340659340662,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_lr37/43": {
+        "dissolve_errors": 57,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.15659340659340662,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_lr37/44": {
+        "dissolve_errors": 57,
+        "grow_hits": 0,
+        "grow_support": 3,
+        "macro_f1": 0.15659340659340662,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_lr41/42": {
+        "dissolve_errors": 60,
+        "grow_hits": 1,
+        "grow_support": 3,
+        "macro_f1": 0.1877348884569101,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_lr41/43": {
+        "dissolve_errors": 60,
+        "grow_hits": 1,
+        "grow_support": 3,
+        "macro_f1": 0.1877348884569101,
+        "merge_hits": 0,
+        "merge_support": 2
+      },
+      "augmented_lr41/44": {
+        "dissolve_errors": 60,
+        "grow_hits": 1,
+        "grow_support": 3,
+        "macro_f1": 0.1877348884569101,
+        "merge_hits": 0,
+        "merge_support": 2
+      }
+    },
+    "eligible": false,
+    "reason": "candidate_rejected",
+    "regime": "augmented",
+    "selected": "augmented_lr37"
+  }
+]

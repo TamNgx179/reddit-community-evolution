@@ -68,3 +68,84 @@ Thanh returns rule predictions and a protocol-hash acknowledgement. Trâm uses t
 The protocol was committed at `579662613bf4c435c9de72e2a4a667df99f020e1` before the supplemental fits. The shared [input handoff](../handoffs/history-rule-recheck-20261130-v1/README.md) now contains a 3,072,101-byte ZIP, a manifest, external SHA-256 checksums and an independent verification record. Download the [ZIP](../handoffs/history-rule-recheck-20261130-v1/history-rule-recheck-20261130-v1.zip) and [checksums](../handoffs/history-rule-recheck-20261130-v1/SHA256SUMS.txt) together.
 
 All 10,542 archived full LR/HGB predictions reproduced with zero prediction mismatches. The package contains 15,813 aligned prediction rows across three models, three seeds and 1,757 evaluation cases. Supplemental no-D fits use only archived development labels before January 2017. The conditional-rule execution and Thanh's protocol acknowledgement are still separate next actions, not claimed as completed by preparing these inputs.
+
+## Coordinator acceptance — 1 December 2026
+
+The merged history-rule implementation and Trâm's expanded baseline tables were checked at main commit `b4006e0`. See the [acceptance record](../reports/tables/core-acceptance-20261201/acceptance.json), [three-model reconciliation](../reports/tables/core-acceptance-20261201/three_model_input_reconciliation.csv) and [evaluation replay comparison](../reports/tables/core-acceptance-20261201/evaluation_replay_comparison.csv).
+
+- The recipient ZIP passed CRC and every internal SHA-256 check. All four baseline input checksum entries also matched.
+- All 15,813 overlapping full LR, no-D LR and HGB prediction rows matched Trâm's expanded table on the full cohort/key/model/seed contract, true labels and predicted labels.
+- The expanded table contains 36,897 rows for seven model IDs, three seeds and 1,757 cases. It represents five baselines, the primary LR and the no-D ablation, not seven distinct baseline methods. `B1_persistence` is the legacy code identifier for report baseline B2.
+- Forty-two overall model/seed Macro-F1 values were recomputed using a standard-library confusion calculation independent of the producer and evaluator. The largest absolute difference was below 6e-17.
+- Replaying the merged evaluator reproduced all six saved evaluation tables, including all 42 pairwise bootstrap rows, without numeric differences. These are reproducibility checks on existing predictions, not another independent cohort experiment.
+- The real-input history counts matched both cohort locks, with no missing gates. Twenty-five targeted tests passed after extracting the supplied ZIP at the documented recipient path. The first test invocation had one missing-input error before that setup. No source or test was changed to obtain the pass.
+
+### Exact recipient setup and responsibilities
+
+From a clean checkout of main, create the project environment as described in RUNBOOK and extract the supplied ZIP into `artifacts/handoff/history-rule-recheck-20261130-v1`. Verify the ZIP and internal checksums before running any command. The folder name is singular `handoff` because the currently merged scripts and data-dependent acceptance test use that path.
+
+```powershell
+Expand-Archive -LiteralPath handoffs/history-rule-recheck-20261130-v1/history-rule-recheck-20261130-v1.zip -DestinationPath artifacts/handoff/history-rule-recheck-20261130-v1
+python scripts/run_history_rule.py count --package artifacts/handoff/history-rule-recheck-20261130-v1 --output artifacts/acceptance/history-counts-new
+python -m unittest tests.unit.test_history_rule tests.unit.test_cohort_baselines tests.unit.test_locked_evaluation -v
+```
+
+Thanh acknowledges the protocol hash before a real `apply` run. The coordinator has checked input integrity and tests but has not supplied an acknowledgement on Thanh's behalf or run the conditional rule on real predictions. Thanh retains the rule implementation task and must disclose any prior candidate-result exposure. Preserve the rule's `source_model` and `history_state` columns when returning results.
+
+Trâm's seven-model predictions, fixed configurations, case table and saved evaluation are already on main under `reports/tables/history_rule_baselines_20261130`. Their full LR/no-D/HGB rows have now been reconciled with the shared ZIP. Use those same keys for the additional baselines and do not refit or tune from final performance.
+
+Anh can use the already merged locked evaluator and these baseline outputs now. Once Thanh's rule table exists, join only the **new rule rows** to the seven-model table, without duplicating its three shared model rows. Check key and truth equality first. Evaluate each of the four locked cohort/comparator decisions separately, retaining failures. The six-class metric, per-seed dissolve false alarms and rare-class counts all remain required.
+
+### Research claim boundary
+
+This acceptance closes core input preparation, existing baseline integration and numerical replay. It does not establish that the history-conditional rule improves performance. The two cohorts were already observed when the rule was chosen. Research value comes from testing the mechanism on the fixed samples, recording all outcomes and relating them to the error analysis, not from relabelling this recheck as an untouched-cohort result.
+
+## Locked coordinator evaluator and replay
+
+`scripts/run_core_rule_acceptance.py` provides four prediction-only commands: `freeze`, `evaluate`, `package` and `replay`. It never fits a model or generates the producer's predictions. The new coordinator module checks the original archive, protocol, exact frozen keys, labels, references, months, three seeds and all six probabilities before calling the existing locked metric engine. Combined submissions may contain the three original source models, but only the audited new rule rows are appended to the frozen sources. Unknown models, duplicate rows or undeclared columns stop the run.
+
+The evaluator checks all four cohort/comparator contrasts separately. A contrast passes only when its paired 95% interval has a lower bound strictly above zero and its dissolve false-alarm count does not increase in **any** seed. Here the locked error is a true dissolve predicted as another event. Grow/merge predicted as dissolve is recorded separately. Winning against LR alone cannot establish a win against HGB. All four contrasts must pass for overall acceptance.
+
+The lock records source hashes and the actual Python, NumPy and pandas versions. Source hashes normalize CRLF to LF and make no other transformation. Data, protocol and archive hashes use the original bytes. Source or runtime drift stops evaluation. The currently checked environment is Python 3.13.3 with NumPy 2.3.3 and pandas 2.3.3. An exact replay must use the versions recorded in its own lock. This version check protects the month-bootstrap stream rather than treating a seed alone as sufficient reproducibility evidence.
+
+### Freeze and execute
+
+Install the project into a dedicated environment, then freeze the evaluator before receiving the new rule output. Use a new destination for each lock and result. The supplied preparation lock under `reports/tables/core-acceptance-20261201/evaluator_lock.json` records a local software freeze. Its base commit identifies the surveyed source and is not a claim that the newly added evaluator was committed at that base.
+
+```powershell
+python -m pip install -e . --no-deps
+python -m pip install numpy==2.3.3 pandas==2.3.3
+python scripts/run_core_rule_acceptance.py freeze --archive handoffs/history-rule-recheck-20261130-v1/history-rule-recheck-20261130-v1.zip --output artifacts/acceptance/evaluator-lock-new.json
+Get-FileHash artifacts/acceptance/evaluator-lock-new.json -Algorithm SHA256
+```
+
+The producer returns `rule_predictions.csv` or `predictions_with_rule.csv`, preserving `source_model`, `history_state`, probabilities and full keys, plus the existing producer CLI's `rule_run.json`. The record must bind the original protocol acknowledgement, rule ID, input prediction hash and row count. An acknowledgement in a producer file is retained as a supplied record, not fabricated by the coordinator. The current producer record does not establish execution chronology, so the deviation log states that boundary explicitly.
+
+Replace `LOCK_HASH` with the SHA-256 of the exact lock used. Paths below assume the submitted producer output was placed in `artifacts/submissions/history-rule`.
+
+```powershell
+python scripts/run_core_rule_acceptance.py evaluate --archive handoffs/history-rule-recheck-20261130-v1/history-rule-recheck-20261130-v1.zip --lock artifacts/acceptance/evaluator-lock-new.json --lock-sha256 LOCK_HASH --submission artifacts/submissions/history-rule/rule_predictions.csv --producer-record artifacts/submissions/history-rule/rule_run.json --output artifacts/acceptance/rule-results-new
+python scripts/run_core_rule_acceptance.py package --archive handoffs/history-rule-recheck-20261130-v1/history-rule-recheck-20261130-v1.zip --lock artifacts/acceptance/evaluator-lock-new.json --submission artifacts/submissions/history-rule/rule_predictions.csv --producer-record artifacts/submissions/history-rule/rule_run.json --results artifacts/acceptance/rule-results-new --output artifacts/acceptance/rule-evidence-new.zip
+Get-FileHash artifacts/acceptance/rule-evidence-new.zip -Algorithm SHA256
+```
+
+### Outputs and clean-clone verification
+
+The result directory contains six metric tables from the existing engine, `decisions.csv`, `event_diagnostics.csv`, the aligned `predictions.csv`, `summary.json`, `deviations.json`, `run_log.json`, the evaluator lock, a manifest and SHA-256 checksums. Each cohort keeps seed-level Macro-F1, class/month metrics, confusion matrices and the two correctly oriented rule-minus-comparator intervals. A failed acceptance is a completed scientific result and is packaged with the same evidence as a pass. Keep full hierarchical LR as the current method unless every original acceptance condition passes.
+
+The package includes only explicit modelling inputs and outputs. It excludes reviewer forms, identity mappings and tracker answer keys. ZIP members are inspected and checksummed before use. Paths are never extracted directly from arbitrary archive names. Existing destinations are never overwritten.
+
+After committing the evaluator, create a separate Git clone at that exact delivery commit, install its package and locked runtime, and run:
+
+```powershell
+python -m unittest tests.unit.test_core_rule_acceptance tests.integration.test_core_rule_replay -v
+python scripts/run_core_rule_acceptance.py replay --bundle PATH_TO_RULE_EVIDENCE_ZIP --output artifacts/acceptance/clean-clone-replay-new
+git rev-parse HEAD
+git status --short
+```
+
+Retain the clone commit, clean tracked-source status, command output and exit codes beside `replay.json`. Replay verifies the bundled checksums, validates inputs again and compares every numeric metric table, decision, event diagnostic and summary. A synthetic source-snapshot rehearsal proves software behavior only. It is not a real-cohort result or a committed clean-clone certificate.
+
+### Current delivery state
+
+The original 1,757-case frozen inputs pass coordinator preflight. The coordinator subsequently executed the fixed rule on the real inputs. All four cohort/comparator acceptance decisions failed, so full hierarchical LR remains the current method. No baseline result was substituted for a rule score. A separate bounded investigation of missingness interactions and historical training support is documented in `reports/OBSERVATION_HISTORY_STUDY.md`. Its portable inputs, model locks and results are in `handoffs/observation-history-v1/`. The original frozen protocol and failed-rule evidence are preserved.

@@ -4,6 +4,7 @@ Read [the runbook](RUNBOOK.md) for commands and [results](RESULTS.md) for execut
 
 ## Contents
 
+- [Operational meaning of a community](#operational-meaning-of-a-community)
 - [Dependencies and boundaries](#dependencies-and-boundaries)
 - [Input, graph and identity semantics](#input-graph-and-identity-semantics)
 - [Data contracts](#data-contracts-v1)
@@ -14,6 +15,16 @@ Read [the runbook](RUNBOOK.md) for commands and [results](RESULTS.md) for execut
 - [Jaccard fallback](#jaccard-fallback-semantics)
 
 One functional package, `src/reddit_sna`, serves CLI and notebooks. The implemented core-pair baseline connects ZIP audit → normalization → monthly R → Independent Leiden → Jaccard/GED adaptation → current/history features → temporal baselines → verified evaluation. Synthetic detection/tracking demos, the activity-dynamics forecast and fixed external replication are implemented. Full HeTCo, verbatim original GED and heterogeneous/temporal detection remain planned. See the [integrated research report](../reports/WEEK1_REPORT.md) for the current task, five baselines, proposed model and measured limitations. Filenames describe responsibilities; ownership is in the administrative assignment.
+
+## Operational meaning of a community
+
+The unit detected in this project is a block of the monthly weighted user-reply partition. A subreddit defines a corpus/activity context. It is not automatically a detected community. A detected block may contain users from several contexts and is not independently established as a shared social identity or topic.
+
+For each UTC month, users incident to retained reply edges form the vertices. Undirected edge weights aggregate replies in either direction. Independent weighted Leiden optimizes RBConfiguration at gamma=1, with seed 0 as the canonical partition. Each observed vertex belongs to one block in a snapshot. This hard partition does not model overlapping social memberships, and users absent from the reply graph have no detected membership that month. Quality and connectivity diagnostics do not certify social validity. No fixed minimum density or hand-selected large-community cutoff defines the forecast population.
+
+Community identifiers are local to a month/reference. Equal numeric IDs in successive months do not imply continuity. GED-adapted inclusion links separate partitions across time. A forecast case is a source block C_t and the next-month transition, with features available only through t. `stable` denotes an accepted one-to-one link of equal size, not necessarily the same members. `dissolve` denotes failure of the declared observed-network continuation rule, not proof that a social group stopped existing. `unresolved` denotes a transition whose rule-based event is not resolved. `censored` denotes the unavailable next snapshot and is never an event class.
+
+The [integrated report](../reports/INTEGRATED_MIDTERM2_REPORT_20261111.md#21-what-counts-as-a-community) connects this definition to the research questions and conclusions. The general community-structure concept follows [Fortunato, 2010](https://arxiv.org/abs/0906.0612), while the actual implementation is the explicitly declared weighted Leiden/GED adaptation.
 
 ## Dependencies and boundaries
 
