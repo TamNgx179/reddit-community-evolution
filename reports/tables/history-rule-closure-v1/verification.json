@@ -1,0 +1,55 @@
+{
+  "status": "complete_verified",
+  "scientific_verdict": "fail",
+  "retained_method": "hier_lr_dynamic",
+  "verified_source_commit": "85c6ecd7c78f14cb84c84c5d020c4674265b810d",
+  "git": {
+    "commit": "85c6ecd7c78f14cb84c84c5d020c4674265b810d",
+    "tracked_clean": true,
+    "source_overlay": false,
+    "source_sha256": {
+      "src/reddit_sna/evaluation/core_rule_acceptance.py": "e2576ad543179a91174697b2b9f83a6336b7e9b684101979b5f972bce511f65d",
+      "src/reddit_sna/evaluation/locked_metrics.py": "4cb9172da68a21fc09272321ecffe59259edc4e087ca5099c6e7d57d48af39d3",
+      "src/reddit_sna/evaluation/history_rule.py": "e103825ae7d30c3fabac2f767eb694ae76dcaac647fea094282e5ac61335bf30",
+      "src/reddit_sna/contracts.py": "1327adeac7351266ac364afdf9b458b62bbc7282189845195dfc2bf9e884dcd8",
+      "scripts/run_core_rule_acceptance.py": "9316578c0a452a222898f68b0e3fa19a1c4b7d2cf2323027158032885718e8af"
+    }
+  },
+  "runtime": {
+    "python": "3.13.3",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3"
+  },
+  "command_sequence": {
+    "steps": [
+      "environment",
+      "tests",
+      "original_replay",
+      "freeze",
+      "apply",
+      "evaluate",
+      "package",
+      "replay"
+    ],
+    "commands": 8,
+    "ordered": true,
+    "all_returncodes_zero": true
+  },
+  "original_replay_all_match": true,
+  "new_replay_all_match": true,
+  "new_vs_original_numeric_tables": {
+    "overall": true,
+    "monthly": true,
+    "per_class_month": true,
+    "confusion_month": true,
+    "confusion_overall": true,
+    "paired_bootstrap": true,
+    "decisions": true,
+    "event_diagnostics": true
+  },
+  "ledger_sha256": "7916ca2ad5cb6c6de3188ab261c17c2f2b7fc36275f374aef7648833cd5036c9",
+  "original_producer_chronology": "not_established_closed_limitation",
+  "current_coordinator_chronology": "ordered_command_receipts_verified",
+  "verification_scope": "Prediction-only rule/evaluator reproduction. No model/graph refit or unseen-data claim.",
+  "verifier_source_sha256": "716fb29f62ba8807c89a597db40a31b7e444bef5586d149de4c6654180e64417"
+}

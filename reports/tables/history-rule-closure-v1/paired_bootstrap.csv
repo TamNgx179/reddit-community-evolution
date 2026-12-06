@@ -1,0 +1,13 @@
+cohort,model_a,model_b,delta_a_minus_b,ci_low,ci_high,draws,block_length_months,bootstrap_seed,status,n_months
+college-admissions-001,A_no_dynamics_matched,hier_hgb_dynamic,-0.03723632622070011,-0.055089871411896,-0.0196135770295876,2000,3,2026,percentile_paired_block_bootstrap,21
+college-admissions-001,A_no_dynamics_matched,hier_lr_dynamic,-0.0467753406659078,-0.07713283116536572,-0.01288160392583068,2000,3,2026,percentile_paired_block_bootstrap,21
+college-admissions-001,A_no_dynamics_matched,history_conditional_lr_v1,-0.04316636816785896,-0.08750039767460341,-0.011136523100603911,2000,3,2026,percentile_paired_block_bootstrap,21
+college-admissions-001,hier_hgb_dynamic,hier_lr_dynamic,-0.009539014445207689,-0.051074062216557276,0.027300838081540286,2000,3,2026,percentile_paired_block_bootstrap,21
+college-admissions-001,hier_hgb_dynamic,history_conditional_lr_v1,-0.005930041947158848,-0.061209285448990444,0.02995086848501028,2000,3,2026,percentile_paired_block_bootstrap,21
+college-admissions-001,hier_lr_dynamic,history_conditional_lr_v1,0.0036089724980488402,-0.014415529736262455,0.008778918211465434,2000,3,2026,percentile_paired_block_bootstrap,21
+hockey-community-001,A_no_dynamics_matched,hier_hgb_dynamic,-0.015852948088889596,-0.062156691787844665,0.031164655209026105,2000,3,2026,percentile_paired_block_bootstrap,21
+hockey-community-001,A_no_dynamics_matched,hier_lr_dynamic,-0.02645584772511389,-0.06693756397329204,0.022047851095228894,2000,3,2026,percentile_paired_block_bootstrap,21
+hockey-community-001,A_no_dynamics_matched,history_conditional_lr_v1,-0.026032063264415706,-0.06469155913853691,0.024245551501452915,2000,3,2026,percentile_paired_block_bootstrap,21
+hockey-community-001,hier_hgb_dynamic,hier_lr_dynamic,-0.010602899636224294,-0.05588634065376445,0.026786864721038244,2000,3,2026,percentile_paired_block_bootstrap,21
+hockey-community-001,hier_hgb_dynamic,history_conditional_lr_v1,-0.01017911517552611,-0.05092553684622226,0.026373122031814335,2000,3,2026,percentile_paired_block_bootstrap,21
+hockey-community-001,hier_lr_dynamic,history_conditional_lr_v1,0.00042378446069818443,-0.012381156203763939,0.009588056681150488,2000,3,2026,percentile_paired_block_bootstrap,21

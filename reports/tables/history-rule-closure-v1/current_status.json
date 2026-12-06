@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "status": "complete_verified",
+  "scientific_verdict": "fail",
+  "retained_method": "hier_lr_dynamic",
+  "week7": {
+    "evaluator_source_committed": true,
+    "rule_executed": true,
+    "evaluation_executed": true,
+    "contrasts": 4,
+    "passed": 0,
+    "failed": 4
+  },
+  "week8": {
+    "committed_clean_clone_real_replay": true,
+    "original_replay_groups": 9,
+    "new_replay_groups": 9,
+    "numeric_tables_equal": 8
+  },
+  "verified_source_commit": "85c6ecd7c78f14cb84c84c5d020c4674265b810d",
+  "runtime": {
+    "python": "3.13.3",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3"
+  },
+  "unique_samples": 1757,
+  "rule_prediction_rows": 5271,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "bootstrap_draws": 2000,
+  "block_months": 3,
+  "protocol_changes": [],
+  "original_producer_chronology": "not_established_closed_limitation",
+  "current_coordinator_chronology": "ordered_command_receipts_verified",
+  "historical_status": "reports/tables/core-acceptance-20261201/week7_week8_status.json is a preserved historical pre-execution snapshot",
+  "package": "handoffs/history-rule-closure-v1/history-rule-closure-v1.zip",
+  "package_sha256": "e893fa62304129307770b09d7e6fdcdcbba61b4c4143e0ccbfb787d286fe70d5",
+  "claim": "Prediction-only reproduction on exposed cohorts. Not model refitting or independent replication."
+}
