@@ -63,13 +63,15 @@ The package must contain evaluation features, operational labels/statuses, resol
 
 Thanh returns rule predictions and a protocol-hash acknowledgement. Trâm uses the same sealed keys for baseline comparisons. The new rule must not be described as validated before those results exist.
 
-## Prepared input delivery
+## Prepared input delivery (historical preparation record)
 
 The protocol was committed at `579662613bf4c435c9de72e2a4a667df99f020e1` before the supplemental fits. The shared [input handoff](../handoffs/history-rule-recheck-20261130-v1/README.md) now contains a 3,072,101-byte ZIP, a manifest, external SHA-256 checksums and an independent verification record. Download the [ZIP](../handoffs/history-rule-recheck-20261130-v1/history-rule-recheck-20261130-v1.zip) and [checksums](../handoffs/history-rule-recheck-20261130-v1/SHA256SUMS.txt) together.
 
-All 10,542 archived full LR/HGB predictions reproduced with zero prediction mismatches. The package contains 15,813 aligned prediction rows across three models, three seeds and 1,757 evaluation cases. Supplemental no-D fits use only archived development labels before January 2017. The conditional-rule execution and Thanh's protocol acknowledgement are still separate next actions, not claimed as completed by preparing these inputs.
+All 10,542 archived full LR/HGB predictions reproduced with zero prediction mismatches. The package contains 15,813 aligned prediction rows across three models, three seeds and 1,757 evaluation cases. Supplemental no-D fits use only archived development labels before January 2017. At this preparation stage, rule execution was a separate next action. The completed coordinator execution and reproduction are now recorded in the current delivery state below.
 
-## Coordinator acceptance — 1 December 2026
+## Coordinator input acceptance — 1 December 2026 (historical)
+
+This dated section preserves the responsibilities and pre-execution state of the initial handoff. Current evaluation and clean-clone tasks are complete. Use the current delivery state below for task tracking.
 
 The merged history-rule implementation and Trâm's expanded baseline tables were checked at main commit `b4006e0`. See the [acceptance record](../reports/tables/core-acceptance-20261201/acceptance.json), [three-model reconciliation](../reports/tables/core-acceptance-20261201/three_model_input_reconciliation.csv) and [evaluation replay comparison](../reports/tables/core-acceptance-20261201/evaluation_replay_comparison.csv).
 
@@ -149,3 +151,9 @@ Retain the clone commit, clean tracked-source status, command output and exit co
 ### Current delivery state
 
 The original 1,757-case frozen inputs pass coordinator preflight. The coordinator subsequently executed the fixed rule on the real inputs. All four cohort/comparator acceptance decisions failed, so full hierarchical LR remains the current method. No baseline result was substituted for a rule score. A separate bounded investigation of missingness interactions and historical training support is documented in `reports/OBSERVATION_HISTORY_STUDY.md`. Its portable inputs, model locks and results are in `handoffs/observation-history-v1/`. The original frozen protocol and failed-rule evidence are preserved.
+
+Both coordinator delivery tasks are complete. A fresh clone at main commit `85c6ecd7c78f14cb84c84c5d020c4674265b810d` passed 38 existing targeted tests in the original metric runtime and reproduced all nine result groups from the original bundle. A new ordered freeze/apply/evaluate/package/replay run also passed all nine groups and produced the same eight invariant numeric tables as the original run.
+
+The [complete delivery package](../handoffs/history-rule-closure-v1/README.md) includes both bundles, protocol and frozen inputs, rule predictions, all metric/CI/error tables, deviations, command logs, Git/runtime provenance and SHA-256 inventories. The [current status](../reports/tables/history-rule-closure-v1/current_status.json) supersedes the preserved pre-execution `core-acceptance-20261201/week7_week8_status.json` for tracking. There is no outstanding producer input needed for these two coordinator tasks. The failed scientific verdict remains unchanged.
+
+The new command receipt establishes locally recorded coordinator order, not Thanh's historical execution or an unseen-data test. Original producer chronology is not independently attested by the original record and is retained as a documented evidence boundary. The committed evaluator source and the new provenance verifier have separate hashes.

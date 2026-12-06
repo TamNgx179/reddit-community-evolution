@@ -1,5 +1,13 @@
 # Results and research evidence
 
+The [completed history-rule acceptance](../handoffs/history-rule-closure-v1/README.md)
+contains the original and new result bundles, all four locked decisions and the
+real committed-clone replay. All four decisions fail, so full hierarchical LR
+remains the current method. Both coordinator tasks are complete and verified.
+See [current status](../reports/tables/history-rule-closure-v1/current_status.json)
+for the authoritative execution state. Earlier dated waiting snapshots below
+are historical records.
+
 For the current full-study midterm results, external replication and longitudinal
 measurement audit, read the [integrated research report](../reports/WEEK1_REPORT.md)
 and [executed notebook](../notebooks/core/05_temporal_activity_study.ipynb).

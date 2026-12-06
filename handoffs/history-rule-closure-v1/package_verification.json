@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "archive_sha256": "e893fa62304129307770b09d7e6fdcdcbba61b4c4143e0ccbfb787d286fe70d5",
+  "archive_bytes": 16450967,
+  "verified_members": 69,
+  "crc": "pass",
+  "sha256_inventory": "exact_all_members",
+  "private_review_payload": "excluded",
+  "source_and_environment_folders": "excluded",
+  "original_result_zip_sha256": "2d21092153d118606e02a9bc719d201417bdc1ce5ed34d8543a6fafc1f972653",
+  "new_result_zip_sha256": "be02f5396632b40b7522be8249ac0d8ca831efda4b27fe7b07277ee0cc1c548f"
+}

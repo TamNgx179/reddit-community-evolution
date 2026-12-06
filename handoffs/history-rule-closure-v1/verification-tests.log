@@ -1,0 +1,19 @@
+test_real_committed_git_tree_accepted (tests.unit.test_rule_delivery.GitStateTests.test_real_committed_git_tree_accepted) ... ok
+test_tracked_edit_rejected (tests.unit.test_rule_delivery.GitStateTests.test_tracked_edit_rejected) ... ok
+test_untracked_source_overlay_rejected (tests.unit.test_rule_delivery.GitStateTests.test_untracked_source_overlay_rejected) ... ok
+test_wrong_or_short_commit_rejected (tests.unit.test_rule_delivery.GitStateTests.test_wrong_or_short_commit_rejected) ... ok
+test_complete_ordered_receipts (tests.unit.test_rule_delivery.ReceiptTests.test_complete_ordered_receipts) ... ok
+test_log_and_bound_output_tampering_rejected (tests.unit.test_rule_delivery.ReceiptTests.test_log_and_bound_output_tampering_rejected) ... ok
+test_missing_failed_reordered_or_unbound_steps_rejected (tests.unit.test_rule_delivery.ReceiptTests.test_missing_failed_reordered_or_unbound_steps_rejected) ... ok
+test_receipt_cannot_escape_evidence_directory (tests.unit.test_rule_delivery.ReceiptTests.test_receipt_cannot_escape_evidence_directory) ... ok
+test_test_capture_must_prove_minimum_suite_passed (tests.unit.test_rule_delivery.ReceiptTests.test_test_capture_must_prove_minimum_suite_passed) ... ok
+test_cli_returns_verifiable_success_and_refuses_overwrite (tests.integration.test_rule_delivery.DeliveryIntegrationTests.test_cli_returns_verifiable_success_and_refuses_overwrite) ... ok
+test_completed_delivery_preserves_failed_scientific_verdict (tests.integration.test_rule_delivery.DeliveryIntegrationTests.test_completed_delivery_preserves_failed_scientific_verdict) ... ok
+test_missing_replay_and_numeric_drift_rejected (tests.integration.test_rule_delivery.DeliveryIntegrationTests.test_missing_replay_and_numeric_drift_rejected) ... ok
+test_runtime_import_lock_and_git_mismatch_rejected (tests.integration.test_rule_delivery.DeliveryIntegrationTests.test_runtime_import_lock_and_git_mismatch_rejected) ... ok
+test_scientific_win_cannot_be_substituted_for_original_fail (tests.integration.test_rule_delivery.DeliveryIntegrationTests.test_scientific_win_cannot_be_substituted_for_original_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 19.695s
+
+OK

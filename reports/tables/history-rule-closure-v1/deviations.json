@@ -1,0 +1,21 @@
+{
+  "execution_order_attestation": "not_established_by_producer_record",
+  "note": "The producer record binds inputs and acknowledgement but has no signed execution timestamp. Do not infer preregistration.",
+  "protocol_changes": [],
+  "retrospective_exposure": {
+    "development_context": "Week 4-5 error and history-stratum analysis motivated the history gate. Exact week labels are administrative, not timestamps proving preregistration.",
+    "evidence_files": {
+      "reports/tables/sna-feedback-20261111/external_history_replication_protocol.json": "28044bac8635edb3fae11cb4e4e69d6aec28d08a7a7cff54b3d42072e6bb7437",
+      "reports/tables/sna-feedback-20261111/external_history_replication_results.json": "fc11a80e3107ce5e99590462984a5b7f71483121b13c3f13de3830791efe79dd",
+      "reports/tables/sna-feedback-20261111/history_conditional_intervals.csv": "92c4ae1d58ad58c0b40e35d27769fc6744814516056f7553d7b090dfbd66d3d0",
+      "reports/tables/sna-feedback-20261111/history_conditional_seed42.csv": "e4d6c215d8b26ccf6475b80954322252b6b997cfaeef5dc98cee1ee5ec7c2081",
+      "reports/tables/sna-feedback-20261111/history_interaction_sensitivity.csv": "c62eedb828adb5cd7bd94870465677d075c63adae745bfbea97bda2d7dd8492d",
+      "reports/tables/sna-feedback-20261111/lr_hgb_cross_cohort_intervals.csv": "cc702878811a227e7bc1adafe8bf1b121a914dd8b191f121c72ccf2ab83dff62"
+    },
+    "original_results_used": "2018-01..2018-09, 1269 samples: full minus no-D +0.0569 with activity history, -0.0053 without. Conditional replay on the same exposed sample was already inspected.",
+    "political_results_seen": "2018-01..2018-09, 286 samples: conditional replay versus full LR -0.0016666 and versus HGB +0.017325, intervals contained zero.",
+    "remote_or_teammate_candidate_runs": "Unknown. A new coordinator lock does not establish that other team members have not run the rule.",
+    "selected_cohorts_already_seen": "LR/HGB evaluated on 2017-01..2018-09: college delta +0.0095, hockey delta +0.0106. These are not new untouched cohorts.",
+    "status": "retrospective_already_observed"
+  }
+}

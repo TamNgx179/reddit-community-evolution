@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "2fb669cad77f9e773db16c7340af3fc8f6f331fb0c5dcbfd07b8cc82557479dd",
+  "block_months": 3,
+  "bootstrap_seed": 2026,
+  "conclusion": "Keep full hierarchical LR as the current method. The new rule did not pass every locked comparison.",
+  "draws": 2000,
+  "exposure": "retrospective_already_observed",
+  "lock_sha256": "81fda7ea09ce91afda154012df275d14f75649d2630527412ad7a7eb1b4d675d",
+  "producer_record_sha256": "86633f3b0cabad8b3d1ed878c408361625f6279a0be7858f421211f5f729e8d6",
+  "protocol_sha256": "d951a789bd3e510f1b87968b1d9a852d4e51b2276c9272c5a4f42a2f23d39611",
+  "rule": "history_conditional_lr_v1",
+  "rule_rows": 5271,
+  "samples": 1757,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "status": "fail",
+  "submission_sha256": "f39a7b403e1f9c1fb07558be8db436b2413326ba050e6dcd154713f2e5b8930b"
+}
