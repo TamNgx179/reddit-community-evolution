@@ -4,6 +4,8 @@
 
 This experiment checks one fixed rule on **already observed cohorts**. It is not an untouched-cohort test. The rule uses full hierarchical LR when member-activity history is available and matched no-D hierarchical LR otherwise. Full LR and HGB remain the two comparators. No primary model is replaced by preparing this protocol.
 
+For the one-command replay from the versioned result package, see [HISTORY_RULE_REPLAY.md](HISTORY_RULE_REPLAY.md). That guide reproduces the fixed copy rule and locked evaluation without fitting or tuning models.
+
 The authoritative machine-readable lock is [history-rule-recheck-20261130-v1.json](../configs/history-rule-recheck-20261130-v1.json). Its SHA-256 is recorded in [the checksum file](history-rule-recheck-20261130-v1.sha256). Commit this lock before generating the missing no-D baseline and before Thanh runs the conditional rule. Do not amend the lock after inspecting the new rule's results. Corrections require a separately versioned protocol and an explicit record of prior exposure.
 
 ## What was already known
