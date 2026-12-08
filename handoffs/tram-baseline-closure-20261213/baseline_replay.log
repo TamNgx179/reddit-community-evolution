@@ -1,0 +1,9 @@
+2026-12-08 15:51:52,272 [INFO] Starting Tram Week 8 baseline closure replay (git HEAD=1f9c8f784fd04caa4751afd95e12acb42eaf0515)
+2026-12-08 15:51:52,272 [INFO] Runtime: python=3.12.10, numpy=2.5.4, pandas=3.0.6
+2026-12-08 15:51:52,327 [INFO] Verified frozen input ZIP SHA-256: 2fb669cad77f9e773db16c7340af3fc8f6f331fb0c5dcbfd07b8cc82557479dd
+2026-12-08 15:51:52,583 [INFO] Extracted frozen inputs to D:\reddit-community-evolution\artifacts\acceptance\tram-baseline-replay-20261213\inputs
+2026-12-08 15:52:08,105 [INFO] Baseline replay finished: cases=1757, predictions=36897, audit=PASS
+2026-12-08 15:52:08,110 [INFO] Hash check [cohort_cases.csv]: match=True (8ca28c039c3c573d452a0f6e68ad72e3e96a94f0a78cc93e207962e1bcfd2afc)
+2026-12-08 15:52:08,137 [INFO] Hash check [locked_configuration.json]: match=True (217b11f426b9dc9dc0633f8e487c724b23baf0326951852e88f64d2b0323a8f9)
+2026-12-08 15:52:08,152 [INFO] Hash check [predictions_cohort_baselines.csv]: match=True (fe989f725d42af983f853da02f78fd36202cd0418717c5e90e4210f98b3925e8)
+2026-12-08 15:52:08,663 [INFO] Packaged closure ZIP bundle at D:\reddit-community-evolution\handoffs\tram-baseline-closure-20261213\tram_baseline_closure_20261213.zip
