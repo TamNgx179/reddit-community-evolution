@@ -184,3 +184,11 @@ visibility are distinct; missing matches do not prove social-community death.
 The integrated report and notebook combine aggregate evidence, preserving five
 baseline roles. An archived matched-flat architecture diagnostic is retrospective
 and separate from this development-only audit. Genuine human review is pending.
+
+## Community explorer
+
+[Community Atlas](docs/COMMUNITY_EXPLORER.md) plays back frozen monthly reply
+networks with animated 3D and 2D views. It follows archived community links and
+shows complete counts beside bounded display graphs. The portable data package,
+checksum and publication status are recorded in the
+[explorer handoff](handoffs/community-explorer-v1/README.md).

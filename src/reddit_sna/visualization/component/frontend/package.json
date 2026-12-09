@@ -1,0 +1,12 @@
+{
+  "name": "community-explorer-component",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test src/motion.test.js src/edges.test.js",
+    "build": "esbuild src/index.js --bundle --format=esm --platform=browser --target=es2020 --minify --legal-comments=external --outfile=../assets/explorer.js"
+  },
+  "dependencies": {"3d-force-graph": "1.80.3"},
+  "devDependencies": {"esbuild": "0.25.12"}
+}
