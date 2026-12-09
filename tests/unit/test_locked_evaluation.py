@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 import pandas as pd
 
+from unittest.mock import patch
 from reddit_sna.evaluation.locked_metrics import (
     LABELS, evaluate_locked, validate_predictions, _f1_from_confusion,
 )
@@ -88,6 +89,46 @@ class LockedEvaluationTests(unittest.TestCase):
         results = evaluate_locked(data, draws=10, block_length=3, seed=2)
         self.assertTrue((results["paired_bootstrap"].status == "unavailable_insufficient_months").all())
         self.assertTrue(results["paired_bootstrap"].ci_low.isna().all())
+
+    def test_bootstrap_uses_one_shared_month_draw_per_replicate(self):
+        data = self.fixture().query("cohort == 'cohort-A'").copy()
+
+        class RecordingRng:
+            def __init__(self):
+                self.calls = []
+
+            def integers(self, low, high, size):
+                self.calls.append((low, high, size))
+                return np.zeros(size, dtype=int)
+
+        recording_rng = RecordingRng()
+
+        with patch(
+            "reddit_sna.evaluation.locked_metrics.np.random.default_rng",
+            return_value=recording_rng,
+        ):
+            results = evaluate_locked(
+                data,
+                draws=7,
+                block_length=3,
+                seed=19,
+            )
+
+        # One random month-block schedule must be generated per replicate,
+        # not independently for each model.
+        self.assertEqual(len(recording_rng.calls), 7)
+
+        # Four calendar months, block length three:
+        # ceil(4 / 3) = 2 blocks, with valid start indices [0, 1].
+        self.assertTrue(
+            all(call == (0, 2, 2) for call in recording_rng.calls)
+        )
+
+        self.assertEqual(len(results["paired_bootstrap"]), 1)
+        self.assertEqual(
+            results["paired_bootstrap"].iloc[0]["status"],
+            "percentile_paired_block_bootstrap",
+        )
 
 
 if __name__ == "__main__":

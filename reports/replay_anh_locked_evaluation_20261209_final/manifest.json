@@ -1,0 +1,123 @@
+{
+  "created_utc": "2026-12-09T14:52:05.922114+00:00",
+  "protocol": {
+    "draws": 2000,
+    "block_length_months": 3,
+    "bootstrap_seed": 2026,
+    "rtol": 1e-10,
+    "atol": 1e-12
+  },
+  "input": {
+    "path": "C:\\Users\\MSI\\Downloads\\reddit-community-evolution-replay\\reports\\tables\\history_rule_baselines_20261130\\predictions_cohort_baselines.csv",
+    "sha256": "fe989f725d42af983f853da02f78fd36202cd0418717c5e90e4210f98b3925e8",
+    "rows": 36897,
+    "columns": [
+      "cohort",
+      "reference_id",
+      "feature_month",
+      "community_id",
+      "label_month",
+      "label_reference_id",
+      "size",
+      "model",
+      "seed",
+      "y_true",
+      "y_pred",
+      "fallback",
+      "probabilities",
+      "window",
+      "prediction_origin"
+    ]
+  },
+  "baseline": {
+    "directory": "C:\\Users\\MSI\\Downloads\\reddit-community-evolution-replay\\reports\\tables\\history_rule_baselines_20261130\\evaluation_results",
+    "sha256": {
+      "confusion_month.csv": "900249432f80efbe643f640c0fcc4d09774d1171d611c1c1f1a61ea085e9fdfb",
+      "confusion_overall.csv": "125cb48c1835d03cee479dfeb93779ec57eddb3a3eeb1375df90ce2440d580af",
+      "monthly.csv": "b6be1cbf4a458193c44d7efbccb86eccc556ac82ff1c586b5275806b8dccec53",
+      "overall.csv": "eb1d84cad7e39ca5ee96239b8183887e85d5a3ce68dff1622fc104ae49402806",
+      "paired_bootstrap.csv": "86c2572a6fc64fe4ec7f2a2c3989686611d3b55aaec8ced64c5003faa6bd4965",
+      "per_class_month.csv": "6f3ade507102e19f6e56fc50afe6a338762d7b7706e6cdfc64026be53dfa4259"
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "code": {
+    "evaluator": {
+      "path": "src\\reddit_sna\\evaluation\\locked_metrics.py",
+      "sha256": "28be7fb6a8de811cbeb3c9e257d583964bd5b26376d4d3b1c705df4dbfdec86c",
+      "normalized_sha256": "4cb9172da68a21fc09272321ecffe59259edc4e087ca5099c6e7d57d48af39d3"
+    },
+    "test": {
+      "path": "tests\\unit\\test_locked_evaluation.py",
+      "sha256": "33096d77ce5cbc45cb77e1ab78c7dc85ca9ce5e47e1288eb24773c449d70691d"
+    },
+    "runner": {
+      "path": "scripts\\replay_anh_locked_evaluation.py",
+      "sha256": "4c74dd0c2210fc92af8d484dd88e2d69c34033137f1eaca2fcc668447cb9a31a"
+    }
+  },
+  "outputs": {
+    "confusion_month.csv": "900249432f80efbe643f640c0fcc4d09774d1171d611c1c1f1a61ea085e9fdfb",
+    "confusion_overall.csv": "125cb48c1835d03cee479dfeb93779ec57eddb3a3eeb1375df90ce2440d580af",
+    "monthly.csv": "b6be1cbf4a458193c44d7efbccb86eccc556ac82ff1c586b5275806b8dccec53",
+    "overall.csv": "eb1d84cad7e39ca5ee96239b8183887e85d5a3ce68dff1622fc104ae49402806",
+    "paired_bootstrap.csv": "86c2572a6fc64fe4ec7f2a2c3989686611d3b55aaec8ced64c5003faa6bd4965",
+    "per_class_month.csv": "6f3ade507102e19f6e56fc50afe6a338762d7b7706e6cdfc64026be53dfa4259"
+  },
+  "comparisons": [
+    {
+      "table": "confusion_month.csv",
+      "status": "MATCH",
+      "generated_rows": 31752,
+      "baseline_rows": 31752,
+      "max_abs_numeric_difference": 0.0,
+      "details": "Exact DataFrame match"
+    },
+    {
+      "table": "confusion_overall.csv",
+      "status": "MATCH",
+      "generated_rows": 1512,
+      "baseline_rows": 1512,
+      "max_abs_numeric_difference": 0.0,
+      "details": "Exact DataFrame match"
+    },
+    {
+      "table": "monthly.csv",
+      "status": "MATCH",
+      "generated_rows": 882,
+      "baseline_rows": 882,
+      "max_abs_numeric_difference": 0.0,
+      "details": "Exact DataFrame match"
+    },
+    {
+      "table": "overall.csv",
+      "status": "MATCH",
+      "generated_rows": 42,
+      "baseline_rows": 42,
+      "max_abs_numeric_difference": 0.0,
+      "details": "Exact DataFrame match"
+    },
+    {
+      "table": "paired_bootstrap.csv",
+      "status": "MATCH",
+      "generated_rows": 42,
+      "baseline_rows": 42,
+      "max_abs_numeric_difference": 0.0,
+      "details": "Exact DataFrame match"
+    },
+    {
+      "table": "per_class_month.csv",
+      "status": "MATCH",
+      "generated_rows": 5292,
+      "baseline_rows": 5292,
+      "max_abs_numeric_difference": 0.0,
+      "details": "Exact DataFrame match"
+    }
+  ],
+  "configuration_verified": true
+}

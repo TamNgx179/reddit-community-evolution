@@ -1,0 +1,7 @@
+table,status,generated_rows,baseline_rows,max_abs_numeric_difference,details
+confusion_month.csv,MATCH,31752,31752,0.0,Exact DataFrame match
+confusion_overall.csv,MATCH,1512,1512,0.0,Exact DataFrame match
+monthly.csv,MATCH,882,882,0.0,Exact DataFrame match
+overall.csv,MATCH,42,42,0.0,Exact DataFrame match
+paired_bootstrap.csv,MATCH,42,42,0.0,Exact DataFrame match
+per_class_month.csv,MATCH,5292,5292,0.0,Exact DataFrame match

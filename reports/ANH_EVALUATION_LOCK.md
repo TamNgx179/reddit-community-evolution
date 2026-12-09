@@ -8,7 +8,7 @@ The script evaluates frozen prediction outputs only. It does not train models, m
 
 The purpose is to provide a consistent evaluation protocol across models, seeds, months, and cohorts, while ensuring that model comparisons are performed on aligned samples.
 
-The evaluation is prediction-blind during implementation and testing. All unit tests use synthetic data and do not load or inspect predictions from Trâm.
+The evaluator was implemented and unit-tested without inspecting Trâm's prediction outputs. All unit tests use synthetic data and do not load or inspect predictions from Trâm.
 
 ---
 
@@ -252,9 +252,12 @@ Tests cover:
 - Rejection of duplicate rows.
 - Bootstrap repeatability under a fixed RNG seed.
 - Paired month-block bootstrap behavior.
+- Shared month-block draws across models within each bootstrap replicate.
 - Bootstrap configuration of 2,000 draws and 3-month blocks.
 - Insufficient-month handling.
 - Cohort isolation when different cohorts contain different model names and seed IDs.
+
+The shared-draw test verifies that each bootstrap replicate generates one month-block sampling sequence, which is reused across the models being compared.
 
 The synthetic tests do not load or inspect any predictions from Trâm.
 
@@ -284,26 +287,83 @@ The following configuration is fixed for this candidate version:
 
 ## 9. SHA-256 Fingerprints
 
-The fingerprints identify the code and test files used for this candidate evaluation version. They are used to verify file integrity and detect accidental changes.
+The fingerprints identify the code and test files used for this evaluation version.
+
+The evaluator fingerprint is reported using normalized LF line endings to avoid platform-dependent differences between Windows CRLF and Unix LF files.
 
 ```text
 4cb9172da68a21fc09272321ecffe59259edc4e087ca5099c6e7d57d48af39d3  src/reddit_sna/evaluation/locked_metrics.py
 99567b005fcfb7da799acf28efa70fc36268d360ba973f9e7dfdf521c78b606b  scripts/run_locked_evaluation.py
-2f90a6cf27a15c08c1fbc037594ef0f1de3ca96038a43b9129b98212c05225f8  tests/unit/test_locked_evaluation.py
+33096d77ce5cbc45cb77e1ab78c7dc85ca9ce5e47e1288eb24773c449d70691d  tests/unit/test_locked_evaluation.py
+4c74dd0c2210fc92af8d484dd88e2d69c34033137f1eaca2fcc668447cb9a31a  scripts/replay_anh_locked_evaluation.py
 ```
+
+The evaluator fingerprint is normalized to LF before hashing. The other fingerprints identify the files as hashed in the Windows replay environment.
 
 Any modification to these files invalidates the corresponding fingerprint and requires integrity verification again.
 
 ---
+## 10. Fresh-Clone Replay Verification
 
-## 10. Freeze Status
+The final replay was executed in a fresh clone on 2026-12-09.
 
-This candidate version has been tested using synthetic data.
+- Predictions: 36,897 rows.
+- Bootstrap draws: 2,000.
+- Block length: 3 months.
+- Bootstrap seed: 2026.
+- Configuration verification: passed.
+- All six generated evaluation tables matched the frozen baseline exactly.
 
-All five unit tests pass, including the additional test for cohort-specific models and seed sets.
+| Output table | Generated rows | Baseline rows | Result |
+|---|---:|---:|---|
+| confusion_month.csv | 31,752 | 31,752 | MATCH |
+| confusion_overall.csv | 1,512 | 1,512 | MATCH |
+| monthly.csv | 882 | 882 | MATCH |
+| overall.csv | 42 | 42 | MATCH |
+| paired_bootstrap.csv | 42 | 42 | MATCH |
+| per_class_month.csv | 5,292 | 5,292 | MATCH |
 
-All three SHA-256 fingerprints have been verified on the local project files.
+The manifest records both the raw SHA-256 and normalized LF SHA-256
+for the evaluator implementation.
 
-No predictions from Trâm have been evaluated using this candidate version.
+All six comparisons reported:
 
-This version is intended to serve as the fixed evaluation protocol for the Trâm–Anh prediction comparison. Any subsequent code or test change must be treated as a new evaluation version, with new tests and fingerprints, before predictions are examined.
+- Exact DataFrame match.
+- Maximum absolute numeric difference: 0.0.
+- No missing or differing tables.
+
+The replay artifacts are stored in:
+
+`reports/replay_anh_locked_evaluation_20261209_final/`
+
+The directory contains:
+
+- `manifest.json`: input, environment, code, output fingerprints, and replay configuration.
+- `comparison.csv`: table-by-table comparison results.
+- `replay.log`: execution record.
+- The six generated evaluation CSV files.
+
+This replay confirms that the frozen evaluator reproduces the saved Week 7 evaluation outputs exactly when run against the same frozen prediction input in a fresh clone.
+
+---
+## 11. Freeze Status
+
+The evaluation protocol has passed all six unit tests, which use synthetic data.
+
+The test suite includes explicit verification of shared month-block sampling across models within each bootstrap replicate.
+
+A fresh-clone replay was completed on 2026-12-09 using the frozen prediction input.
+
+All six generated evaluation tables matched the Week 7 baseline tables exactly, with zero numeric differences.
+
+The bootstrap configuration was verified as 2,000 draws, 3-month calendar blocks, and RNG seed 2026.
+
+The evaluator, test suite, and replay runner fingerprints are recorded in Section 9.
+
+The replay manifest and comparison results are preserved under:
+
+`reports/replay_anh_locked_evaluation_20261209_final/`
+
+No model training, parameter updates, hyperparameter tuning, model selection, or prediction modification was performed during evaluation or replay.
+
+This version records the verified evaluation and replay state. Any subsequent modification to the evaluator or evaluation protocol must be treated as a new evaluation version and undergo integrity verification and testing.

@@ -1,0 +1,14 @@
+Anh locked evaluation replay
+Started UTC: 2026-12-09T14:51:54.995279+00:00
+Predictions: C:\Users\MSI\Downloads\reddit-community-evolution-replay\reports\tables\history_rule_baselines_20261130\predictions_cohort_baselines.csv
+Baseline: C:\Users\MSI\Downloads\reddit-community-evolution-replay\reports\tables\history_rule_baselines_20261130\evaluation_results
+draws=2000, block_length=3, seed=2026
+Prediction rows: 36897
+confusion_month.csv: MATCH (generated=31752, baseline=31752)
+confusion_overall.csv: MATCH (generated=1512, baseline=1512)
+monthly.csv: MATCH (generated=882, baseline=882)
+overall.csv: MATCH (generated=42, baseline=42)
+paired_bootstrap.csv: MATCH (generated=42, baseline=42)
+per_class_month.csv: MATCH (generated=5292, baseline=5292)
+Configuration verified: True
+Finished UTC: 2026-12-09T14:52:06.038203+00:00
