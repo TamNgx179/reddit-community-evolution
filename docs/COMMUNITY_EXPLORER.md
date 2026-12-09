@@ -15,7 +15,7 @@ Get-FileHash PATH_TO_ZIP -Algorithm SHA256
 
 The Python package supports Python 3.11+. The constraints file records the tested Windows/Python 3.13 UI environment, rather than replacing any experiment lock. The compiled renderer is included in the Python wheel and repository. Node is only needed when changing the component's source.
 
-Data delivery status and checksums are in [the handoff](../handoffs/community-explorer-v1/README.md). The default catalog is `artifacts/explorer/catalog-v2/catalog.json`. It loads one verified period at a time. Use `--catalog PATH_TO_CATALOG` for a relocated catalog, or `--bundle PATH_TO_ZIP` for a single archive. Before publication approval the archives remain local. Git clones do not include them. Only a published and download-verified URL in the handoff should be shared as an available asset.
+Data and checksums are published in the [verified data release](https://github.com/TamNgx179/reddit-community-evolution/releases/tag/community-explorer-data-v1). All 16 assets were downloaded and hash-checked. Follow [the handoff](../handoffs/community-explorer-v1/README.md), placing catalog.json and the selected year ZIPs in one directory. Git clones contain code and small metadata, while the ZIPs are Release assets. The default catalog is `artifacts/explorer/catalog-v2/catalog.json`, loading one period at a time. Use `--catalog PATH_TO_CATALOG` for another directory, or `--bundle PATH_TO_ZIP` for the legacy single archive.
 
 ## Explore
 
