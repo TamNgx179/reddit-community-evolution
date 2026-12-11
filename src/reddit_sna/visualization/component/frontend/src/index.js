@@ -1,5 +1,5 @@
 import ForceGraph3D from '3d-force-graph';
-import {bounds,interpolate,displayFrame,playbackTiming,zoomAt,project2D} from './motion.js';
+import {bounds,interpolate,displayFrame,lineagePredecessors,lineageCommunityPredecessors,blendColor,playbackTiming,zoomAt,project2D} from './motion.js';
 import {edgeStyle,incident,userNodeSize} from './edges.js';
 
 // A component instance survives host reruns. Timers and WebGL objects are owned
@@ -8,6 +8,50 @@ const instances = new WeakMap();
 const fmt = n => Number(n).toLocaleString('en-US');
 // Presentation-only palette: keep stable group assignments legible on slate.
 const graphColor = color => ({'#2563eb':'#75b8ff','#0f766e':'#4eddbb','#a16207':'#f2cf6d','#7e22ce':'#bca0ff','#be185d':'#ff8fbd','#0369a1':'#71d4f2','#b45309':'#ffae75','#4d7c0f':'#b2db72'}[color]||color);
+const hexToRgb = hex => {
+  const h = String(hex || '#75b8ff').replace('#', '');
+  const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h.slice(0, 6);
+  const n = parseInt(full, 16);
+  return Number.isNaN(n) ? [117, 184, 255] : [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+const averageHex = colors => {
+  const rgb = colors.map(hexToRgb);
+  if (!rgb.length) return '#94a3b8';
+  return `#${rgb[0].map((_,i)=>Math.round(rgb.reduce((sum,color)=>sum+color[i],0)/rgb.length)
+    .toString(16).padStart(2,'0')).join('')}`;
+};
+const effectiveNodeColor = (s, frame, n) => {
+  if (frame?.representation === 'community_aggregate') return overviewNodeColor(s, n);
+  return n.change === 'new' ? '#ecc783' : graphColor(n.color);
+};
+const eventColors = {
+  stable: '#6ec4a7',
+  grow: '#4ea8de',
+  shrink: '#f4a261',
+  merge: '#b388eb',
+  split: '#ff8fab',
+  dissolve: '#e76f51',
+  unresolved: '#94a3b8',
+  loaded_range_boundary: '#64748b'
+};
+const eventLabels = {
+  stable: 'Stable',
+  grow: 'Grow',
+  shrink: 'Shrink',
+  merge: 'Merge',
+  split: 'Split',
+  dissolve: 'Dissolve',
+  unresolved: 'Unresolved',
+  loaded_range_boundary: 'End of range'
+};
+const communityEventKey = c => c?.label || c?.status || 'unresolved';
+const overviewNodeColor = (s, n) => {
+  if (s.colorBy === 'group') return graphColor(n.color);
+  const nodeMonth = String(n.id).split(':')[0];
+  const frame = s.payload?.frames?.find(fr => fr.month === nodeMonth) || s.payload?.frames?.[s.index];
+  const comm = frame?.communities?.find(c => c.id === n.community_id);
+  return eventColors[communityEventKey(comm)] || graphColor(n.color);
+};
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icons = {
   back:'<path d="m14 6-6 6 6 6"/>', next:'<path d="m10 6 6 6-6 6"/>',
@@ -37,25 +81,29 @@ function create(parent, setStateValue) {
           <div class="ce-options"><button class="ce-settings-toggle" aria-expanded="false" aria-controls="ce-settings">${icon('settings')}<span>Settings</span></button>
           <section class="ce-options-panel" id="ce-settings" aria-label="View settings" hidden>
             <div class="ce-settings-heading"><strong>View settings</strong><button class="ce-settings-close" aria-label="Close settings">Close</button></div>
-            <fieldset class="ce-setting-group"><legend>Display</legend><div class="ce-modes" role="group" aria-label="View mode"><button data-mode="3d" aria-pressed="true">3D</button><button data-mode="2d" aria-pressed="false">2D</button></div></fieldset>
+            <fieldset class="ce-setting-group"><legend>Display</legend><div class="ce-modes" role="group" aria-label="View mode"><button data-mode="3d" aria-pressed="true">3D</button><button data-mode="2d" aria-pressed="false">2D</button></div><label class="ce-field" style="margin-top:8px"><span>Overview color</span><select class="ce-color-mode" aria-label="Overview color mode"><option value="event" selected>Next-month event</option><option value="group">Group lineage</option></select></label></fieldset>
             <fieldset class="ce-setting-group"><legend>Playback</legend><label class="ce-setting-row ce-speed"><span>Speed</span><select aria-label="Playback speed"><option value="2000">0.5×</option><option value="1200" selected>1×</option><option value="700">2×</option></select></label><label class="ce-check"><span>Reduce motion</span><input class="ce-motion" type="checkbox"></label></fieldset>
             <fieldset class="ce-setting-group"><legend>Communities</legend><label class="ce-field"><span>Event</span><select class="ce-filter" aria-label="Filter by event"><option value="all">All events</option><option>stable</option><option>grow</option><option>shrink</option><option>merge</option><option>split</option><option>dissolve</option><option>unresolved</option></select></label><label class="ce-check ce-new-members"><span>New members only</span><input class="ce-changes" type="checkbox"></label></fieldset>
             <details class="ce-about"><summary>Data information</summary><p>Communities come from monthly reply networks. Position is a display aid.</p><p class="ce-contexts"></p><p class="ce-full-counts"></p><p>Forecasts are not loaded in this viewer.</p></details>
           </section></div></div>
+        </div>
+        <div class="ce-summary-bar" aria-live="polite">
+          <div class="ce-summary-main"></div>
+          <div class="ce-legend"></div>
         </div>
         <div class="ce-stage" tabindex="0" role="group" aria-label="Interactive graph. Use the community list for keyboard selection."><div class="ce-graph"></div><canvas class="ce-2d" hidden aria-label="2D graph projection"></canvas><div class="ce-fallback" role="status" hidden></div>
           <div class="ce-loading" role="status" hidden><span class="ce-spinner" aria-hidden="true"></span><strong>Opening community…</strong><button class="ce-cancel">Cancel</button></div><div class="ce-transition-progress" hidden></div><div class="ce-canvas-actions"><button class="ce-fit" aria-label="Fit graph to view" title="Fit graph to view">${icon('fit')}</button><button class="ce-reset" aria-label="Reset graph camera" title="Reset graph camera">${icon('reset')}</button></div>
           <div class="ce-canvas-caption"><span class="ce-scope"></span><span class="ce-absence"></span></div>
         </div>
         <div class="ce-timeline" aria-label="Monthly playback"><div class="ce-transport"><button class="ce-prev" aria-label="Previous month">${icon('back')}</button><button class="ce-play" aria-label="Play timeline">${icon('play')}<span>Play</span></button><button class="ce-next" aria-label="Next month">${icon('next')}</button></div>
-          <div class="ce-track"><div class="ce-track-labels"><strong class="ce-month"></strong><span class="ce-range"></span></div><input class="ce-slider" type="range" min="0" value="0" step="1" aria-label="Observed month"><div class="ce-ticks"></div></div>
+          <div class="ce-track"><div class="ce-track-labels"><strong class="ce-month"></strong><span class="ce-range"></span></div><input class="ce-slider" type="range" min="0" value="0" step="0.01" aria-label="Observed month"><div class="ce-ticks"></div></div>
         </div><p class="ce-status" role="status" aria-live="polite"></p>
       </main>
       <aside class="ce-inspector" id="ce-inspector" aria-label="Community details" hidden><div class="ce-inspector-head"><strong>Community details</strong><button class="ce-detail-close" aria-label="Close community details">Close</button></div><div class="ce-detail"></div></aside>
     </div>`;
   parent.appendChild(root);
   const $ = selector => root.querySelector(selector);
-  const state={root,$,payload:null,viewKey:null,index:0,mode:'3d',timer:null,graph:null,selected:null,
+  const state={root,$,payload:null,viewKey:null,index:0,mode:'3d',colorBy:'event',timer:null,graph:null,selected:null,
     setStateValue,cleanup:[],reduced:window.matchMedia('(prefers-reduced-motion: reduce)').matches,timings:[]};
   state.view2d={scale:1,x:0,y:0};
   $('.ce-motion').checked=state.reduced;
@@ -78,11 +126,12 @@ function create(parent, setStateValue) {
   listen(document,'pointerdown',e=>{if(state.settingsOpen&&!e.composedPath().includes($('.ce-options')))setSettings(false,false);});
   listen(root,'keydown',e=>{if(e.key==='Escape'){if(state.settingsOpen)setSettings(false);else if(state.detailsOpen)showDetails(false);}});
   listen($('.ce-cancel'),'click',()=>{state.pending=null;requestSelection(state,null);});
-  const seek=delta=>setFrame(state,state.index+delta);
+  const seek=delta=>{stop(state);setFrame(state,state.index+delta,false);};
   listen($('.ce-prev'),'click',()=>seek(-1)); listen($('.ce-next'),'click',()=>seek(1));
-  listen($('.ce-slider'),'input',e=>setFrame(state,Number(e.target.value)));
+  listen($('.ce-slider'),'input',e=>scrubTo(state,Number(e.target.value)));
   listen($('.ce-play'),'click',()=>togglePlay(state));
   listen($('.ce-speed select'),'change',()=>{if(state.timer){stop(state);togglePlay(state);}});
+  listen($('.ce-color-mode'),'change',e=>{state.colorBy=e.target.value;if(state.payload){renderSummary(state);renderGraph(state);}});
   listen($('.ce-search'),'input',()=>renderList(state)); listen($('.ce-filter'),'change',()=>renderList(state));
   listen($('.ce-changes'),'change',()=>renderGraph(state));
   listen($('.ce-motion'),'change',e=>{state.reduced=e.target.checked;if(state.reduced){stop(state);cancelAnimationFrame(state.motionFrame);$('.ce-transition-progress').hidden=true;if(state.payload)renderGraph(state);}});
@@ -137,12 +186,70 @@ function requestSelection(s,cid){
 function stop(s){clearInterval(s.timer);s.timer=null;s.$('.ce-play').innerHTML=icon('play')+'<span>Play</span>';s.$('.ce-play').setAttribute('aria-label','Play timeline');}
 function togglePlay(s){
   if(s.timer){stop(s);return;} if(s.reduced){s.$('.ce-status').textContent='Reduced motion is on. Use Previous and Next to inspect each month.';return;}
-  if(s.index===s.payload.frames.length-1)setFrame(s,0);
+  if(s.index===s.payload.frames.length-1)setFrame(s,0,false);
   s.$('.ce-play').innerHTML=icon('pause')+'<span>Pause</span>';s.$('.ce-play').setAttribute('aria-label','Pause timeline');
-  s.timer=setInterval(()=>{if(s.index<s.payload.frames.length-1)setFrame(s,s.index+1);else stop(s);},playbackTiming(s.$('.ce-speed select').value).interval);
+  s.timer=setInterval(()=>{if(s.index<s.payload.frames.length-1)setFrame(s,s.index+1,true);else stop(s);},playbackTiming(s.$('.ce-speed select').value).interval);
 }
 
-function setFrame(s,index){
+function scrubTo(s,rawValue){
+  if(!s.payload||s.pending)return;
+  stop(s);cancelAnimationFrame(s.motionFrame);
+  s.pendingScrub=rawValue;
+  if(s.scrubRaf)return;
+  s.scrubRaf=requestAnimationFrame(()=>{
+    s.scrubRaf=0;
+    const maxIdx=s.payload.frames.length-1;
+    const clamped=Math.max(0,Math.min(maxIdx,s.pendingScrub));
+    const i0=Math.floor(clamped),i1=Math.min(maxIdx,i0+1),t=clamped-i0;
+    const activeIdx=t>=0.5?i1:i0;
+    if(activeIdx!==s.index){
+      s.index=activeIdx;
+      const f=displayFrame(s.payload.frames[activeIdx]);
+      s.edgeFocus=null;
+      s.root.dataset.month=f.month;
+      s.$('.ce-month').textContent=new Date(f.month+'-01T00:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
+      s.$('.ce-prev').disabled=activeIdx===0;s.$('.ce-next').disabled=activeIdx===maxIdx;
+      s.$('.ce-ticks').querySelectorAll('button').forEach((btn,i)=>btn.classList.toggle('is-current',i===activeIdx));
+      const candidates=s.payload.selection?f.communities.filter(c=>f.focus_groups.includes(c.id)):f.communities;
+      s.selected=candidates.find(c=>JSON.stringify(c.key)===JSON.stringify(s.selected?.key))||candidates[0]||null;
+      renderList(s);renderDetail(s);renderSummary(s);
+    }
+    if(t>0.005&&i0!==i1){
+      const a=displayFrame(s.payload.frames[i0]),b=displayFrame(s.payload.frames[i1]);
+      s.$('.ce-status').textContent=`${a.month} → ${b.month} (${Math.round(t*100)}%)`;
+      s.$('.ce-evolution').hidden=false;
+      s.$('.ce-evolution').textContent=`${a.month} → ${b.month}   ${a.nodes.length} → ${b.nodes.length} ${a.representation==='user_graph'?'people':'communities'}   ${a.links.length} → ${b.links.length} connections`;
+      const morphed=interpolate(a,b,t);
+      const oldMap=new Map(a.nodes.map(n=>[n.id,n])),newMap=new Map(b.nodes.map(n=>[n.id,n]));
+      const predecessors=lineagePredecessors(a,b);
+      const communityPredecessors=lineageCommunityPredecessors(a,b);
+      const oldCommunities=new Map(a.communities.map(c=>[c.id,c]));
+      morphed.nodes.forEach(n=>{
+        const prevN=oldMap.get(n.id),nextN=newMap.get(n.id);
+        if(prevN&&nextN)n._blendColor=blendColor(effectiveNodeColor(s,a,prevN),effectiveNodeColor(s,b,nextN),t);
+        else if(prevN)n._blendColor=effectiveNodeColor(s,a,prevN);
+        else{
+          const inherited=(predecessors.get(n.id)||[]).map(id=>oldMap.get(id)).filter(Boolean)
+            .map(source=>effectiveNodeColor(s,a,source));
+          const inheritedGroups=(communityPredecessors.get(n.community_id)||[]).map(id=>oldCommunities.get(id)).filter(Boolean)
+            .map(community=>graphColor(community.color));
+          const sourceColor=inherited.length?averageHex(inherited):inheritedGroups.length?averageHex(inheritedGroups):'#94a3b8';
+          n._blendColor=blendColor(sourceColor,effectiveNodeColor(s,b,n),t);
+        }
+      });
+      morphed.links=morphed.links.map(l=>({...l,_entering:false,_leaving:false}));
+      renderGraph(s,morphed);
+    }else{
+      const f=displayFrame(s.payload.frames[activeIdx]);
+      s.$('.ce-status').textContent=activeIdx===maxIdx?'End of this period':`Observed ${f.month} → ${s.payload.frames[activeIdx+1].month}`;
+      s.$('.ce-evolution').hidden=true;
+      renderGraph(s);
+    }
+    s.$('.ce-slider').style.setProperty('--p',maxIdx>0?(clamped/maxIdx*100)+'%':'0%');
+  });
+}
+
+function setFrame(s,index,animate=false){
   const start=performance.now();
   if(index<0||index>=s.payload.frames.length)return;
   if(s.pending)return;
@@ -152,6 +259,8 @@ function setFrame(s,index){
   s.edgeFocus=null;
   s.root.dataset.month=f.month;s.$('.ce-month').textContent=new Date(f.month+'-01T00:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
   s.$('.ce-slider').value=String(index);s.$('.ce-slider').setAttribute('aria-valuetext',f.month);
+  const maxIdx=Math.max(1,s.payload.frames.length-1);
+  s.$('.ce-slider').style.setProperty('--p',(index/maxIdx*100)+'%');
   s.$('.ce-prev').disabled=index===0;s.$('.ce-next').disabled=index===s.payload.frames.length-1;
   if(index===s.payload.frames.length-1)stop(s);
   s.$('.ce-full-counts').textContent=`Full snapshot: ${fmt(f.counts.nodes)} people, ${fmt(f.counts.edges)} reply edges, ${fmt(f.counts.communities)} communities and ${fmt(f.counts.isolates)} observed isolates.`;
@@ -165,10 +274,11 @@ function setFrame(s,index){
   // IDs are month-local. An inspector selection can only survive within its
   // full month/reference key; lineage candidates come from archived links.
   s.selected=candidates.find(c=>JSON.stringify(c.key)===JSON.stringify(s.selected?.key))||candidates[0]||null;
-  renderList(s);renderDetail(s);
+  s.$('.ce-ticks').querySelectorAll('button').forEach((btn,i)=>btn.classList.toggle('is-current',i===index));
+  renderList(s);renderDetail(s);renderSummary(s);
   s.$('.ce-evolution').hidden=!previous||previous.month===f.month;
   s.$('.ce-evolution').textContent=previous?`${previous.month} → ${f.month}   ${previous.nodes.length} → ${f.nodes.length} ${f.representation==='user_graph'?'people':'communities'}   ${previous.links.length} → ${f.links.length} connections`:'';
-  if(!s.reduced&&previous&&previous.month!==f.month){
+  if(animate&&!s.reduced&&previous&&previous.month!==f.month){
     const started=performance.now(),duration=playbackTiming(s.$('.ce-speed select').value).duration;
     s.root.dataset.transition='running';
     s.$('.ce-transition-progress').hidden=false;
@@ -200,10 +310,99 @@ function renderList(s){
     if(item.id===s.selected?.id)button.classList.add('is-selected');
     const swatch=document.createElement('i');swatch.style.background=item.color;
     const text=document.createElement('span');const name=document.createElement('strong');name.textContent=item.id;const small=document.createElement('small');small.textContent=fmt(item.size)+' people';text.append(name,small);
-    const badge=document.createElement('span');badge.className='ce-event';badge.textContent=item.label|| (item.status==='loaded_range_boundary'?'—':item.status);
+    const evKey=communityEventKey(item);
+    const badge=document.createElement('span');badge.className='ce-event ce-ev-'+(evKey||'other');
+    badge.textContent=item.label||(item.status==='loaded_range_boundary'?'End':item.status);
     button.append(swatch,text,badge);button.onclick=()=>requestSelection(s,item.id);
     button.onfocus=()=>{if(f.representation==='community_aggregate')focusEdges(s,f.month+':'+item.id);};button.onblur=()=>focusEdges(s,null);box.append(button);
   }
+}
+
+function renderSummary(s){
+  const f=displayFrame(s.payload.frames[s.index]);
+  const main=s.$('.ce-summary-main'),legend=s.$('.ce-legend');
+  main.replaceChildren();legend.replaceChildren();
+  if(f.representation==='user_graph'){
+    const c=s.selected;
+    if(!c){
+      const span=document.createElement('span');span.className='ce-sum-note';
+      span.textContent=f.member_context?`No accepted successor in ${f.month}. Showing ${fmt(f.member_context.observed_members)} of ${fmt(f.member_context.anchor_members)} original members still active.`:`No members observed in ${f.month}.`;
+      main.append(span);
+    }else{
+      const evKey=communityEventKey(c);
+      const pill=document.createElement('span');pill.className='ce-sum-pill is-active';
+      pill.style.background=eventColors[evKey]||'#cbd7d0';pill.style.color='#112529';
+      pill.textContent=`Event: ${eventLabels[evKey]||evKey}`;
+      main.append(pill);
+      const metrics=[];
+      metrics.push(`Members: ${fmt(c.size)}`);
+      if(c.comparison){
+        metrics.push(`Retained: ${fmt(c.comparison.retained_members)}`);
+        metrics.push(`New: +${fmt(c.comparison.incoming_members)}`);
+        metrics.push(`Left: ${fmt(c.comparison.members_not_in_successors)}`);
+      }
+      const succText=c.successors?.length?`Next → ${c.successors.map(x=>`${x.id} (${fmt(x.size)})`).join(', ')}`:(c.status==='loaded_range_boundary'?'Next → End of loaded period':'Next → No successor');
+      metrics.push(succText);
+      for(const m of metrics){const item=document.createElement('span');item.className='ce-sum-stat';item.textContent=m;main.append(item);}
+    }
+    const groupCounts=new Map();
+    for(const n of f.nodes){
+      if(n.change==='new')continue;
+      const cid=n.community_id||'Other';
+      const col=graphColor(n.color);
+      const prev=groupCounts.get(cid);
+      groupCounts.set(cid,{color:col,count:(prev?.count||0)+1});
+    }
+    const groups=[...groupCounts.entries()].sort((a,b)=>b[1].count-a[1].count);
+    const hasNew=f.nodes.some(n=>n.change==='new');
+    if(groups.length>1){
+      const prefix=document.createElement('span');prefix.className='ce-leg-note';
+      prefix.textContent='Current group:';legend.append(prefix);
+      for(const [cid,info] of groups.slice(0,5)){
+        const item=document.createElement('span');item.className='ce-leg-item';
+        item.innerHTML=`<i style="background:${info.color}"></i><span>${escapeHtml(cid)} (${info.count})</span>`;
+        legend.append(item);
+      }
+      if(groups.length>5){
+        const more=document.createElement('span');more.className='ce-leg-note';
+        more.textContent=`+${groups.length-5} more`;legend.append(more);
+      }
+    }else if(groups.length===1){
+      const [cid,info]=groups[0];
+      const item=document.createElement('span');item.className='ce-leg-item';
+      item.innerHTML=`<i style="background:${info.color}"></i><span>Group ${escapeHtml(cid)}</span>`;
+      legend.append(item);
+    }
+    if(hasNew){
+      const item=document.createElement('span');item.className='ce-leg-item';
+      item.innerHTML=`<i style="background:#ecc783"></i><span>New this month</span>`;
+      legend.append(item);
+    }
+    return;
+  }
+  const counts={};
+  for(const comm of f.communities){const k=communityEventKey(comm);counts[k]=(counts[k]||0)+1;}
+  const activeFilter=s.$('.ce-filter').value;
+  const order=['stable','grow','shrink','merge','split','dissolve','unresolved','loaded_range_boundary'];
+  const title=document.createElement('span');title.className='ce-sum-stat';
+  title.textContent=`${f.month}: ${fmt(f.communities.length)} communities`;
+  main.append(title);
+  for(const k of order){
+    if(!counts[k])continue;
+    const btn=document.createElement('button');btn.type='button';btn.className='ce-sum-pill';
+    if(activeFilter===k)btn.classList.add('is-active');
+    btn.innerHTML=`<i style="background:${eventColors[k]}"></i><span>${eventLabels[k]||k}: <strong>${fmt(counts[k])}</strong></span>`;
+    btn.title=`Filter communities by ${eventLabels[k]||k}`;
+    btn.onclick=()=>{
+      if(k==='loaded_range_boundary')return;
+      s.$('.ce-filter').value=activeFilter===k?'all':k;
+      renderList(s);renderSummary(s);
+    };
+    main.append(btn);
+  }
+  const legNote=document.createElement('span');legNote.className='ce-leg-note';
+  legNote.textContent=s.colorBy==='event'?'Color = next-month event · Size = members · Click a dot to inspect':'Color = lineage group · Size = members · Click a dot to inspect';
+  legend.append(legNote);
 }
 
 function renderDetail(s){
@@ -277,7 +476,24 @@ function renderGraph(s,animated=null){
   try{
     if(!s.graph){
       s.graph=new ForceGraph3D(s.$('.ce-graph')).backgroundColor('#172b35').showNavInfo(false)
-        .nodeId('id').nodeLabel(n=>escapeHtml(n.label+' / '+n.change)).nodeColor(n=>n._leaving?'#e78c8c':n._entering||n.change==='new'?'#ecc783':graphColor(n.color))
+        .nodeId('id').nodeLabel(n=>{
+          const f=s.payload?.frames?.[s.index];
+          if(f?.representation==='community_aggregate'){
+            const nodeMonth=String(n.id).split(':')[0];
+            const nf=s.payload?.frames?.find(fr=>fr.month===nodeMonth)||f;
+            const c=nf.communities?.find(x=>x.id===n.community_id);
+            const ev=c?(eventLabels[communityEventKey(c)]||communityEventKey(c)):'';
+            const succ=c?.successors?.length?` → ${c.successors.map(x=>x.id).join(', ')}`:'';
+            return escapeHtml(`${nodeMonth} · ${n.community_id} · ${fmt(n.size)} people · ${ev}${succ}`);
+          }
+          return escapeHtml(n.label+' / '+n.change);
+        }).nodeColor(n=>{
+          if(n._blendColor)return n._blendColor;
+          const f=s.payload?.frames?.[s.index];
+          if(f?.representation==='community_aggregate')return overviewNodeColor(s,n);
+          if(n.change==='new'&&!n._leaving)return '#ecc783';
+          return graphColor(n.color);
+        })
         .nodeVal(n=>(s.payload.frames[s.index].representation==='user_graph'?1:Math.max(2,Math.min(24,Math.log2(n.size+1)*2)))*Math.max(.001,n._scale??1)**3)
         .nodeOpacity(1).nodeResolution(16)
         .linkColor(e=>edgeStyle(e,s.edgeFocus,s.edgeDensity,s.edgeMaxWeight).color).linkOpacity(1)
@@ -301,14 +517,14 @@ function renderGraph(s,animated=null){
     s.$('.ce-stage').dataset.renderer='webgl';
     s.$('.ce-stage').dataset.nodeOpacity=String(s.graph.nodeOpacity());
     s.$('.ce-stage').dataset.nodeSize=String(s.graph.nodeRelSize());
-  }catch(error){fallback(s);}
+  }catch(error){fallback(s,f);}
 }
 
-function fallback(s){
+function fallback(s,frame=null){
   s.compatibility=true;s.mode='2d';if(s.graph)s.graph.pauseAnimation();
   s.$('.ce-fallback').hidden=false;s.$('.ce-fallback').textContent='Compatibility mode: showing the same data in 2D. Use the community list to inspect groups.';
   s.$('.ce-graph').hidden=true;s.$('.ce-2d').hidden=false;
-  const frame=displayFrame(s.payload.frames[s.index]);draw2D(s,frame.nodes,frame.links);
+  const visibleFrame=frame||displayFrame(s.payload.frames[s.index]);draw2D(s,visibleFrame.nodes,visibleFrame.links);
   for(const button of s.root.querySelectorAll('.ce-zoom'))button.hidden=false;
   for(const b of s.root.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode==='2d'));
 }
@@ -322,7 +538,8 @@ function draw2D(s,nodes,links){
   s.projectedPoints=points;
   ctx.strokeStyle='#87aaa9';ctx.lineWidth=.6;ctx.globalAlpha=.55;
   for(const link of links){const a=points.get(link.source),b=points.get(link.target);if(a&&b){const style=edgeStyle(link,s.edgeFocus,s.edgeDensity,s.edgeMaxWeight);ctx.strokeStyle=style.color;ctx.globalAlpha=1;ctx.lineWidth=style.canvasWidth;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
-  ctx.globalAlpha=1;for(const {x,y,node} of points.values()){const radius=(s.payload.frames[s.index].representation==='user_graph'?3:Math.min(15,4+Math.log2(node.size+1)))*Math.sqrt(s.view2d.scale);ctx.fillStyle=node._leaving?'#e78c8c':node._entering||node.change==='new'?'#ecc783':graphColor(node.color);ctx.beginPath();ctx.arc(x,y,radius*(node._scale??1),0,Math.PI*2);ctx.fill();}
+  const isOverview=s.payload.frames[s.index]?.representation==='community_aggregate';
+  ctx.globalAlpha=1;for(const {x,y,node} of points.values()){const radius=(isOverview?Math.min(15,4+Math.log2(node.size+1)):3)*Math.sqrt(s.view2d.scale);ctx.fillStyle=node._blendColor||(isOverview?overviewNodeColor(s,node):(node.change==='new'&&!node._leaving)?'#ecc783':graphColor(node.color));ctx.beginPath();ctx.arc(x,y,radius*(node._scale??1),0,Math.PI*2);ctx.fill();}
   canvas.onclick=event=>{if(s.ignoreCanvasClick){s.ignoreCanvasClick=false;return;}const rect=canvas.getBoundingClientRect();const x=event.clientX-rect.left,y=event.clientY-rect.top;const item=[...points.values()].find(p=>Math.hypot(p.x-x,p.y-y)<16);if(item)pickNode(s,item.node);};
   s.$('.ce-stage').dataset.zoom2d=String(s.view2d.scale);
   s.$('.ce-stage').dataset.pan2d=JSON.stringify({x:s.view2d.x,y:s.view2d.y});
@@ -342,7 +559,7 @@ export default function({parentElement,data,setStateValue}){
     s.pending=null;busy(s,false);
   }
   if(s.viewKey!==viewKey){s.needsFit=true;s.view2d={scale:1,x:0,y:0};s.bounds=bounds(displayFrame(data.frames[Math.max(0,data.months.indexOf(data.initial_month))]).nodes);}
-  if(s.viewKey!==viewKey){stop(s);s.payload=data;s.viewKey=viewKey;s.selected=null;s.$('.ce-slider').max=String(data.frames.length-1);s.$('.ce-range').textContent=data.months[0]+' — '+data.months.at(-1);s.$('.ce-ticks').replaceChildren();for(const month of data.months){const span=document.createElement('span');span.textContent=month.slice(5);s.$('.ce-ticks').append(span);}setFrame(s,Math.max(0,data.months.indexOf(data.initial_month)));}
+  if(s.viewKey!==viewKey){stop(s);s.payload=data;s.viewKey=viewKey;s.selected=null;s.$('.ce-slider').max=String(data.frames.length-1);s.$('.ce-range').textContent=data.months[0]+' — '+data.months.at(-1);s.$('.ce-ticks').replaceChildren();data.months.forEach((month,idx)=>{const btn=document.createElement('button');btn.type='button';btn.className='ce-tick-btn';btn.textContent=month;btn.onclick=()=>{stop(s);setFrame(s,idx,false);};s.$('.ce-ticks').append(btn);});setFrame(s,Math.max(0,data.months.indexOf(data.initial_month)));}
   s.root.dataset.datasetKind=data.dataset_kind;
   s.root.dataset.serverMs=String(data.server_prepare_ms??'');s.root.dataset.cohort=data.cohort_id;
   if(data.dataset_kind==='synthetic')s.$('.ce-status').textContent='Synthetic demonstration';
