@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {bounds,interpolate,displayFrame,playbackTiming,zoomAt,project2D} from './motion.js';
+import {bounds,interpolate,displayFrame,lineagePredecessors,lineageCommunityPredecessors,blendColor,playbackTiming,zoomAt,project2D} from './motion.js';
 
 const node=(id,x)=>({id,position:[x,2,3]});
 test('fit bounds center the current frame, including off-origin graphs',()=>{
@@ -24,6 +24,36 @@ test('month-local IDs are not treated as persistent and budgets stay bounded',()
   assert.equal(v.nodes[0].position[0],100);
   const large={nodes:Array.from({length:700},(_,i)=>node('n'+i,i)),links:[]};
   assert.equal(interpolate(a,large,.5).nodes.length,500);
+});
+
+test('aggregate successor mapping connects month-local IDs, including merges and splits',()=>{
+  const previous={month:'2016-01',representation:'community_aggregate',
+    nodes:[node('2016-01:c0',0),node('2016-01:c1',1)],communities:[
+      {id:'c0',successors:[{id:'c2',month:'2016-02'},{id:'c3',month:'2016-02'}]},
+      {id:'c1',successors:[{id:'c2',month:'2016-02'}]}
+    ]};
+  const next={month:'2016-02',representation:'community_aggregate',
+    nodes:[node('2016-02:c2',2),node('2016-02:c3',3)]};
+  const predecessors=lineagePredecessors(previous,next);
+  assert.deepEqual(predecessors.get('2016-02:c2'),['2016-01:c0','2016-01:c1']);
+  assert.deepEqual(predecessors.get('2016-02:c3'),['2016-01:c0']);
+});
+
+test('community lineage maps predecessor colors for selected graph members',()=>{
+  const previous={month:'2016-01',communities:[
+    {id:'c0',successors:[{id:'c2',month:'2016-02'},{id:'c3',month:'2016-02'}]},
+    {id:'c1',successors:[{id:'c2',month:'2016-02'}]}
+  ]};
+  const next={month:'2016-02',communities:[{id:'c2'},{id:'c3'}]};
+  const predecessors=lineageCommunityPredecessors(previous,next);
+  assert.deepEqual(predecessors.get('c2'),['c0','c1']);
+  assert.deepEqual(predecessors.get('c3'),['c0']);
+});
+
+test('event colors blend continuously between month endpoints',()=>{
+  assert.equal(blendColor('#000000','#ffffff',0),'#000000');
+  assert.equal(blendColor('#000000','#ffffff',0.5),'#808080');
+  assert.equal(blendColor('#000000','#ffffff',1),'#ffffff');
 });
 
 test('member context is visibly separate and does not replace tracker evidence',()=>{

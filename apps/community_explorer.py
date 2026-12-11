@@ -49,7 +49,7 @@ def main():
     parser.add_argument("--catalog",type=Path,default=Path("artifacts/explorer/catalog-v2/catalog.json"))
     args=parser.parse_args()
     # The fixed host toolbar otherwise covers the top half of both selectors.
-    st.markdown("<style>.stApp{background:#dfe6df}.block-container{padding-top:1.2rem;padding-bottom:1rem;max-width:1720px}header[data-testid=stHeader]{display:none}</style>",unsafe_allow_html=True)
+    st.markdown("<style>.stApp{background:#f1f5f9}.block-container{padding:0.5rem 1rem 0.25rem!important;max-width:100%!important}header[data-testid=stHeader]{display:none}</style>",unsafe_allow_html=True)
     if args.bundle is None and not args.catalog.is_file():
         args.bundle=Path('artifacts/explorer/community-explorer-verified.zip')
     if args.bundle is not None and not args.bundle.is_file():

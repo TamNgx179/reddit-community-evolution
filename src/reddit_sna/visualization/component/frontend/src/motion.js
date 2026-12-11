@@ -11,6 +11,12 @@ export function playbackTiming(speed){
   return {duration,interval:duration+1100};
 }
 
+export function blendColor(from,to,progress){
+  const rgb=color=>[1,3,5].map(offset=>parseInt(color.slice(offset,offset+2),16));
+  const a=rgb(from),b=rgb(to),t=Math.max(0,Math.min(1,progress));
+  return '#'+a.map((value,i)=>Math.round(value+(b[i]-value)*t).toString(16).padStart(2,'0')).join('');
+}
+
 // Pan is measured in CSS pixels, with zoom anchored under the pointer.
 export function zoomAt(view,factor,x=0,y=0){
   const scale=Math.max(.2,Math.min(8,view.scale*factor)),ratio=scale/view.scale;
@@ -44,4 +50,36 @@ export function interpolate(previous,next,progress,maxNodes=500,maxEdges=2000){
   const links=next.links.filter(e=>ids.has(e.source)&&ids.has(e.target)).slice(0,maxEdges).map(e=>({...e,_entering:!oldEdges.has(edgeKey(e))}));
   if(t<1)links.push(...previous.links.filter(e=>!nextEdges.has(edgeKey(e))&&ids.has(e.source)&&ids.has(e.target)).slice(0,Math.max(0,maxEdges-links.length)).map(e=>({...e,_leaving:true,_opacity:1-t})));
   return {...next,nodes,links,_progress:t};
+}
+
+export function lineagePredecessors(previous,next){
+  if(previous.representation!=='community_aggregate'||next.representation!=='community_aggregate')return new Map();
+  const previousNodes=new Set(previous.nodes.map(node=>node.id));
+  const nextNodes=new Set(next.nodes.map(node=>node.id));
+  const predecessors=new Map();
+  for(const community of previous.communities||[]){
+    const source=previous.month+':'+community.id;
+    if(!previousNodes.has(source))continue;
+    for(const successor of community.successors||[]){
+      if(successor.month&&successor.month!==next.month)continue;
+      const target=next.month+':'+successor.id;
+      if(!nextNodes.has(target))continue;
+      if(!predecessors.has(target))predecessors.set(target,[]);
+      predecessors.get(target).push(source);
+    }
+  }
+  return predecessors;
+}
+
+export function lineageCommunityPredecessors(previous,next){
+  const targets=new Set((next.communities||[]).map(community=>community.id));
+  const predecessors=new Map();
+  for(const community of previous.communities||[]){
+    for(const successor of community.successors||[]){
+      if(successor.month&&successor.month!==next.month||!targets.has(successor.id))continue;
+      if(!predecessors.has(successor.id))predecessors.set(successor.id,[]);
+      predecessors.get(successor.id).push(community.id);
+    }
+  }
+  return predecessors;
 }
