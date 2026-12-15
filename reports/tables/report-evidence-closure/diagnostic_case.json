@@ -1,0 +1,47 @@
+{
+  "case_id": "main-0010",
+  "feature_month": "2017-01",
+  "label_month": "2017-02",
+  "source_members": 4,
+  "observed_members": 4,
+  "target_sizes": {
+    "target-0": 16293
+  },
+  "target_overlap": {
+    "target-0": 4
+  },
+  "edges_before": 3,
+  "edges_after": 1,
+  "persistent_edges": 1,
+  "tracker_label": "merge",
+  "reviewed_label": "unresolved",
+  "display_edges_before": [
+    {
+      "source": "A",
+      "target": "D",
+      "weight": 2.0
+    },
+    {
+      "source": "B",
+      "target": "D",
+      "weight": 2.0
+    },
+    {
+      "source": "B",
+      "target": "C",
+      "weight": 8.0
+    }
+  ],
+  "display_edges_after": [
+    {
+      "source": "B",
+      "target": "C",
+      "weight": 1.0
+    }
+  ],
+  "selection": "main-0010, existing adjudicated diagnostic disagreement about a large successor",
+  "scope": "focal users and their mutual edges only, not the entire successor graph",
+  "interpretation": "Tracker topology and preservation of a focal interaction core measure different properties",
+  "entry_sha256": "3d0b6966a2906c0d73f74d996975ea31130d446ce0603c607c798bb43f3fdeda",
+  "packet_entry": "main/cases/main-0010.json.gz"
+}

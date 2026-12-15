@@ -38,3 +38,6 @@ data/processed/**/*.sqlite filter=lfs diff=lfs merge=lfs -text
 # Keep completed rule-delivery receipts and numeric result hashes portable.
 /handoffs/history-rule-closure-v1/** -text
 /reports/tables/history-rule-closure-v1/** -text
+
+# Report evidence is hash-verified by the portable notebook on every platform.
+/reports/tables/report-evidence-closure/** -text
