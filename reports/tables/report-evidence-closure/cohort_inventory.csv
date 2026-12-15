@@ -1,0 +1,6 @@
+cohort,unique_cases,label_start,label_end_exclusive,declared_reference,development_macro_f1,reference_policy,comparison_scope
+full-study,1269,2018-01,2018-10,hier_hgb_static,0.43786901126929817,original expanding development selection,"retrospective frozen-prediction replay, no new unseen certification"
+political,286,2018-01,2018-10,hier_hgb_dynamic,,original settings fixed before new outcomes; no new tuning,"retrospective frozen-prediction replay, no new unseen certification"
+ideological,493,2018-01,2018-10,hier_hgb_dynamic,,"all settings fixed before new acquisition, no new tuning","retrospective frozen-prediction replay, no new unseen certification"
+admissions,843,2017-01,2018-10,hier_hgb_dynamic,,"all settings fixed before new acquisition, no new tuning","retrospective frozen-prediction replay, no new unseen certification"
+hockey,914,2017-01,2018-10,hier_hgb_dynamic,,"all settings fixed before new acquisition, no new tuning","retrospective frozen-prediction replay, no new unseen certification"

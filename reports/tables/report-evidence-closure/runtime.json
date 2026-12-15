@@ -1,0 +1,8 @@
+{
+  "python": "3.13.3",
+  "numpy": "2.3.3",
+  "export_script_sha256": "b2172ed657dde204fbb1062c795cdc1ca1daa5562f672749dbdd3c82ed8ea9d7",
+  "evidence_module_sha256": "b05fc14590b3084593687c2d4cdc793fdbe6a72a8f7678e77cae33229209f786",
+  "historical_predictions_preserved": true,
+  "new_human_annotations_created": false
+}

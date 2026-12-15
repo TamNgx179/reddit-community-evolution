@@ -1,0 +1,45 @@
+{
+  "unique_cases": 1269,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "models": [
+    "flat_lr_SHL",
+    "flat_hgb_SHL",
+    "flat_lr_static",
+    "flat_hgb_static",
+    "hier_lr_static",
+    "hier_hgb_static",
+    "flat_lr_dynamic",
+    "flat_hgb_dynamic",
+    "hier_lr_dynamic",
+    "hier_hgb_dynamic",
+    "A_no_dynamics_matched",
+    "A_no_context_drift_matched",
+    "A_flat_matched",
+    "B1_majority",
+    "B1_persistence",
+    "B4_logreg",
+    "B2_random_forest",
+    "B5_matched_boosting",
+    "HeTCo_v0"
+  ],
+  "months": [
+    "2018-01",
+    "2018-02",
+    "2018-03",
+    "2018-04",
+    "2018-05",
+    "2018-06",
+    "2018-07",
+    "2018-08",
+    "2018-09"
+  ],
+  "window": "final",
+  "reference_id": "activity-interaction-v1:4a96d0142039d03d7700f01941779abe2c3b257af7c69daad1f15178fd39e7df",
+  "label_reference_id": "e4a85cfd3b1013adb109b0b508997761a927775abaf3f194a319ea8d4d85679d",
+  "aggregation": "mean of per-seed metrics on identical unique cases",
+  "bootstrap": "paired moving month blocks shared across models and seeds"
+}

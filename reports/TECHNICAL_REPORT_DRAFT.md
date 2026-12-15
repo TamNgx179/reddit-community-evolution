@@ -1,132 +1,212 @@
 # Forecasting Structural Events in Reddit User Communities
 
-*Technical report foundation. Sections 1–3, references and the reproduction appendix form the shared methods draft. The group's verified results belong in sections 4–6 before final submission. This document does not claim that those sections or the final report are complete.*
+## Abstract
+
+We forecast six next-month structural events of communities detected in monthly Reddit reply networks. The pipeline combines weighted Leiden partitions, a declared GED adaptation, cutoff-safe current/history features and hierarchical Logistic Regression. On 1,269 final community-months, the primary reaches six-class Macro-F1 0.4117. Its paired difference from the development-selected static HGB reference is +0.0390, with a 95% monthly-block interval [0.0056, 0.0744]. The matched flat-LR contrast is +0.0796 with a positive interval. Comparison against dynamic HGB across five cohorts yields higher point estimates in four cohorts, with intervals crossing zero. Label-resolution coverage and an explicit member-edge example connect forecasting to the operational meaning of community continuity. The contribution is an executable, auditable SNA study rather than a claim of universal model superiority or social ground truth.
 
 ## 1. Introduction
 
 ### 1.1 Motivation
 
-Online interaction groups change as people enter, leave and redirect their conversations. A monthly network can reveal a densely interacting group, yet the same group may grow, shrink, split or lose an observable continuation in the next month. Anticipating these structural changes can help explain when a group remains cohesive and when its observed interaction pattern changes. A static partition alone cannot answer this temporal question.
-
-Reddit provides a setting in which reply interactions and their timestamps can be represented as monthly networks. The practical challenge is to connect three different objects: a detected group at time *t*, its structural relationship with groups at *t+1*, and a forecast produced using information available through *t*. Conflating these objects makes both a model score and a visualization difficult to interpret.
+Interaction communities change when accounts enter, leave or redirect replies. A subreddit is an activity context and can contain several detected communities. The forecasting unit is one source community at the end of month t, not a whole subreddit or an individual user.
 
 ### 1.2 Problem Statement and Research Gap
 
-The task is six-class forecasting for an observed source community: given its current structure, available history and declared context features, predict whether its next-month transition is stable, grow, shrink, merge, split or dissolve. The labels are operational structural events assigned by the project's detector/tracker pipeline. They are not original Reddit annotations or independent evidence of a social identity.
+Given a source community, its current structure and information available through t, predict six probabilities and one event for t to t+1: stable, grow, shrink, merge, split or dissolve. The target comes from consecutive detected partitions. Unresolved denotes ambiguous observed transitions and censored denotes a missing destination snapshot. Neither is a forecasting class.
 
-Community detection partitions a graph, while tracking relates partitions across snapshots. Neither step by itself establishes whether a forecasting architecture benefits from interaction history. The project's empirical question is therefore narrower than universal community forecasting: under a fixed graph construction, target rule and chronological evaluation, when do historical features and a hierarchical classifier improve prediction relative to matched reference models? Label-resolution coverage and measurement sensitivity are part of this question rather than merely preprocessing details.
+GED and community-evolution forecasting motivate linking groups and exploiting their history [4], [5]. The empirical question here is whether history and hierarchical prediction help under the same graph, target and evaluation population. Coverage and target sensitivity are therefore measured alongside classifier performance. The study does not claim that prior literature universally omitted these concerns.
 
 ### 1.3 Research Questions and Hypotheses
 
-**RQ1:** Does historical interaction information add predictive value beyond current structural and context features on the same eligible communities? The corresponding hypothesis is that removing the dynamic feature group reduces six-class Macro-F1. Its evidence is a matched ablation, not a comparison between differently filtered populations.
-
-**RQ2:** Does separating event versus dissolution prediction from event-type classification improve performance relative to a flat classifier with matched inputs? The hypothesis is that the hierarchical design helps distinguish minority structural events. Classwise recall and paired errors are required to assess this explanation.
-
-**RQ3:** How do observability, community size and cohort affect the applicability of these findings? The working hypothesis is that the benefit of history depends on the available trajectory and that resolved and unresolved transitions differ. Coverage, subgroup analysis, matched-threshold checks and external-cohort results are used to qualify this hypothesis. No hypothesis is considered established solely because an aggregate point estimate increases.
+| Question | Evidence |
+| --- | --- |
+| RQ1: Does dynamic interaction history D add predictive value? | Matched full versus no-D predictions, conditional history analysis and paired intervals. |
+| RQ2: Does the two-stage architecture help? | Hierarchical versus flat LR with identical fields, scaler, settings and samples. |
+| RQ3, exploratory: How do cohort and observability affect the findings? | Cohort comparisons, class/month errors, resolution coverage and GED sensitivity. |
 
 ### 1.4 Objectives and Scope
 
-The objectives are to construct a reproducible reply-network pipeline, define auditable temporal targets, compare the proposed method with reference baselines on matched samples, and explain the resulting behavior with graph evidence. An additional read-only explorer communicates these artifacts through monthly playback and explicit community-level evidence.
-
-The scope is the retained corpus collection and its declared observation periods. A subreddit supplies an activity context and is not automatically a detected community. Snapshot construction uses UTC months and retained reply events. A community is a hard partition block of reply-connected users. Overlapping social memberships, semantic topics, causal explanations of user behavior and changes outside the observed corpus are outside scope. Absent interactions and a tracker-assigned dissolve label do not establish that an offline group ceased to exist.
-
-Features must be available through the prediction month. Evaluation is chronological by label month. Sample identities include the graph/partition reference and target reference. Alternate detector or tracker settings define different measurement conditions and cannot be compared as an improvement without matching their populations.
+A community is an operational partition block of a weighted monthly reply graph. Replies indicate recorded interaction, not friendship or agreement. Connectedness is a useful structural property but does not establish shared identity. We forecast existing groups one month ahead, excluding birth prediction and causal inference. Features never read destination membership or future records.
 
 ### 1.5 Contributions
 
-The project provides an executable pipeline linking monthly reply graphs, weighted Leiden partitions, a declared GED adaptation, causal features and saved forecast outputs. It makes unresolved and censored observations explicit and retains the provenance needed to audit key joins and denominators.
-
-The empirical contribution is a controlled examination of history and hierarchical prediction under this measurement pipeline, together with class/month errors and applicability analysis. The contribution is bounded by the available comparisons. It is not a claim of a new general community-detection algorithm, a social ground-truth dataset or consistent superiority on all cohorts.
-
-The visualization contribution is an evidence-oriented interface: users can inspect consecutive snapshots, follow explicit tracking branches and distinguish a recorded structural label from a saved forecast. Layout coordinates and display sampling remain separate from the scientific pipeline.
+The project provides an end-to-end metadata-to-forecast pipeline, matched empirical contrasts, explicit label/coverage diagnostics and a read-only community explorer. Its research contribution is the auditable connection between a forecast and the measurement conditions defining its target.
 
 ## 2. Related Work
 
 ### 2.1 Background Knowledge
 
-Community structure describes organization in a network rather than a universally unique partition [1]. In this project the network is a weighted undirected user-reply projection. Leiden is used to find snapshot partitions under the declared objective and resolution [2]. These partitions are intermediate measurements whose repeatability and sensitivity must be examined.
+Leiden supplies the weighted partitioning step [3]. GED supplies the inclusion concept, while this project explicitly adapts its topology-to-event reduction [4]. Prior community-evolution forecasting motivates structural histories [5]. ConvoKit supplies corpus distribution and documentation [1], [2].
 
-Temporal tracking introduces a second measurement. GED combines membership overlap and member importance to describe evolution [3]. The implementation here uses a documented internal-strength inclusion and topology-based reduction. It is an adaptation and is not presented as a verbatim implementation of every original GED event rule.
+### 2.2 Prior Work Comparison and Positioning
 
-### 2.2 Prior Work Comparison and Limitations
-
-Snapshot detection, group tracking and supervised forecasting answer distinct questions. Detection locates graph structure, tracking defines continuation between observed groups, and forecasting learns a future target from past information. Strong detector quality does not independently establish target validity. Likewise, a useful forecasting model cannot resolve ambiguities introduced by missing interactions or tracker thresholds.
-
-ConvoKit supplies tools and corpus documentation that support conversational analysis [4]. Dataset attribution follows the relevant corpus documentation as well as the toolkit citation. Data provenance is retained separately from algorithm and model references.
-
-Simple predictive baselines test different explanations: the majority class tests imbalance, persistence tests temporal repetition, flat logistic regression tests a direct linear classifier, and static/dynamic boosting tests nonlinear alternatives. Reference models must share the same target, time window and sample keys before their scores can support a comparative claim.
-
-### 2.3 Positioning of This Work
-
-The project studies structural-event forecasting under an explicitly auditable measurement chain. It connects matched model comparisons to graph examples, label coverage and subgroup errors. Its value lies in explaining where evidence supports a mechanism and where that mechanism does not transfer, rather than treating the number of models or the presence of a 3D interface as novelty.
+The approach tests the resulting pipeline with matched models and a reported eligible population rather than treating detector outputs as independently validated social labels.
 
 ## 3. Methodology
 
-### 3.1 Overview of Approach
+### 3.1 Overview
 
-The analysis proceeds as follows:
+Metadata normalization → monthly reply graph → Leiden partition → GED-adapted target → cutoff-safe features → forecasting → matched evaluation. Only the target branch reads t+1. Full five-field sample keys are reference_id, feature_month, community_id, label_month and label_reference_id. Community IDs are snapshot-local.
 
-```mermaid
-flowchart LR
-    A[Timestamped conversation metadata] --> B[Monthly user reply graphs]
-    B --> C[Independent weighted Leiden]
-    C --> D[GED adapted temporal links]
-    B --> E[Features available through t]
-    C --> E
-    D --> F[Structural target for t to t+1]
-    E --> G[Chronological model fitting and saved forecasts]
-    F --> H[Matched evaluation and coverage]
-    G --> H
-    B --> I[Read-only monthly explorer]
-    C --> I
-    D --> I
-    H --> J[Evidence-based interpretation]
-```
+### 3.2 Data and Graph Construction
 
-The explorer reads existing graph, membership, tracking and optional forecast artifacts. It does not rerun detection, alter labels or fit a model when a user moves the timeline.
+The original cohort uses 15 ConvoKit Reddit corpora [1], [2], with 18,567,881 pre-edge-filter comment records and 45 snapshots from January 2015 through September 2018. The corpus names appear in Appendix A. Each cohort is a separate retained corpus collection. Within it, the pipeline builds one monthly graph across those corpora using shared pseudonymous account IDs. Identical duplicate records are ignored and conflicting duplicates abort normalization. Unkeyed account hashes are linkable pseudonyms, not anonymization.
 
-### 3.2 Data and Data Pipeline
+A valid child-month reply u→v adds one to w_t(u,v). Parents may precede the child month. Self replies, invalid authors, missing parents and replies preceding their parent are excluded. Partitioning uses the undirected weighted projection R_t(u,v)=w_t(u,v)+w_t(v,u). Nodes are endpoints of valid replies. Other observed accounts remain in the coverage inventory, outside the edge-endpoint partition.
 
-For each retained reply, the child timestamp determines its month and the directed interaction runs from the comment author to the parent author. Invalid or unavailable parents, excluded authors, future-parent inconsistencies and self-replies are handled by the existing declared filtering rules. Directed counts in both directions are added to form the positive undirected weight of a user pair. Repeated replies become weight rather than duplicated graph edges.
+Leiden uses weighted RB configuration, gamma=1 and canonical detector seed 0 [3]. On the full 45-snapshot cohort, there are 98–640 groups per month, with median group size 2 in every month. The largest group contains 16.96%–48.32% of assigned users. All canonical groups are connected, and weighted modularity ranges from 0.5003 to 0.7829. These are complete-partition statistics, not the explorer's displayed subset. Small groups and concentrated large blocks make a separate continuity check meaningful.
 
-Vertices in a detected snapshot are endpoints of retained reply edges. Other observed users are retained in coverage records but do not receive a partition membership that month. The graph protocol, canonical node ordering, per-file hashes and source cohort reference are recorded. They make a month reproducible without treating a filename or a local numeric community ID as identity.
-
-Canonical membership uses independent weighted Leiden with resolution 1 and seed 0. Community IDs are local to the month and reference. GED-adapted links compare consecutive partitions using membership and within-community weighted-strength inclusion. Both directions are retained in the evidence. The current declared thresholds are alpha=0.5, beta=0.5 and dissolve=0.1. Multiple predecessors or successors are preserved, while weak-overlap and many-to-many ambiguity remain unresolved under the declared reducer.
-
-The original six-class forecasting target is retained. A genuinely unavailable next snapshot is censored and is not converted into dissolve. In the explorer, reaching the end of a loaded display window is an interface boundary, which is distinct from source-data censoring. Removing unresolved rows from a predictive score does not remove them from coverage analysis.
+For source A and target B, inclusion is the shared-member fraction times the fraction of A's internal weighted degree contributed by shared members [4]. Zero internal degree receives unit fallback. A pair is accepted if either directional inclusion reaches 0.5. One-to-one links use the sign of size change for grow/shrink/stable. Multiple successors give split, a target with multiple predecessors gives merge, and simultaneous many-to-many structure is unresolved. Without accepted links, a source is dissolve only if all overlapping directional inclusions are below 0.1. Otherwise it is unresolved. Missing target snapshots are censored. Stable means equal size on an accepted one-to-one link, not identical membership. Dissolve concerns the observed tracker, not proven disappearance of a social group.
 
 ### 3.3 Evaluation Protocol
 
-Evaluation uses the frozen chronological split by label month. Transformations and model choices are learned from development data, and the final prediction table is matched by the complete reference/month/community/target-reference key. Six-class Macro-F1 is computed with the same explicit class set even when a class is absent in a subset. Support, per-class recall/F1, confusion matrices and per-month results accompany the aggregate score.
+The original study has 5,295 training and 926 development samples before the 1,269 final cases. Expanding development origins are July–December 2017. Each fit uses only earlier label months. Final models refit before January 2018 and remain fixed through September 2018. Scalers fit on training only. The original development-selected reference is hierarchical static HGB, with development Macro-F1 0.4379. Dynamic HGB is retained as the attribute-matched comparator. Later cohorts inherit declared settings rather than selecting a new winner from their final outcomes.
 
-Paired model differences are assessed on matched cases using 2,000 moving-block bootstrap draws of three consecutive label months, with the declared bootstrap seed. Seed records are reported separately and are not counted as independent communities. A confidence interval containing zero does not justify a stable-superiority claim. Cohort-specific results, matched ablations and failed candidate checks remain part of the evidence.
+Macro-F1 averages six fixed events with zero undefined F1, including classes absent in a resample. We report per-class precision/recall/F1/support, confusion matrices and monthly scores. Model seeds 42/43/44 repeat fits on the same unique cases. Metrics average per-seed scores, while support is counted once.
 
-### 3.4 System and Model Design
+Paired moving-block bootstrap uses 2,000 draws, blocks of three consecutive months and RNG seed 2026 [6]. Block starts are sampled with replacement and truncated to the original month count. Both models and all seeds share the same sampled month sequence. Each draw computes six-class F1 separately per seed and averages the paired differences. The 2.5% and 97.5% percentiles form the interval. This quantifies temporal variation conditional on the observed labels, not social-label validity.
 
-The retained proposed method is hierarchical logistic regression. Its first stage separates event versus dissolution prediction and its second stage identifies an event type. Static/current, history and context feature groups follow the frozen feature schema. The no-dynamics variant changes the declared feature group while retaining the matched population and comparison protocol. Exact training configurations belong to the archived model/protocol records rather than to the display code.
+Coverage is resolved/(resolved+unresolved), with censored cases separate. Member-weighted coverage counts member-months rather than unique people.
 
-History is derived through accepted predecessor links. A unique one-to-one continuation can increment community age, while ambiguous split/merge lineage resets age under the implemented policy. This avoids equating a reused community ID with a persistent group. The later history-conditional rule is preserved as a tested candidate rather than promoted into the primary model after a failed locked acceptance check.
+### 3.4 Model Design
 
-### 3.5 Training and Implementation Details
+The primary has 37 fields covering structure S, lineage H, context L, current activity A and nine dynamics D. D includes member return, past activity, record/reply growth, repeated dyads, context drift and observability flags. A maximum three-month window is computed on current members without future memberships. Missing lineage and missing account-activity history remain distinct.
 
-The research implementation is organized as a Python package with distinct data, graph, detection, tracking, feature, model, evaluation and reporting modules. Stage completion manifests bind source inputs, configuration and output hashes. Existing source tables and trained outputs remain read-only during visualization export. Runtime and dependency records are specific to each experiment or replay.
+The first LR head estimates dissolve versus other. The second learns five other event types. For k other than dissolve, P(k|x)=P(other|x)P(k|other,x), followed by six-class argmax. A single-class training head uses its observed constant class. An empty conditional head supplies zero other-event mass. Training-absent classes receive zero probability and every prediction must sum to one.
 
-The presentation layer has a separate optional Streamlit environment and a local graph-rendering component. It validates portable input hashes before exposing any frame. Cohort-scoped display aliases exclude reverse identity maps and raw conversation text. Community-level aggregation and bounded user views show both full and displayed counts. Full metrics and labels always refer to the archived complete population, not the displayed sample.
+B1 is Majority, B2 Persistence with Majority fallback, B3 development-selected flat dynamic LR, B4 hierarchical static HGB and B5 hierarchical dynamic HGB. Matched flat LR is a separate ablation with the primary's exact settings and fields, not B3's independently selected configuration.
 
-Stable retrospective layout anchors and a preserved camera support comparison across months. They are explanatory coordinates, not graph embeddings supplied to the model. The 3D graph has a 2D alternative with zoom and pan, plus a searchable community list. Saved forecasts are not loaded by this viewer. Adding them would require a separately validated contract matching the complete forecast sample key to the selected evidence.
+### 3.5 Implementation
+
+Primary LR uses StandardScaler, C=1, balanced class weights and max_iter=3,000. The original bounded grids and candidate evidence are preserved. The package separates data, graphs, detection, tracking, features, models, evaluation and reporting [7]. Core dependencies are scikit-learn [8], igraph [9], NumPy [10], Matplotlib [11] and Streamlit [12]. The explorer reads saved artifacts without refitting on navigation. Replays verify input hashes and exact sample/truth equality, refusing silent intersections.
+
+## 4. Experiments and Results
+
+### 4.1 Experimental Settings
+
+Experiments cover model comparison, matched history/architecture ablation, class/month errors, label-resolution coverage, diagnostic cases and GED sensitivity. These answer distinct questions under fixed references. Cohort replay is retrospective and is not relabeled as untouched external certification. All report contrasts below use the same 2,000-draw three-month procedure.
+
+### 4.2 Main Quantitative Results
+
+The primary reaches 0.4117 on the original final cohort. The five named baselines and primary share the same frozen cases.
+
+| Model on the original final cohort | Mean six-class Macro-F1 |
+| --- | ---: |
+| B1 Majority | 0.1597 |
+| B2 Persistence | 0.1562 |
+| B3 Flat dynamic LR | 0.3616 |
+| B4 Hierarchical static HGB | 0.3728 |
+| B5 Hierarchical dynamic HGB | 0.3880 |
+| Proposed hierarchical dynamic LR | 0.4117 |
+
+The following contrasts distinguish the development-selected reference from the realized dynamic comparator and component controls.
+
+| Reference on the same original cases | Reference Macro-F1 | LR minus reference | Paired 95% CI |
+| --- | ---: | ---: | --- |
+| Hierarchical HGB dynamic | 0.3880 | +0.0237 | [-0.0828, +0.0984] |
+| Hierarchical HGB static | 0.3728 | +0.0390 | [+0.0056, +0.0744] |
+| Matched LR without D | 0.3643 | +0.0474 | [-0.0124, +0.0955] |
+| Matched flat LR | 0.3321 | +0.0796 | [+0.0291, +0.1106] |
+
+The static-HGB and flat-LR contrasts support the architecture choice within this operational target. The no-D contrast has a higher point estimate but its interval includes zero. Dynamic HGB is the stronger realized named baseline on the original final set, and superiority over it is not established by the interval.
+
+| Cohort | LR minus dynamic HGB | Paired 95% CI |
+| --- | ---: | --- |
+| full-study | +0.0237 | [-0.0828, +0.0984] |
+| political | +0.0190 | [-0.2631, +0.2101] |
+| ideological | -0.0398 | [-0.0739, +0.0179] |
+| admissions | +0.0095 | [-0.0273, +0.0511] |
+| hockey | +0.0106 | [-0.0268, +0.0559] |
+
+There are 1,269 original, 286 political, 493 ideological, 843 admissions and 914 hockey final cases. Admissions and hockey span 21 months, the first three span nine. Four point estimates favor LR, while ideological favors HGB. Hockey static HGB scores 0.3489 versus dynamic HGB 0.3478. Therefore the cross-cohort pair does not identify the strongest baseline in every domain.
+
+### 4.3 Qualitative Evidence
+
+![Fixed focal members and observed edges across two months](tables/report-evidence-closure/diagnostic_community.png)
+
+*Figure 1. Existing diagnostic case main-0010, January→February 2017. Only four focal members and their mutual edges are drawn. Source: frozen case packet, answer key and existing adjudication, hashed in the evidence manifest.*
+
+All four members enter a target with 16,293 accounts, but their three internal edges reduce to one and their largest retained connected component has only two members. The tracker assigns merge from accepted-link topology. The existing adjudication retains unresolved because co-membership alone does not establish persistence of the small interaction group. Both labels remain unchanged. This disagreement-selected example explains measurement semantics and is not a random sample estimating dataset-wide accuracy.
+
+Community Atlas additionally offers 3D/2D monthly playback and saved successor branches. Its release contains 135 real snapshots from three cohorts, with display caps of 500 nodes and 2,000 edges and full totals shown separately. Layout and animation are communication aids, not features used to score forecasts.
+
+### 4.4 Empirical Analyses
+
+| Event | Unique support | LR F1 | Dynamic HGB F1 | LR predicted dissolve | HGB predicted dissolve |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| stable | 4 | 0.0000 | 0.0000 | 3 | 3 |
+| grow | 19 | 0.0968 | 0.1277 | 14 | 12 |
+| shrink | 25 | 0.4444 | 0.4667 | 6 | 4 |
+| merge | 15 | 0.2308 | 0.1132 | 8 | 9 |
+| split | 39 | 0.7397 | 0.6567 | 0 | 0 |
+| dissolve | 1167 | 0.9587 | 0.9640 | — | — |
+
+
+The primary's higher event-level F1 is concentrated in merge/split. Grow and shrink do not improve over dynamic HGB. Dissolve represents 1,167/1,269 cases (91.96%). Its own row is not counted as an error-to-dissolve. All supports count unique observations, not three seed copies. LR wins five of nine original evaluation months. History-stratified stored contrasts are +0.0569 with account activity history and −0.0053 without it, a descriptive pattern rather than a causal mechanism.
+
+Label coverage is 7,490/11,562=64.78%, with 4,072 unresolved and 183 censored reported separately. Member-month-weighted coverage is 79.31%. The diagnostic panel deliberately includes 24 tracker dissolve, 24 unresolved, six grow and six merge cases. Its 26/60 tracker matches and 24 tracker-dissolve decisions kept unresolved describe these selected difficult cases. They are not an estimate of all-label social accuracy. Original forms, provenance and adjudication are preserved rather than converted into a new independent-validation claim.
+
+Lowering the original dissolve threshold from 0.10 to 0.05 moves 623 cases to unresolved. The admissions/hockey sensitivity analysis separates changes in target labels from changes in eligible populations, keeping predictions fixed. Coverage is consequently part of measurement interpretation, not merely discarded data.
+
+## 5. Discussion
+
+The strongest supported original-cohort findings are the matched architecture contrast and comparison with the development-selected static reference. Dynamic-history ablation and cohort variation locate where the interpretation is more conditional. Partition connectedness, tracker topology and continued interaction are distinct properties. The focal-edge example makes this distinction concrete without altering the forecasting labels after evaluation. Jointly reporting eligible population, classwise outcomes and cohort contrasts gives the forecasting score a defined SNA meaning.
+
+## 6. Conclusion and Future Work
+
+### 6.1 Conclusion
+
+The project delivers a reproducible metadata-to-six-event pipeline and an explorable evidence layer. Hierarchical LR reaches 0.4117 and has positive paired intervals versus the development-selected static HGB and matched flat LR on the original cohort. Comparisons against dynamic HGB across cohorts remain domain-dependent. The central empirical contribution is the connection between history/architecture contrasts and the graph, target and observability assumptions defining community change.
+
+### 6.2 Future Work
+
+Further confirmation should use new temporal windows with adequate rare-event support and a separately designed continuity review.
 
 ## References
 
-[1] S. Fortunato, “Community detection in graphs,” Physics Reports, vol. 486, nos. 3–5, pp. 75–174, 2010. https://doi.org/10.1016/j.physrep.2009.11.002.
+[1] CornellNLP, “Reddit Corpus (by subreddit),” ConvoKit documentation. [Online]. Available: https://convokit.cornell.edu/documentation/subreddit.html. Accessed: Dec. 15, 2026.
 
-[2] V. A. Traag, L. Waltman, and N. J. van Eck, “From Louvain to Leiden: Guaranteeing well-connected communities,” Scientific Reports, vol. 9, Art. no. 5233, 2019. https://doi.org/10.1038/s41598-019-41695-z.
+[2] J. P. Chang et al., “ConvoKit: A Toolkit for the Analysis of Conversations,” in Proc. SIGDIAL, 2020, pp. 57–60, doi: 10.18653/v1/2020.sigdial-1.8. https://aclanthology.org/2020.sigdial-1.8/.
 
-[3] P. Bródka, S. Saganowski, and P. Kazienko, “GED: The method for group evolution discovery in social networks,” Social Network Analysis and Mining, vol. 3, pp. 1–14, 2013. https://doi.org/10.1007/s13278-012-0058-8.
+[3] V. A. Traag, L. Waltman, and N. J. van Eck, “From Louvain to Leiden: Guaranteeing well-connected communities,” Scientific Reports, vol. 9, Art. no. 5233, 2019. https://doi.org/10.1038/s41598-019-41695-z.
 
-[4] J. P. Chang et al., “ConvoKit: A Toolkit for the Analysis of Conversations,” in Proceedings of SIGDIAL, 2020, pp. 57–60. https://aclanthology.org/2020.sigdial-1.8/.
+[4] P. Bródka, S. Saganowski, and P. Kazienko, “GED: The method for group evolution discovery in social networks,” Social Network Analysis and Mining, vol. 3, pp. 1–14, 2013. https://doi.org/10.1007/s13278-012-0058-8.
 
-## Appendix A. Reproduction and Evidence Index
+[5] S. Saganowski et al., “Predicting community evolution in social networks,” Entropy, vol. 17, no. 5, pp. 3053–3096, 2015. https://www.mdpi.com/1099-4300/17/5/3053.
 
-Use the source commit, configuration and dependency lock belonging to the claimed experiment. The integrated research report is the source of the population counts, comparative results and limitations. The history-rule closure package retains its four acceptance decisions and its clean-clone replay separately from later exploratory studies.
+[6] H. R. Künsch, “The jackknife and the bootstrap for general stationary observations,” Annals of Statistics, vol. 17, no. 3, pp. 1217–1241, 1989. https://doi.org/10.1214/aos/1176347265.
 
-For the visualization, follow docs/COMMUNITY_EXPLORER.md. The portable bundle contains the declared source window, complete graph/membership counts, archived tracking evidence and per-payload hashes. The exporter validates source stages and refuses existing output paths. The installed viewer reads the ZIP directly and requires no original local artifact paths. See the handoff's verification record for the actual completed export, tests and browser checks. Those delivery claims must be filled from executed evidence before the joint final report is submitted.
+[7] Group 02, IS353.R11, “Reddit community evolution,” source, notebooks and research artifacts, 2026. https://github.com/TamNgx179/reddit-community-evolution.
+
+[8] F. Pedregosa et al., “Scikit-learn: Machine Learning in Python,” Journal of Machine Learning Research, vol. 12, pp. 2825–2830, 2011. https://jmlr.org/papers/v12/pedregosa11a.html.
+
+[9] G. Csardi and T. Nepusz, “The igraph software package for complex network research,” InterJournal, Complex Systems, Art. no. 1695, 2006. https://python.igraph.org/en/stable/#citation.
+
+[10] C. R. Harris et al., “Array programming with NumPy,” Nature, vol. 585, pp. 357–362, 2020. https://numpy.org/citing-numpy/.
+
+[11] J. D. Hunter, “Matplotlib: A 2D graphics environment,” Computing in Science & Engineering, vol. 9, no. 3, pp. 90–95, 2007. https://matplotlib.org/stable/project/citing.html.
+
+[12] Streamlit, “Streamlit documentation.” [Online]. Available: https://docs.streamlit.io/. Accessed: Dec. 15, 2026.
+
+## Appendix A. Reproducibility
+
+The original corpora are AskALiberal, AskThe_Donald, AskTrumpSupporters, Ask_Politics, Conservative, EnoughTrumpSpam, NeutralPolitics, PoliticalDiscussion, Political_Revolution, Republican, SandersForPresident, democrats, hillaryclinton, moderatepolitics and socialism.
+
+Run `python scripts/export_report_evidence.py --artifact-root <artifact-directory> --output <new-output-directory>` from an installed checkout to rebuild the evidence. The script verifies existing selection, protocol, sample and prediction bindings before computation. Monthly partition manifests must match the sample-stage references. It creates no fitted models or new reviewer decisions. Input logical IDs and SHA-256 values make the generated manifest portable without publishing local coordinator paths or reviewer payloads.
+
+The portable notebook `notebooks/core/11_report_evidence.ipynb` checks the published output hashes and displays the contrasts, complete event table, community distributions and diagnostic figure. Its verification of saved outputs is separate from reconstruction from original artifacts. Historical source hashes in the method details distinguish the frozen experiment from the reporting code's current version.
+
+## Appendix B. Project Planning
+
+The group works in three pairs: Tâm–Thanh for the core pipeline, models, interface and technical report, Phúc–Đăng for graph/label diagnostics and presentation slides, and Trâm–Anh for baseline evaluation and data storytelling. Each member owns a distinct part of the shared deliverable.
+
+| Member | Technical responsibilities | Deliverables and handoff |
+| --- | --- | --- |
+| Nguyễn Minh Tâm | Normalize metadata and construct monthly reply graphs. Maintain cutoff-safe IDs, references, cached artifacts, manifests and sample alignment. Integrate the pipelines, frozen replay and Community Atlas 3D/2D interface. | Versioned input/result packages with checksums, reproducible runners, integration checks and the interactive explorer. Integrate the technical report with Thanh and maintain the source-to-result links. |
+| Nguyễn Văn Thanh | Define GED-adapted tracking and structural labels. Implement current/history features and hierarchical LR. Investigate history and first-stage errors. Run controlled no-D/flat/HGB comparisons and targeted ablations under frozen settings. | Model/feature definitions, frozen predictions, ablation and mechanism evidence. Write and verify the methods/model interpretation with Tâm and provide model evidence for the interface. |
+| Phan Đình Phúc | Maintain community-detection comparisons and graph evidence checks. Audit resolved/unresolved coverage and reviewer-A intake/workflow under the declared rubric. Reconcile graph and member observations. | Coverage and graph audit tools, diagnostic evidence and documented reviewer-A handoff. Prepare the problem, data/graph and label/coverage sections of the shared slide deck with Đăng. |
+| Nguyễn Khắc Hải Đăng | Maintain reviewer-B and agreement/adjudication workflow. Check observation/censoring distinctions, sample joins, label references, temporal leakage and evaluation denominators. Preserve original forms separately from adjudication. | Locked-form checksums, agreement/confusion/kappa outputs and adjudication records, plus reference/leakage audit evidence. Prepare experiment, result and conclusion slides with Phúc and cross-check slide numbers. |
+| Nguyễn Thị Ngọc Trâm | Run B1–B5 with the declared configurations and matched samples. Export per-case predictions and paired LR–HGB correctness groups. Trace grow/merge-to-dissolve errors and representative cases. | Baseline predictions, paired case/error tables and class-level evidence for evaluation. Build the baseline/comparison and example-case sections of data storytelling with Anh. |
+| Mai Lan Anh | Implement fixed-six-class metrics, monthly/class/size/history analysis and paired three-month block-bootstrap. Audit GED-threshold sensitivity and reconcile numeric tables and visualizations. | Reproducible evaluation scripts, confidence intervals, confusion/support tables and sensitivity figures. Build the evidence-to-insight narrative and conclusions of data storytelling with Trâm, checking every plotted value against its source. |
+
+Research roles describe responsibility for the corresponding workstream. Review provenance and completion are established by the preserved submissions and logs, not inferred from the assignment table.

@@ -1,0 +1,5 @@
+primary,reference,primary_macro_f1,reference_macro_f1,delta,low,high,draws,block_length,scope,bootstrap_seed,model_seeds
+hier_lr_dynamic,hier_hgb_dynamic,0.41173791649012026,0.38804545771839544,0.023692458771724823,-0.08279976887233198,0.0983841175983789,2000,3,paired exploratory monthly blocks; pseudo-label validity separate,2026,"42,43,44"
+hier_lr_dynamic,hier_hgb_static,0.41173791649012026,0.3727624284301163,0.03897548806000395,0.005616971178524999,0.07444987582713058,2000,3,paired exploratory monthly blocks; pseudo-label validity separate,2026,"42,43,44"
+hier_lr_dynamic,A_no_dynamics_matched,0.41173791649012026,0.36429845932732124,0.047439457162799015,-0.012385911930459015,0.09553011266789141,2000,3,paired exploratory monthly blocks; pseudo-label validity separate,2026,"42,43,44"
+hier_lr_dynamic,A_flat_matched,0.41173791649012026,0.33214719129092957,0.07959072519919069,0.029109786958564088,0.11060453631995393,2000,3,paired exploratory monthly blocks; pseudo-label validity separate,2026,"42,43,44"
