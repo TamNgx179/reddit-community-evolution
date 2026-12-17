@@ -1,0 +1,50 @@
+area,check,observed,expected,passed,note
+integrity,package ZIP sha256,3a36ca985c8df16e1241269ccac6c59b4a76be2b26a6bb2c0e6b685a7725e132,3a36ca985c8df16e1241269ccac6c59b4a76be2b26a6bb2c0e6b685a7725e132,True,Week4_Frozen_Core_Acceptance_20261109.zip
+integrity,evaluation/evaluation.json sha256,absent,1f4b941544fe1c68,True,not shipped in the selected export; not verifiable
+integrity,evaluation/predictions.csv sha256,498212fe1c757bad,498212fe1c757bad,True,
+integrity,evaluation-samples/features.csv sha256,b69a09ca4ae20f75,b69a09ca4ae20f75,True,
+integrity,evaluation-samples/inclusion_pairs.csv sha256,absent,95876ac07412d599,True,not shipped in the selected export; not verifiable
+integrity,evaluation-samples/label_audit.json sha256,absent,7694434e14965beb,True,not shipped in the selected export; not verifiable
+integrity,evaluation-samples/labels.csv sha256,d54986980a0a2e8f,d54986980a0a2e8f,True,
+integrity,evaluation-samples/review/coordinator/answers.json sha256,absent,1533702c1c9471c3,True,not shipped in the selected export; not verifiable
+integrity,evaluation-samples/review/reviewer/annotations.csv sha256,absent,d44493947c57f346,True,not shipped in the selected export; not verifiable
+integrity,evaluation-samples/review/reviewer/cases.json sha256,absent,324b48f0620ff263,True,not shipped in the selected export; not verifiable
+integrity,evaluation-samples/review/status.json sha256,absent,70965a1110fbec01,True,not shipped in the selected export; not verifiable
+integrity,evaluation-samples/samples.csv sha256,7b3ca68bb021d313,7b3ca68bb021d313,True,
+integrity,evaluation-samples/tracking.csv sha256,absent,368397db4f7ce264,True,not shipped in the selected export; not verifiable
+leakage:full-study,label_month == feature_month + 1 (labels),0,0,True,
+leakage:full-study,label_month == feature_month + 1 (predictions),0,0,True,
+leakage:full-study,available_through_month <= feature_month,0,0,True,
+leakage:full-study,declared model inputs contain no outcome column,none,none,True,
+leakage:full-study,declared model inputs exist in samples,none,none,True,
+leakage:full-study,main-window predictions start at test_start,0,0,True,test_start=2018-01
+leakage:full-study,last fit/validation label month <= first test feature month,2017-12 vs 2017-12,<=,True,labels used for fitting/selection are observable before the first test forecast
+leakage:full-study,duplicate prediction rows,0,0,True,
+leakage:full-study,duplicate label keys,0,0,True,
+leakage:full-study,predictions without a label row,0,0,True,
+leakage:full-study,y_true differs from frozen label,0,0,True,
+leakage:full-study,predictions on ineligible (unresolved/censored) rows,0,0,True,
+leakage:full-study,samples.label equals labels.label,0,0,True,
+leakage:full-study,sample feature values equal month-t feature table,0,0,True,32 shared feature columns
+leakage:full-study,distinct sample sets per window across model x seed,{'all': 1},1 per window,True,57 model/seed groups
+leakage:full-study,max single-input NMI with label (fit months),previous_reply_missing=0.238,< 0.5,True,no single input determines the label
+leakage:full-study,past_event (previous transition) used as input,False,False,True,"column present in samples; refers to t-1 -> t, not the target"
+coverage:full-study,eligible / unresolved / censored,7490/4072/183,7490/4072/183,True,
+coverage:full-study,community-month coverage,64.78,64.78,True,eligible/(eligible+unresolved)
+coverage:full-study,member-month coverage,79.31,79.31,True,size-weighted
+coverage:full-study,test predictions == all eligible test transitions,1269 pred / 1269 eligible / 0 differ,equal sets,True,no hard eligible case dropped from the evaluation denominator
+leakage:2016,label_month == feature_month + 1 (labels),0,0,True,
+leakage:2016,label_month == feature_month + 1 (predictions),0,0,True,
+leakage:2016,available_through_month <= feature_month,0,0,True,
+leakage:2016,declared model inputs contain no outcome column,none,none,True,
+leakage:2016,declared model inputs exist in samples,none,none,True,
+leakage:2016,main-window predictions start at test_start,0,0,True,test_start=2016-10
+leakage:2016,last fit/validation label month <= first test feature month,2016-09 vs 2016-09,<=,True,labels used for fitting/selection are observable before the first test forecast
+leakage:2016,duplicate prediction rows,0,0,True,
+leakage:2016,duplicate label keys,0,0,True,
+leakage:2016,predictions without a label row,0,0,True,
+leakage:2016,y_true differs from frozen label,0,0,True,
+leakage:2016,predictions on ineligible (unresolved/censored) rows,0,0,True,
+leakage:2016,samples.label equals labels.label,0,0,True,
+leakage:2016,sample feature values equal month-t feature table,0,0,True,11 shared feature columns
+leakage:2016,distinct sample sets per window across model x seed,"{'main': 1, 'rolling': 1}",1 per window,True,54 model/seed groups

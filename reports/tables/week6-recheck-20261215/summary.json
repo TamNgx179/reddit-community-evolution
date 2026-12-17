@@ -1,0 +1,13 @@
+{
+  "package_sha256": "3a36ca985c8df16e1241269ccac6c59b4a76be2b26a6bb2c0e6b685a7725e132",
+  "checks_total": 49,
+  "checks_failed": 0,
+  "failed": [],
+  "cross_checks_agree": 12,
+  "cross_checks_total": 12,
+  "bootstrap_protocol": {
+    "bootstrap_draws": 2000,
+    "block_length": 3,
+    "bootstrap_seed": 2026
+  }
+}
