@@ -4,7 +4,26 @@ Use [the runbook](RUNBOOK.md) to produce matching inputs and [methods](METHODS.m
 
 The generated tracker labels are operational pseudo-labels. This procedure reviews whether observed membership transitions support the documented structural labels. Membership evidence alone cannot establish that a social group formed or dissolved. Independent social validation would also require an ethically reviewed, separately specified context/annotation design.
 
-## Current coordinator status — 1 December 2026
+## Current status of the 31-case cycle — 18 December 2026
+
+Both forms are locked and the agreement and tracker comparison are complete. This section supersedes the reviewer-A and "uncomputed" statements in the 1 December status below, which is kept as history.
+
+| Item | Record |
+|---|---|
+| Reviewer A form | SHA-256 `934aa0c9614639da38c365a271deda34d344dfa96f524a899816bf0f7fa7c016`, AI-drafted after the assistant had read B's label distribution (Phúc's 2 December correction) |
+| Reviewer B form | SHA-256 `5783e08e094e43e08940d166d630d5691e4e61bb23a7813b056f8e31c4cfd6a3`, AI-assisted, locked 1 December |
+| Hash exchange | A and B hashes exchanged and confirmed between Phúc and Đăng before the key was opened |
+| Coordinator intake | 15 December: checksums, 31 unique IDs per form and the 19 decisions covering exactly the 19 disagreements |
+| Answer key | SHA-256 `d738df00bac917041295588405b98c5abf8999142285215285b9b9cc5e45847c`, released by the coordinator through Phúc; kept local |
+| Pre-discussion agreement | 12/31 (38.71%), unweighted Cohen kappa −0.166; all 12 agreements are `unresolved` |
+| Adjudication | 19 disagreements: 18 `unresolved` and `case-0014` `stable` (low confidence); proposed with AI assistance, accepted by Phúc and confirmed by Đăng on 18 December; no independent case-by-case review |
+| Tracker match | A 7/31 (5/26 eligible), B 6/31 (1/26), adjudicated 6/31 (1/26) |
+
+All five tracker-dissolve cases were labelled `unresolved` by both forms. Reviewer A matched all five tracker-merge cases but also labelled four of five tracker-grow cases `merge`; B and the adjudicated table used neither grow nor merge. The cases are a purposive stratified sample and the results do not estimate dataset-wide label accuracy. Agreement between AI-assisted forms with prior exposure is not independent human agreement. Still open: whether adjudication preceded opening the key, and whether any case overlaps the coordinator's 12 earlier cases.
+
+Full report: [WEEK7_LABEL_REVIEW_31_AGREEMENT](WEEK7_LABEL_REVIEW_31_AGREEMENT.md). Aggregate tables: `reports/tables/label-review-31-20261218/`. Raw forms, adjudication and the answer key remain local.
+
+## Coordinator status — 1 December 2026 (history; reviewer-A status superseded above)
 
 The official guidance is [rubric v1.1](REVIEW-RUBRIC-V1.1.md), status `frozen_v1.1`. The historical preparation notes below describe earlier stages and do not override the frozen guidance. Freezing the rubric does not certify that reviewers have submitted their forms or that observed social groups have been independently validated.
 

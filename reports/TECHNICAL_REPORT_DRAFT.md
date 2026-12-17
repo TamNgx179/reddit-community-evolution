@@ -68,6 +68,8 @@ Paired moving-block bootstrap uses 2,000 draws, blocks of three consecutive mont
 
 Coverage is resolved/(resolved+unresolved), with censored cases separate. Member-weighted coverage counts member-months rather than unique people.
 
+An independent recheck on the frozen package passed all 49 leakage, join and denominator checks: features precede label months, splits respect the declared cutoffs, and every model and seed is scored on the same 1,269 keys. It reproduced the published metrics, the evaluator's intervals and the baseline team's intervals (12/12 agreements). The LR–dynamic-HGB interval contains zero under all seven variants tried: three other bootstrap seeds, two-month blocks, circular blocks and present-class Macro-F1. Final-window coverage is 69.27% by community and 75.72% by member-month. Over all labelled months, community coverage is lowest for communities above 20 members (60.2%). [Recheck report](../docs/WEEK6_LEAKAGE_COVERAGE_CI_RECHECK.md).
+
 ### 3.4 Model Design
 
 The primary has 37 fields covering structure S, lineage H, context L, current activity A and nine dynamics D. D includes member return, past activity, record/reply growth, repeated dyads, context drift and observability flags. A maximum three-month window is computed on current members without future memberships. Missing lineage and missing account-activity history remain distinct.
@@ -145,6 +147,16 @@ Community Atlas additionally offers 3D/2D monthly playback and saved successor b
 The primary's higher event-level F1 is concentrated in merge/split. Grow and shrink do not improve over dynamic HGB. Dissolve represents 1,167/1,269 cases (91.96%). Its own row is not counted as an error-to-dissolve. All supports count unique observations, not three seed copies. LR wins five of nine original evaluation months. History-stratified stored contrasts are +0.0569 with account activity history and −0.0053 without it, a descriptive pattern rather than a causal mechanism.
 
 Label coverage is 7,490/11,562=64.78%, with 4,072 unresolved and 183 censored reported separately. Member-month-weighted coverage is 79.31%. The diagnostic panel deliberately includes 24 tracker dissolve, 24 unresolved, six grow and six merge cases. Its 26/60 tracker matches and 24 tracker-dissolve decisions kept unresolved describe these selected difficult cases. They are not an estimate of all-label social accuracy. Original forms, provenance and adjudication are preserved rather than converted into a new independent-validation claim.
+
+A second, separately sampled review cycle covers 31 cases from the 2015 cohort: five for each tracker event except stable, five unresolved and one stable case. Both forms are AI-assisted, and form A was drafted after its assistant had seen B's label distribution. Pre-discussion agreement was 12/31 (38.71%), with unweighted Cohen kappa −0.166. All 12 agreements were `unresolved`. Form A never used `stable` and B never used `merge`. Adjudication set 18 of the 19 disagreements to `unresolved` and one to `stable`.
+
+| Review cycle of 31 cases | Tracker match, all cases | Tracker match, 26 eligible |
+| --- | ---: | ---: |
+| Form A | 7/31 | 5/26 |
+| Form B | 6/31 | 1/26 |
+| Adjudicated | 6/31 | 1/26 |
+
+Neither form labelled any case `dissolve`. All five tracker-dissolve cases were kept `unresolved`, because membership in the observed reply network cannot show that a group ended. Form A matched all five tracker-merge cases but also labelled four of five tracker-grow cases `merge`; adjudication removed these merge labels. Like the 60-case panel, this purposive sample shows where reviewers and the tracker rules diverge. It does not estimate dataset-wide label accuracy. [Cycle report](../docs/WEEK7_LABEL_REVIEW_31_AGREEMENT.md).
 
 Lowering the original dissolve threshold from 0.10 to 0.05 moves 623 cases to unresolved. The admissions/hockey sensitivity analysis separates changes in target labels from changes in eligible populations, keeping predictions fixed. Coverage is consequently part of measurement interpretation, not merely discarded data.
 

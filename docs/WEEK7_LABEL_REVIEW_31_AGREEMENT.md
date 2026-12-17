@@ -3,7 +3,7 @@
 Người thực hiện: Đăng (reviewer B, reviewer 2). Ngày: 18/12/2026.
 Gói review: `label-review-20261122-001` (cohort all15 2015, seed 20261120, 5 ca mỗi tầng, rubric `frozen_v1.1`).
 
-> **Bộ ca chọn có chủ đích.** 31 ca được lấy phân tầng theo nhãn tracker (5 ca mỗi nhãn sự kiện, 5 ca unresolved, 1 ca stable vì quần thể chỉ có 1). Kết quả dưới đây **không đại diện** cho độ chính xác nhãn của toàn dataset và không được suy rộng ra toàn bộ 11.745 nhãn.
+> **Bộ ca chọn có chủ đích.** 31 ca được lấy phân tầng theo nhãn tracker (5 ca mỗi nhãn sự kiện, 5 ca unresolved, 1 ca stable; số ca mỗi tầng trong quần thể nằm ở `manifest.population_support`, chưa đối chiếu). Kết quả dưới đây **không đại diện** cho độ chính xác nhãn của toàn dataset và không được suy rộng ra toàn bộ 11.745 nhãn.
 
 ## 1. Bàn giao và hash
 
