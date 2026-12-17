@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "scope": "retrospective",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "bootstrap": {
+    "draws": 2000,
+    "block_length_months": 3,
+    "seed": 2026
+  },
+  "cohort_inputs": {
+    "full-study": {
+      "input_sha256": {
+        "development": "a61389fb8da4679df14f516849271610d9f6b6b01f6508feeea7257eb7dc3e96",
+        "samples": "7b3ca68bb021d313dfea0aaa48d3f3b0c621f1cfe7ef063493a46188f0d091f2",
+        "predictions": "498212fe1c757badc5d50ca206057c7abf8ec8544bcf9b4f08f56a0822df3e07"
+      },
+      "label_start": "2018-01",
+      "label_end_exclusive": "2018-10",
+      "label_months": [
+        "2018-01",
+        "2018-02",
+        "2018-03",
+        "2018-04",
+        "2018-05",
+        "2018-06",
+        "2018-07",
+        "2018-08",
+        "2018-09"
+      ],
+      "class_support": {
+        "shrink": 25,
+        "split": 39,
+        "dissolve": 1167,
+        "grow": 19,
+        "merge": 15,
+        "stable": 4
+      }
+    },
+    "political": {
+      "input_sha256": {
+        "development": "31dd383488246b02039ee2c8987e0faa3ffe8380483a892c9306d7cbcb0f4fd9",
+        "samples": "6981196b5c498151ee7899cdb18eab9ae7ebe15d37e8bf0d85bf9038bb81ca65",
+        "predictions": "96bb982cd69a07ae9d7ef9cb1b9b3f4c9dbaaa8ab432f2215928cf0d754c5c75"
+      },
+      "label_start": "2018-01",
+      "label_end_exclusive": "2018-10",
+      "label_months": [
+        "2018-01",
+        "2018-02",
+        "2018-03",
+        "2018-04",
+        "2018-05",
+        "2018-06",
+        "2018-07",
+        "2018-08",
+        "2018-09"
+      ],
+      "class_support": {
+        "dissolve": 250,
+        "shrink": 14,
+        "merge": 9,
+        "grow": 8,
+        "split": 4,
+        "stable": 1
+      }
+    },
+    "ideological": {
+      "input_sha256": {
+        "development": "bb6ff872d292d0007600cf3e0de4ff46604e294afc6a98d7d360da7b9321f995",
+        "samples": "b8257ff8f36b4a43f25da1b1504d109d39c54c3d77096286a0122cf93f526fc3",
+        "predictions": "fb468ce917cfea1101af3f6fbf5b6f3b131b067be9fd000e45e5192183aa2548"
+      },
+      "label_start": "2018-01",
+      "label_end_exclusive": "2018-10",
+      "label_months": [
+        "2018-01",
+        "2018-02",
+        "2018-03",
+        "2018-04",
+        "2018-05",
+        "2018-06",
+        "2018-07",
+        "2018-08",
+        "2018-09"
+      ],
+      "class_support": {
+        "split": 10,
+        "dissolve": 442,
+        "shrink": 34,
+        "grow": 7
+      }
+    },
+    "admissions": {
+      "input_sha256": {
+        "development": "fd4b61e3d4481900f32b5484660022eea058d7b09a46ee1b337b4583c08f8d72",
+        "samples": "8b5a530512f0e888021e7fd3eb76e2dd9916bfa451ecb22d4958f8444246d997",
+        "predictions": "fa85ade337b36d5907149fbc2a58dc9f8d922a9e1714e13eb041920c24b5ee80"
+      },
+      "label_start": "2017-01",
+      "label_end_exclusive": "2018-10",
+      "label_months": [
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09",
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03",
+        "2018-04",
+        "2018-05",
+        "2018-06",
+        "2018-07",
+        "2018-08",
+        "2018-09"
+      ],
+      "class_support": {
+        "split": 6,
+        "dissolve": 781,
+        "shrink": 42,
+        "grow": 6,
+        "merge": 6,
+        "stable": 2
+      }
+    },
+    "hockey": {
+      "input_sha256": {
+        "development": "ac793848b42cbb2978799484e2b16e5475de21db6d863ade050c6f5a3e662fb5",
+        "samples": "c9df5fe8812b26a43ae8107771f4bad9ceb424610bc167c84385ffa3f9a970f1",
+        "predictions": "dcd84be4b9a7eb214b4ff175106ad2476b538e7ce70f21ef146b8c9d19cba134"
+      },
+      "label_start": "2017-01",
+      "label_end_exclusive": "2018-10",
+      "label_months": [
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09",
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03",
+        "2018-04",
+        "2018-05",
+        "2018-06",
+        "2018-07",
+        "2018-08",
+        "2018-09"
+      ],
+      "class_support": {
+        "dissolve": 828,
+        "split": 14,
+        "shrink": 31,
+        "grow": 16,
+        "merge": 24,
+        "stable": 1
+      }
+    }
+  },
+  "input_manifest_sha256": "e4ea366cb701841bac708d011ca90708fbb72ca36e7e7a904234f738bfd4f319",
+  "output_sha256": {
+    "comparisons.csv": "5a600400ae92a80824da6dfc0b0c6ef3b7de26a22e43f04e8425c58c80cce33b",
+    "by_class.csv": "c683726fa15080ff0972c808846fe75b9498eea023090daf59b66c87d0c03f4b",
+    "by_month.csv": "d015580114ce8d081dc2ece7974a94943cca36255df93321fd1d1a03fb92e003"
+  }
+}

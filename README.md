@@ -193,6 +193,10 @@ shows complete counts beside bounded display graphs. The portable data package,
 checksum and publication status are recorded in the
 [explorer handoff](handoffs/community-explorer-v1/README.md).
 
+## Cross-cohort architecture replay
+
+The [cross-cohort evidence](reports/tables/cross-cohort-evidence/README.md) reproduces the frozen hierarchical LR predictions and fits a matched flat LR on five cohorts. It reports a separate frozen dynamic HGB comparison on the same evaluation cases.
+
 ## Frozen report evidence
 
 Run `python scripts/export_report_evidence.py --artifact-root <artifact-directory> --output <new-output-directory>` to rebuild matched contrasts, six-class tables, community concentration and a diagnostic member-edge figure. The command verifies frozen source bindings and never refits models or changes tracker labels. Published outputs are in `reports/tables/report-evidence-closure`. Run all cells of `notebooks/core/11_report_evidence.ipynb` to verify their hashes and inspect the results.

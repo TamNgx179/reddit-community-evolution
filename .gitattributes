@@ -41,3 +41,7 @@ data/processed/**/*.sqlite filter=lfs diff=lfs merge=lfs -text
 
 # Report evidence is hash-verified by the portable notebook on every platform.
 /reports/tables/report-evidence-closure/** -text
+
+# Preserve the hashed cross-cohort exports across checkouts.
+/reports/tables/cross-cohort-evidence/*.csv -text
+/reports/tables/cross-cohort-evidence/manifest.json -text

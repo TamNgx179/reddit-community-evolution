@@ -148,15 +148,27 @@ Label coverage is 7,490/11,562=64.78%, with 4,072 unresolved and 183 censored re
 
 Lowering the original dissolve threshold from 0.10 to 0.05 moves 623 cases to unresolved. The admissions/hockey sensitivity analysis separates changes in target labels from changes in eligible populations, keeping predictions fixed. Coverage is consequently part of measurement interpretation, not merely discarded data.
 
+**Architecture comparison across cohorts.** A retrospective replay fit hierarchical and flat LR with the same 37 features, LR settings, training rows and three seeds within each cohort. It reproduced every frozen hierarchical class prediction before measuring the contrast. Intervals use the paired three-month bootstrap described above.
+
+| Cohort | Final cases | Hierarchical minus flat LR | 95% interval |
+|---|---:|---:|---:|
+| Original | 1,269 | +0.0796 | [0.0291, 0.1106] |
+| Political | 286 | +0.0548 | [−0.0332, 0.0983] |
+| Ideological | 493 | +0.0290 | [−0.0023, 0.0566] |
+| Admissions | 843 | +0.0441 | [0.0105, 0.0680] |
+| Hockey | 914 | +0.0481 | [0.0134, 0.0788] |
+
+The point estimate favored hierarchical LR in every cohort. The descriptive intervals were above zero in the original, admissions and hockey cohorts. The separate comparison with dynamic HGB favored LR in four cohorts by point estimate, with every interval crossing zero. In admissions and hockey, the pooled point estimate favored LR, while LR led in only 7 of 21 months in each cohort. These monthly scores average F1 over the same six classes, including zero-support classes. LR also had lower shrink and dissolve F1 in all five cohorts. Its merge F1 was higher in the four cohorts with merge cases. These class and month patterns explain why the pooled point estimates alone cannot establish a persistent advantage. Both analyses used previously examined cohorts. [Aggregate tables and reproduction instructions](tables/cross-cohort-evidence/README.md).
+
 ## 5. Discussion
 
-The strongest supported original-cohort findings are the matched architecture contrast and comparison with the development-selected static reference. Dynamic-history ablation and cohort variation locate where the interpretation is more conditional. Partition connectedness, tracker topology and continued interaction are distinct properties. The focal-edge example makes this distinction concrete without altering the forecasting labels after evaluation. Jointly reporting eligible population, classwise outcomes and cohort contrasts gives the forecasting score a defined SNA meaning.
+The matched architecture contrast favors hierarchical LR across the five studied cohorts, with positive descriptive intervals in three. The original comparison with the development-selected static reference also has a positive interval. Dynamic-history ablation and cohort variation locate where the interpretation is more conditional. Partition connectedness, tracker topology and continued interaction are distinct properties. The focal-edge example makes this distinction concrete without altering the forecasting labels after evaluation. Jointly reporting eligible population, classwise outcomes and cohort contrasts gives the forecasting score a defined SNA meaning.
 
 ## 6. Conclusion and Future Work
 
 ### 6.1 Conclusion
 
-The project delivers a reproducible metadata-to-six-event pipeline and an explorable evidence layer. Hierarchical LR reaches 0.4117 and has positive paired intervals versus the development-selected static HGB and matched flat LR on the original cohort. Comparisons against dynamic HGB across cohorts remain domain-dependent. The central empirical contribution is the connection between history/architecture contrasts and the graph, target and observability assumptions defining community change.
+The project delivers a reproducible metadata-to-six-event pipeline and an explorable evidence layer. Hierarchical LR reaches 0.4117 on the original cohort and has a positive paired interval versus the development-selected static HGB. Against matched flat LR, the point estimates favor hierarchical LR across five cohorts, with positive descriptive intervals on the original, admissions and hockey cohorts. Comparisons against dynamic HGB across cohorts remain domain-dependent. The central empirical contribution is the connection between history/architecture contrasts and the graph, target and observability assumptions defining community change.
 
 ### 6.2 Future Work
 
