@@ -1,0 +1,13 @@
+form,pair,tracker_label,cases,same,swapped,other
+reviewer_a,dissolve/unresolved,dissolve,5,0,5,0
+reviewer_a,dissolve/unresolved,unresolved,5,2,0,3
+reviewer_a,grow/merge,grow,5,0,4,1
+reviewer_a,grow/merge,merge,5,5,0,0
+reviewer_b,dissolve/unresolved,dissolve,5,0,5,0
+reviewer_b,dissolve/unresolved,unresolved,5,5,0,0
+reviewer_b,grow/merge,grow,5,0,0,5
+reviewer_b,grow/merge,merge,5,0,0,5
+adjudicated,dissolve/unresolved,dissolve,5,0,5,0
+adjudicated,dissolve/unresolved,unresolved,5,5,0,0
+adjudicated,grow/merge,grow,5,0,0,5
+adjudicated,grow/merge,merge,5,0,0,5

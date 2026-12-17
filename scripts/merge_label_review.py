@@ -33,6 +33,13 @@ LABELS = ("stable", "grow", "shrink", "merge", "split", "dissolve", "unresolved"
 CONFIDENCE = ("low", "medium", "high")
 FORM_COLUMNS = ("case_id", "reviewer", "human_label", "confidence", "rationale")
 ADJUDICATION_COLUMNS = ("case_id", "label", "rationale")
+# Label pairs the rubric flags as easily confused: an empty successor can be a
+# dissolution or an unobserved continuation; a gain in size can come from one
+# predecessor (grow) or several (merge).
+FOCUS_PAIRS = (("dissolve", "unresolved"), ("grow", "merge"))
+SAMPLE_NOTE = ("Review cases are a purposive stratified sample chosen by tracker label or "
+               "unresolved reason; results are not representative of label accuracy for the "
+               "whole dataset and must not be scaled up to it.")
 
 
 def sha256(path: Path) -> str:
@@ -166,6 +173,36 @@ def agreement(pairs: list[tuple[str, str]]) -> dict:
     return result
 
 
+def focus_swaps(pairs: list[tuple[str, str]]) -> dict[str, int]:
+    """Count reviewer disagreements that fall inside each FOCUS_PAIRS pair."""
+    counts = {"/".join(pair): 0 for pair in FOCUS_PAIRS}
+    other = 0
+    for a, b in pairs:
+        if a == b:
+            continue
+        hit = next(("/".join(p) for p in FOCUS_PAIRS if {a, b} == set(p)), None)
+        if hit:
+            counts[hit] += 1
+        else:
+            other += 1
+    return {**counts, "other_disagreements": other}
+
+
+def focus_vs_tracker(form: str, labels: dict[str, str], tracker: dict[str, str],
+                     case_ids: list[str]) -> list[dict]:
+    """For each tracker label in FOCUS_PAIRS: same label, the paired label, or anything else."""
+    rows = []
+    for pair in FOCUS_PAIRS:
+        for tracker_label in pair:
+            partner = pair[1] if tracker_label == pair[0] else pair[0]
+            given = [labels[c] for c in case_ids if tracker[c] == tracker_label]
+            rows.append(dict(form=form, pair="/".join(pair), tracker_label=tracker_label,
+                             cases=len(given), same=given.count(tracker_label),
+                             swapped=given.count(partner),
+                             other=len(given) - given.count(tracker_label) - given.count(partner)))
+    return rows
+
+
 def write_confusion(path: Path, table: list[list[int]], rows_name: str, cols_name: str) -> None:
     with path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)
@@ -221,6 +258,8 @@ def merge(cases: Path, first: Path, second: Path, output: Path, *,
         notes=("Tracker labels are operational pseudo-labels; agreement with them is rule "
                "conformance or structural plausibility, not social ground truth. If either "
                "worksheet is AI-assisted, report it as such, not as human agreement."),
+        sample_note=SAMPLE_NOTE,
+        focus_pairs=dict(between_reviewers=focus_swaps(pairs)),
     )
     if final is not None:
         summary["final_label_counts"] = dict(Counter(final.values()))
@@ -233,6 +272,10 @@ def merge(cases: Path, first: Path, second: Path, output: Path, *,
         if final is not None:
             compared["adjudicated"] = final
         summary["vs_tracker"] = {}
+        tracker = {c: key[c]["label"] for c in case_ids}
+        summary["focus_pairs"]["vs_tracker"] = [
+            row for name, labels in compared.items()
+            for row in focus_vs_tracker(name, labels, tracker, case_ids)]
         for name, labels in compared.items():
             all_pairs = [(labels[c], key[c]["label"]) for c in case_ids]
             summary["vs_tracker"][name] = dict(
@@ -248,6 +291,12 @@ def merge(cases: Path, first: Path, second: Path, output: Path, *,
     write_confusion(output / "confusion_reviewers.csv", confusion(pairs), first_reviewer, second_reviewer)
     for name, table in tracker_tables.items():
         write_confusion(output / f"confusion_{name}_vs_tracker.csv", table, name, "tracker")
+    if key is not None:
+        focus_rows = summary["focus_pairs"]["vs_tracker"]
+        with (output / "focus_pairs_vs_tracker.csv").open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(focus_rows[0]))
+            writer.writeheader()
+            writer.writerows(focus_rows)
     # Disagreement list stays blind to the tracker so it can go to the adjudicator.
     with (output / "disagreements.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream)
