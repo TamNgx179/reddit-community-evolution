@@ -179,6 +179,42 @@ class MergeLabelReviewTests(unittest.TestCase):
             table = {r[0]: r[1:] for r in csv.reader(stream)}
         self.assertEqual(table["total"][-1], "4")
 
+    def test_purposive_sample_note_always_written(self):
+        summary = merge(self.cases, self.a, self.b, self.root / "note")
+        self.assertIn("purposive", summary["sample_note"])
+        self.assertIn("not representative", summary["sample_note"])
+
+    def test_focus_pairs_between_reviewers(self):
+        summary = merge(self.cases, self.a, self.b, self.root / "focus")
+        swaps = summary["focus_pairs"]["between_reviewers"]
+        # case-0003 grow/merge and case-0004 unresolved/dissolve; no other disagreement.
+        self.assertEqual(swaps, {"dissolve/unresolved": 1, "grow/merge": 1, "other_disagreements": 0})
+
+    def test_focus_pairs_vs_tracker(self):
+        adjudication = self.root / "adj.csv"
+        adjudication.write_text("case_id,label,rationale\ncase-0003,unresolved,competing sources\n"
+                                "case-0004,unresolved,observation unknown\n", encoding="utf-8")
+        key = self.root / "key.json"
+        key.write_text(json.dumps([
+            dict(case_id="case-0001", label="stable", reason=""),
+            dict(case_id="case-0002", label="", reason="ambiguous_lineage"),
+            dict(case_id="case-0003", label="grow", reason=""),
+            dict(case_id="case-0004", label="dissolve", reason="")]), encoding="utf-8")
+        out = self.root / "focus"
+        summary = merge(self.cases, self.a, self.b, out, adjudication=adjudication, answer_key=key)
+        rows = {(r["form"], r["tracker_label"]): r
+                for r in summary["focus_pairs"]["vs_tracker"]}
+        self.assertEqual(rows[("reviewer_a", "grow")]["same"], 1)
+        self.assertEqual(rows[("reviewer_b", "grow")]["swapped"], 1)
+        self.assertEqual(rows[("reviewer_a", "dissolve")]["swapped"], 1)
+        self.assertEqual(rows[("reviewer_b", "dissolve")]["same"], 1)
+        self.assertEqual(rows[("adjudicated", "grow")]["other"], 1)  # grow -> unresolved
+        self.assertEqual(rows[("adjudicated", "unresolved")]["same"], 1)
+        self.assertEqual(rows[("reviewer_a", "merge")]["cases"], 0)
+        with (out / "focus_pairs_vs_tracker.csv").open(encoding="utf-8") as stream:
+            written = list(csv.DictReader(stream))
+        self.assertEqual(len(written), 3 * 4)  # three forms x four tracker labels
+
 
 if __name__ == "__main__":
     unittest.main()

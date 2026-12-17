@@ -1,0 +1,262 @@
+{
+  "status": "merged",
+  "inputs": {
+    "cases": {
+      "path": "artifacts\\review\\dang-reviewer-b-20261122-001\\reviewer\\cases.json",
+      "sha256": "2e08ce323d10cec3ecfa0f01c4fb9b3ac101044b01acb2d0f989e3be8599c628"
+    },
+    "first": {
+      "path": "artifacts\\review\\label-review-31-week7\\reviewer_a.csv",
+      "sha256": "934aa0c9614639da38c365a271deda34d344dfa96f524a899816bf0f7fa7c016"
+    },
+    "second": {
+      "path": "artifacts\\review\\dang-reviewer-b-20261122-001\\reviewer\\reviewer_b-working.csv",
+      "sha256": "5783e08e094e43e08940d166d630d5691e4e61bb23a7813b056f8e31c4cfd6a3"
+    },
+    "adjudication": {
+      "path": "artifacts\\review\\label-review-31-week7\\adjudication_19.csv",
+      "sha256": "92c8090de25f6ffae230c0a73a0bad93d222e76f4b292e627636d871aae8f1e1"
+    },
+    "answer_key": {
+      "path": "artifacts\\review\\label-review-31-week7\\answer_key.json",
+      "sha256": "d738df00bac917041295588405b98c5abf8999142285215285b9b9cc5e45847c"
+    }
+  },
+  "reviewers": [
+    "reviewer_a",
+    "reviewer_b"
+  ],
+  "cases": 31,
+  "between_reviewers": {
+    "cases": 31,
+    "agreements": 12,
+    "raw_agreement": 0.3870967741935484,
+    "chance_agreement": 0.4745057232049948,
+    "cohen_kappa": -0.16633663366336632,
+    "kappa_note": ""
+  },
+  "disagreements": 19,
+  "label_counts": {
+    "reviewer_a": {
+      "unresolved": 19,
+      "merge": 12
+    },
+    "reviewer_b": {
+      "unresolved": 24,
+      "stable": 7
+    }
+  },
+  "confidence_counts": {
+    "reviewer_a": {
+      "low": 5,
+      "medium": 26
+    },
+    "reviewer_b": {
+      "medium": 31
+    }
+  },
+  "adjudicated": true,
+  "ai_assisted_forms": [
+    "reviewer_a",
+    "reviewer_b"
+  ],
+  "agreement_kind": "ai-assisted reviewer agreement",
+  "notes": "Tracker labels are operational pseudo-labels; agreement with them is rule conformance or structural plausibility, not social ground truth. If either worksheet is AI-assisted, report it as such, not as human agreement.",
+  "sample_note": "Review cases are a purposive stratified sample chosen by tracker label or unresolved reason; results are not representative of label accuracy for the whole dataset and must not be scaled up to it.",
+  "focus_pairs": {
+    "between_reviewers": {
+      "dissolve/unresolved": 0,
+      "grow/merge": 0,
+      "other_disagreements": 19
+    },
+    "vs_tracker": [
+      {
+        "form": "reviewer_a",
+        "pair": "dissolve/unresolved",
+        "tracker_label": "dissolve",
+        "cases": 5,
+        "same": 0,
+        "swapped": 5,
+        "other": 0
+      },
+      {
+        "form": "reviewer_a",
+        "pair": "dissolve/unresolved",
+        "tracker_label": "unresolved",
+        "cases": 5,
+        "same": 2,
+        "swapped": 0,
+        "other": 3
+      },
+      {
+        "form": "reviewer_a",
+        "pair": "grow/merge",
+        "tracker_label": "grow",
+        "cases": 5,
+        "same": 0,
+        "swapped": 4,
+        "other": 1
+      },
+      {
+        "form": "reviewer_a",
+        "pair": "grow/merge",
+        "tracker_label": "merge",
+        "cases": 5,
+        "same": 5,
+        "swapped": 0,
+        "other": 0
+      },
+      {
+        "form": "reviewer_b",
+        "pair": "dissolve/unresolved",
+        "tracker_label": "dissolve",
+        "cases": 5,
+        "same": 0,
+        "swapped": 5,
+        "other": 0
+      },
+      {
+        "form": "reviewer_b",
+        "pair": "dissolve/unresolved",
+        "tracker_label": "unresolved",
+        "cases": 5,
+        "same": 5,
+        "swapped": 0,
+        "other": 0
+      },
+      {
+        "form": "reviewer_b",
+        "pair": "grow/merge",
+        "tracker_label": "grow",
+        "cases": 5,
+        "same": 0,
+        "swapped": 0,
+        "other": 5
+      },
+      {
+        "form": "reviewer_b",
+        "pair": "grow/merge",
+        "tracker_label": "merge",
+        "cases": 5,
+        "same": 0,
+        "swapped": 0,
+        "other": 5
+      },
+      {
+        "form": "adjudicated",
+        "pair": "dissolve/unresolved",
+        "tracker_label": "dissolve",
+        "cases": 5,
+        "same": 0,
+        "swapped": 5,
+        "other": 0
+      },
+      {
+        "form": "adjudicated",
+        "pair": "dissolve/unresolved",
+        "tracker_label": "unresolved",
+        "cases": 5,
+        "same": 5,
+        "swapped": 0,
+        "other": 0
+      },
+      {
+        "form": "adjudicated",
+        "pair": "grow/merge",
+        "tracker_label": "grow",
+        "cases": 5,
+        "same": 0,
+        "swapped": 0,
+        "other": 5
+      },
+      {
+        "form": "adjudicated",
+        "pair": "grow/merge",
+        "tracker_label": "merge",
+        "cases": 5,
+        "same": 0,
+        "swapped": 0,
+        "other": 5
+      }
+    ]
+  },
+  "final_label_counts": {
+    "unresolved": 30,
+    "stable": 1
+  },
+  "vs_tracker": {
+    "reviewer_a": {
+      "all_reviewed": {
+        "cases": 31,
+        "agreements": 7,
+        "raw_agreement": 0.22580645161290322,
+        "chance_agreement": 0.16129032258064516,
+        "cohen_kappa": 0.07692307692307691,
+        "kappa_note": ""
+      },
+      "eligible_subset": {
+        "cases": 26,
+        "agreements": 5,
+        "raw_agreement": 0.19230769230769232,
+        "chance_agreement": 0.06656804733727811,
+        "cohen_kappa": 0.1347068145800317,
+        "kappa_note": ""
+      }
+    },
+    "reviewer_b": {
+      "all_reviewed": {
+        "cases": 31,
+        "agreements": 6,
+        "raw_agreement": 0.1935483870967742,
+        "chance_agreement": 0.13215400624349635,
+        "cohen_kappa": 0.07074340527577938,
+        "kappa_note": ""
+      },
+      "eligible_subset": {
+        "cases": 26,
+        "agreements": 1,
+        "raw_agreement": 0.038461538461538464,
+        "chance_agreement": 0.010355029585798817,
+        "cohen_kappa": 0.028400597907324365,
+        "kappa_note": ""
+      }
+    },
+    "adjudicated": {
+      "all_reviewed": {
+        "cases": 31,
+        "agreements": 6,
+        "raw_agreement": 0.1935483870967742,
+        "chance_agreement": 0.1571279916753382,
+        "cohen_kappa": 0.04320987654320986,
+        "kappa_note": ""
+      },
+      "eligible_subset": {
+        "cases": 26,
+        "agreements": 1,
+        "raw_agreement": 0.038461538461538464,
+        "chance_agreement": 0.0014792899408284023,
+        "cohen_kappa": 0.037037037037037035,
+        "kappa_note": ""
+      }
+    }
+  },
+  "tracker_eligible_cases": 26,
+  "tracker_label_counts": {
+    "dissolve": 5,
+    "shrink": 5,
+    "unresolved": 5,
+    "merge": 5,
+    "grow": 5,
+    "split": 5,
+    "stable": 1
+  },
+  "cases_per_stratum": {
+    "dissolve": 5,
+    "grow": 5,
+    "merge": 5,
+    "shrink": 5,
+    "split": 5,
+    "stable": 1,
+    "weak_overlap_unresolved": 5
+  }
+}
