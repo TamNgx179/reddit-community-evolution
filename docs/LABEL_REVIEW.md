@@ -14,12 +14,12 @@ Both forms are locked and the agreement and tracker comparison are complete. Thi
 | Reviewer B form | SHA-256 `5783e08e094e43e08940d166d630d5691e4e61bb23a7813b056f8e31c4cfd6a3`, AI-assisted, locked 1 December |
 | Hash exchange | A and B hashes exchanged and confirmed between Phúc and Đăng before the key was opened |
 | Coordinator intake | 15 December: checksums, 31 unique IDs per form and the 19 decisions covering exactly the 19 disagreements |
-| Answer key | SHA-256 `d738df00bac917041295588405b98c5abf8999142285215285b9b9cc5e45847c`, released by the coordinator through Phúc; kept local |
+| Answer key | SHA-256 `d738df00bac917041295588405b98c5abf8999142285215285b9b9cc5e45847c`, released by the coordinator through Phúc; kept local. The 15 December intake records that the coordinator's assistant opened the key for cross-checking, without a time; Phúc fixed the 19 decisions on the evening of 14 December, so their order is unknown. Đăng opened the key separately on 18 December, after the hash exchange |
 | Pre-discussion agreement | 12/31 (38.71%), unweighted Cohen kappa −0.166; all 12 agreements are `unresolved` |
 | Adjudication | 19 disagreements: 18 `unresolved` and `case-0014` `stable` (low confidence); proposed with AI assistance, accepted by Phúc and confirmed by Đăng on 18 December; no independent case-by-case review |
 | Tracker match | A 7/31 (5/26 eligible), B 6/31 (1/26), adjudicated 6/31 (1/26) |
 
-All five tracker-dissolve cases were labelled `unresolved` by both forms. Reviewer A matched all five tracker-merge cases but also labelled four of five tracker-grow cases `merge`; B and the adjudicated table used neither grow nor merge. The cases are a purposive stratified sample and the results do not estimate dataset-wide label accuracy. Agreement between AI-assisted forms with prior exposure is not independent human agreement. Still open: whether adjudication preceded opening the key, and whether any case overlaps the coordinator's 12 earlier cases.
+All five tracker-dissolve cases were labelled `unresolved` by both forms. Reviewer A matched all five tracker-merge cases but also labelled four of five tracker-grow cases `merge`; B and the adjudicated table used neither grow nor merge. The cases are a purposive stratified sample and the results do not estimate dataset-wide label accuracy. Agreement between AI-assisted forms with prior exposure is not independent human agreement. No community-month overlaps the coordinator's 12 earlier cases: the 31 cases use 2015 source months, the 12 cases May 2016–April 2017.
 
 Full report: [WEEK7_LABEL_REVIEW_31_AGREEMENT](WEEK7_LABEL_REVIEW_31_AGREEMENT.md). Aggregate tables: `reports/tables/label-review-31-20261218/`. Raw forms, adjudication and the answer key remain local.
 

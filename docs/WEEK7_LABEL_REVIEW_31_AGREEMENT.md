@@ -18,9 +18,10 @@ Gói review: `label-review-20261122-001` (cohort all15 2015, seed 20261120, 5 ca
 
 Trình tự:
 1. B được khóa ngày 01/12. File A trong ZIP mang thời điểm 12/12.
-2. Tâm tiếp nhận hồ sơ ngày 15/12.
-3. Đăng mở answer key ngày 18/12, sau khi đã trao hash với Phúc.
-4. Đăng xác nhận đồng ý phương án phân xử 19 ca (18 unresolved, `case-0014` stable) ngày 18/12. Trước đó hồ sơ chỉ ghi sự đồng ý này qua lời Phúc chuyển lại.
+2. Phúc chốt 19 quyết định phân xử tối 14/12.
+3. Tâm tiếp nhận hồ sơ ngày 15/12. Hồ sơ tiếp nhận ghi trợ lý của điều phối đã mở key để đối chiếu nhưng không ghi giờ, nên không biết lần mở này trước hay sau lúc chốt 19 ca.
+4. Đăng mở answer key riêng ngày 18/12, sau khi đã trao hash với Phúc.
+5. Đăng xác nhận đồng ý phương án phân xử 19 ca (18 unresolved, `case-0014` stable) ngày 18/12. Trước đó hồ sơ chỉ ghi sự đồng ý này qua lời Phúc chuyển lại.
 
 Phiếu gốc, phân xử từng ca và answer key chỉ lưu local tại `artifacts/review/label-review-31-week7/` và không commit.
 
@@ -98,8 +99,8 @@ Báo cáo này bổ sung phần ZIP chưa có: so từng phiếu với tracker v
 - Bộ ca được chọn có chủ đích, phân tầng theo nhãn tracker. Kết quả không đại diện cho toàn dataset.
 - Cả hai phiếu đều có AI hỗ trợ. Phiếu A do AI soạn sau khi trợ lý đã đọc phân bố nhãn của B (đính chính của Phúc ngày 02/12). Vì vậy đây **không phải** đồng thuận độc lập giữa hai người.
 - Nhãn tracker là nhãn giả theo quy tắc vận hành. Trùng với tracker chỉ có nghĩa là khớp quy tắc, không phải độ chính xác so với sự thật xã hội.
-- Phân xử là phương án AI đề xuất, được Phúc chấp nhận và được Đăng xác nhận đồng ý ngày 18/12. Không có rà soát độc lập từng ca. Chưa ghi nhận việc phân xử diễn ra trước hay sau khi mở answer key.
-- Chưa kiểm tra được 31 ca này có trùng với 12 ca Tâm chấm trước đây hay không.
+- Phân xử là phương án AI đề xuất, được Phúc chấp nhận và được Đăng xác nhận đồng ý ngày 18/12. Không có rà soát độc lập từng ca. Trợ lý của điều phối đã mở key để đối chiếu (hồ sơ 15/12) nhưng không có giờ, nên không xác định được phân xử 19 ca (chốt tối 14/12) diễn ra trước hay sau lần mở đó. Lần Đăng mở key ngày 18/12 là sau khi phân xử.
+- 31 ca này không trùng 12 ca Tâm chấm trước đây theo đơn vị cộng đồng–tháng: bộ 31 lấy tháng nguồn trong năm 2015, bộ 12 lấy từ 05/2016 đến 04/2017 (Tâm xác nhận ngày 18/12).
 - Kết quả không thay đổi rubric, phiếu gốc, nhãn tracker hay kết quả mô hình.
 
 ## 8. Tái lập
