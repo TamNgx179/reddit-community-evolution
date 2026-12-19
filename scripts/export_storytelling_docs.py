@@ -113,7 +113,7 @@ def inline_to_html(text: str) -> str:
         elif tok.startswith("*"):
             parts.append(f"<em>{html.escape(tok[1:-1])}</em>")
         else:
-            parts.append(f"<code>{html.escape(tok[1:-1])}</code>")
+            parts.append(f"<span class='term'>{html.escape(tok[1:-1])}</span>")
         pos = m.end()
     if pos < len(text):
         parts.append(html.escape(text[pos:]))
@@ -133,7 +133,8 @@ def blocks_to_html(blocks: list[dict], base_dir: Path, title: str) -> str:
         elif btype == "h3":
             body.append(f"<h3>{inline_to_html(blk['text'])}</h3>")
         elif btype == "hr":
-            body.append("<hr />")
+            i += 1
+            continue
         elif btype == "paragraph":
             body.append(f"<p>{inline_to_html(blk['text'])}</p>")
         elif btype == "caption":
@@ -172,68 +173,68 @@ def blocks_to_html(blocks: list[dict], base_dir: Path, title: str) -> str:
     margin: 18mm 16mm 18mm 16mm;
   }}
   body {{
-    font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif;
-    font-size: 10.5pt;
-    line-height: 1.52;
-    color: #1a202c;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11pt;
+    line-height: 1.45;
+    color: #000000;
     max-width: 100%;
   }}
   h1 {{
-    font-size: 17pt;
+    font-size: 16pt;
+    font-weight: bold;
     line-height: 1.25;
-    color: #1a365d;
-    border-bottom: 2px solid #2b6cb0;
-    padding-bottom: 6px;
+    color: #000000;
     margin-top: 0;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }}
   h2 {{
     font-size: 13.5pt;
-    color: #2b6cb0;
-    margin-top: 20px;
+    font-weight: bold;
+    color: #000000;
+    margin-top: 18px;
     margin-bottom: 8px;
     page-break-after: avoid;
   }}
   h3 {{
-    font-size: 11.5pt;
-    color: #2d3748;
-    margin-top: 15px;
+    font-size: 12pt;
+    font-weight: bold;
+    color: #000000;
+    margin-top: 14px;
     margin-bottom: 6px;
     page-break-after: avoid;
   }}
   p {{
     margin: 0 0 9px 0;
     text-align: justify;
+    font-size: 11pt;
   }}
   ul {{
     margin: 4px 0 10px 18px;
     padding-left: 8px;
   }}
   li {{
-    margin-bottom: 3px;
-    font-size: 9.2pt;
+    margin-bottom: 4px;
+    font-size: 11pt;
     overflow-wrap: normal;
     word-break: normal;
   }}
-  li code {{
-    font-size: 7.4pt;
+  .term {{
+    font-family: inherit;
+    font-size: inherit;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+  }}
+  li .term {{
     overflow-wrap: anywhere;
     word-break: normal;
   }}
-  table code {{
-    font-size: 7.4pt;
+  table .term {{
     overflow-wrap: normal;
     word-break: normal;
   }}
-  table td:last-child code {{
+  table td:last-child .term {{
     overflow-wrap: anywhere;
-  }}
-  code {{
-    font-family: Consolas, "DejaVu Sans Mono", monospace;
-    font-size: 9pt;
-    background: #edf2f7;
-    padding: 1px 4px;
-    border-radius: 3px;
   }}
   figure {{
     margin: 12px 0 14px 0;
@@ -244,44 +245,36 @@ def blocks_to_html(blocks: list[dict], base_dir: Path, title: str) -> str:
   figure img {{
     width: 100%;
     height: auto;
-    border: 1px solid #e2e8f0;
-    border-radius: 4px;
+    border: none;
   }}
   figcaption, p.caption {{
     margin-top: 5px;
-    font-size: 9pt;
+    font-size: 10pt;
     font-style: italic;
-    color: #4a5568;
+    color: #000000;
     text-align: center;
   }}
   table {{
     width: 100%;
     border-collapse: collapse;
     margin: 10px 0 14px 0;
-    font-size: 8.0pt;
+    font-size: 9pt;
     line-height: 1.32;
     table-layout: auto;
+    color: #000000;
   }}
   th, td {{
-    border: 1px solid #cbd5e0;
+    border: 1px solid #000000;
     padding: 4px 5px;
     vertical-align: top;
     text-align: left;
     overflow-wrap: normal;
     word-break: normal;
+    background: #ffffff;
+    color: #000000;
   }}
   th {{
-    background: #ebf4ff;
-    color: #1a365d;
-    font-weight: 600;
-  }}
-  tr:nth-child(even) td {{
-    background: #f8fafc;
-  }}
-  hr {{
-    border: none;
-    border-top: 1px solid #cbd5e0;
-    margin: 18px 0;
+    font-weight: bold;
   }}
 </style>
 </head>
@@ -292,56 +285,118 @@ def blocks_to_html(blocks: list[dict], base_dir: Path, title: str) -> str:
 """
 
 
-def find_browser() -> Path:
+def _candidate_browsers() -> list[Path]:
+    found: list[Path] = []
     for candidate in CHROME_CANDIDATES:
-        if candidate.exists():
-            return candidate
+        if candidate.exists() and candidate not in found:
+            found.append(candidate)
     for exe in ("chrome", "msedge"):
         resolved = shutil.which(exe)
-        if resolved:
-            return Path(resolved)
-    raise FileNotFoundError("Neither Chrome nor Edge found for PDF export.")
+        if resolved and Path(resolved) not in found:
+            found.append(Path(resolved))
+    if not found:
+        raise FileNotFoundError("Neither Chrome nor Edge found for PDF export.")
+    return found
 
 
 def export_pdf(html_text: str, out_pdf: Path) -> None:
-    browser = find_browser()
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp_dir = Path(tmp)
-        html_path = tmp_dir / "doc.html"
-        profile_dir = tmp_dir / "profile"
-        html_path.write_text(html_text, encoding="utf-8")
-        cmd = [
-            str(browser),
-            "--headless=new",
-            "--disable-gpu",
-            "--no-sandbox",
-            f"--user-data-dir={profile_dir}",
-            "--no-pdf-header-footer",
-            f"--print-to-pdf={out_pdf.resolve()}",
-            html_path.resolve().as_uri(),
-        ]
-        res = subprocess.run(cmd, capture_output=True, text=True, check=False)
-        if res.returncode != 0 or not out_pdf.exists():
-            raise RuntimeError(f"PDF export failed ({res.returncode}): {res.stderr}")
+    browsers = _candidate_browsers()
+    last_err = ""
+    for browser in browsers:
+        tmp_dir = Path(tempfile.mkdtemp(prefix="story_pdf_"))
+        try:
+            html_path = tmp_dir / "doc.html"
+            profile_dir = tmp_dir / "profile"
+            tmp_pdf = tmp_dir / "out.pdf"
+            stdout_path = tmp_dir / "stdout.log"
+            stderr_path = tmp_dir / "stderr.log"
+            html_path.write_text(html_text, encoding="utf-8")
+            cmd = [
+                str(browser),
+                "--headless=new",
+                "--disable-gpu",
+                "--no-sandbox",
+                "--no-first-run",
+                "--disable-extensions",
+                "--disable-background-networking",
+                "--disable-sync",
+                "--disable-crash-reporter",
+                "--disable-dev-shm-usage",
+                f"--user-data-dir={profile_dir}",
+                "--no-pdf-header-footer",
+                f"--print-to-pdf={tmp_pdf.resolve()}",
+                html_path.resolve().as_uri(),
+            ]
+            # Redirect to files rather than pipes: on Windows, headless Chromium
+            # child processes can inherit pipe handles and hang capture_output=True.
+            with stdout_path.open("w", encoding="utf-8") as fout, stderr_path.open(
+                "w", encoding="utf-8"
+            ) as ferr:
+                proc = subprocess.Popen(cmd, stdout=fout, stderr=ferr)
+                try:
+                    rc = proc.wait(timeout=45)
+                except subprocess.TimeoutExpired:
+                    subprocess.run(
+                        ["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                        check=False,
+                    )
+                    proc.wait(timeout=5)
+                    last_err = f"{browser.name} timed out after 45s"
+                    continue
+            if rc == 0 and tmp_pdf.exists() and tmp_pdf.stat().st_size > 0:
+                shutil.copyfile(tmp_pdf, out_pdf)
+                return
+            stderr_text = stderr_path.read_text(encoding="utf-8", errors="replace")
+            last_err = f"{browser.name} exited {rc}: {stderr_text[:500]}"
+        finally:
+            shutil.rmtree(tmp_dir, ignore_errors=True)
+    raise RuntimeError(f"PDF export failed: {last_err}")
 
 
-def _runs_xml(text: str, force_italic: bool = False, size_half_pt: int = 22) -> str:
+def _runs_xml(
+    text: str,
+    force_bold: bool = False,
+    force_italic: bool = False,
+    size_half_pt: int = 22,
+) -> str:
     out: list[str] = []
     pos = 0
     for m in INLINE_TOKEN_RE.finditer(text):
         if m.start() > pos:
-            out.append(_single_run(text[pos : m.start()], italic=force_italic, size=size_half_pt))
+            out.append(
+                _single_run(
+                    text[pos : m.start()],
+                    bold=force_bold,
+                    italic=force_italic,
+                    size=size_half_pt,
+                )
+            )
         tok = m.group(0)
         if tok.startswith("**"):
-            out.append(_single_run(tok[2:-2], bold=True, italic=force_italic, size=size_half_pt))
+            out.append(
+                _single_run(tok[2:-2], bold=True, italic=force_italic, size=size_half_pt)
+            )
         elif tok.startswith("*"):
-            out.append(_single_run(tok[1:-1], italic=True, size=size_half_pt))
+            out.append(
+                _single_run(tok[1:-1], bold=force_bold, italic=True, size=size_half_pt)
+            )
         else:
-            out.append(_single_run(tok[1:-1], code=True, italic=force_italic, size=size_half_pt - 2))
+            out.append(
+                _single_run(
+                    tok[1:-1],
+                    bold=force_bold,
+                    italic=force_italic,
+                    size=size_half_pt,
+                )
+            )
         pos = m.end()
     if pos < len(text):
-        out.append(_single_run(text[pos:], italic=force_italic, size=size_half_pt))
-    return "".join(out) or _single_run("", size=size_half_pt)
+        out.append(
+            _single_run(text[pos:], bold=force_bold, italic=force_italic, size=size_half_pt)
+        )
+    return "".join(out) or _single_run("", bold=force_bold, italic=force_italic, size=size_half_pt)
 
 
 def _single_run(
@@ -349,20 +404,18 @@ def _single_run(
     *,
     bold: bool = False,
     italic: bool = False,
-    code: bool = False,
-    color: str | None = None,
+    color: str = "000000",
     size: int = 22,
 ) -> str:
-    rpr = [f'<w:sz w:val="{size}"/><w:szCs w:val="{size}"/>']
+    rpr = [
+        '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>',
+        f'<w:sz w:val="{size}"/><w:szCs w:val="{size}"/>',
+        f'<w:color w:val="{color}"/>',
+    ]
     if bold:
         rpr.append("<w:b/>")
     if italic:
         rpr.append("<w:i/>")
-    if code:
-        rpr.append('<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/>')
-        rpr.append('<w:shd w:val="clear" w:color="auto" w:fill="EDF2F7"/>')
-    if color:
-        rpr.append(f'<w:color w:val="{color}"/>')
     return f'<w:r><w:rPr>{"".join(rpr)}</w:rPr><w:t xml:space="preserve">{xml_escape(text)}</w:t></w:r>'
 
 
@@ -408,42 +461,37 @@ def export_docx(blocks: list[dict], base_dir: Path, out_docx: Path) -> None:
         btype = blk["type"]
         if btype == "h1":
             body_xml.append(
-                '<w:p><w:pPr><w:spacing w:before="80" w:after="160"/>'
-                '<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="2B6CB0"/></w:pBdr>'
-                f'</w:pPr>{_single_run(blk["text"], bold=True, color="1A365D", size=34)}</w:p>'
+                '<w:p><w:pPr><w:spacing w:before="80" w:after="160"/></w:pPr>'
+                f'{_runs_xml(blk["text"], force_bold=True, size_half_pt=32)}</w:p>'
             )
         elif btype == "h2":
             body_xml.append(
                 '<w:p><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="100"/></w:pPr>'
-                f'{_single_run(blk["text"], bold=True, color="2B6CB0", size=27)}</w:p>'
+                f'{_runs_xml(blk["text"], force_bold=True, size_half_pt=27)}</w:p>'
             )
         elif btype == "h3":
             body_xml.append(
                 '<w:p><w:pPr><w:keepNext/><w:spacing w:before="180" w:after="80"/></w:pPr>'
-                f'{_single_run(blk["text"], bold=True, color="2D3748", size=23)}</w:p>'
+                f'{_runs_xml(blk["text"], force_bold=True, size_half_pt=24)}</w:p>'
             )
         elif btype == "hr":
-            body_xml.append(
-                '<w:p><w:pPr><w:spacing w:before="120" w:after="120"/>'
-                '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="CBD5E0"/></w:pBdr>'
-                "</w:pPr></w:p>"
-            )
+            continue
         elif btype == "paragraph":
             body_xml.append(
                 '<w:p><w:pPr><w:spacing w:after="120" w:line="300" w:lineRule="auto"/></w:pPr>'
-                f'{_runs_xml(blk["text"], size_half_pt=21)}</w:p>'
+                f'{_runs_xml(blk["text"], size_half_pt=22)}</w:p>'
             )
         elif btype == "caption":
             body_xml.append(
                 '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="160"/></w:pPr>'
-                f'{_runs_xml(blk["text"], force_italic=True, size_half_pt=18)}</w:p>'
+                f'{_runs_xml(blk["text"], force_italic=True, size_half_pt=20)}</w:p>'
             )
         elif btype == "list":
             for item in blk["items"]:
                 body_xml.append(
                     '<w:p><w:pPr><w:ind w:left="360" w:hanging="180"/>'
                     '<w:spacing w:after="60"/></w:pPr>'
-                    f'{_single_run("•  ", size=19)}{_runs_xml(item, size_half_pt=19)}</w:p>'
+                    f'{_single_run("•  ", size=22)}{_runs_xml(item, size_half_pt=22)}</w:p>'
                 )
         elif btype == "image":
             img_idx += 1
@@ -459,33 +507,31 @@ def export_docx(blocks: list[dict], base_dir: Path, out_docx: Path) -> None:
             tbl_rows: list[str] = []
             # Header row
             hdr_cells = "".join(
-                f'<w:tc><w:tcPr><w:tcW w:w="{col_w}" w:type="dxa"/>'
-                '<w:shd w:val="clear" w:color="auto" w:fill="EBF4FF"/></w:tcPr>'
+                f'<w:tc><w:tcPr><w:tcW w:w="{col_w}" w:type="dxa"/></w:tcPr>'
                 f'<w:p><w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr>'
-                f'{_single_run(h, bold=True, color="1A365D", size=17)}</w:p></w:tc>'
+                f'{_runs_xml(h, force_bold=True, size_half_pt=18)}</w:p></w:tc>'
                 for h in blk["header"]
             )
             tbl_rows.append(f"<w:tr><w:trPr><w:tblHeader/></w:trPr>{hdr_cells}</w:tr>")
-            for idx, r in enumerate(blk["rows"]):
-                fill = ' w:fill="F8FAFC"' if idx % 2 == 1 else ""
-                shd = f'<w:shd w:val="clear" w:color="auto"{fill}/>' if fill else ""
+            for r in blk["rows"]:
                 cells = "".join(
-                    f'<w:tc><w:tcPr><w:tcW w:w="{col_w}" w:type="dxa"/>{shd}</w:tcPr>'
+                    f'<w:tc><w:tcPr><w:tcW w:w="{col_w}" w:type="dxa"/></w:tcPr>'
                     f'<w:p><w:pPr><w:spacing w:before="30" w:after="30"/></w:pPr>'
-                    f'{_runs_xml(c, size_half_pt=17)}</w:p></w:tc>'
+                    f'{_runs_xml(c, size_half_pt=18)}</w:p></w:tc>'
                     for c in r
                 )
                 tbl_rows.append(f"<w:tr>{cells}</w:tr>")
             body_xml.append(
                 "<w:tbl><w:tblPr>"
                 '<w:tblW w:w="9144" w:type="dxa"/>'
+                '<w:tblLayout w:type="autofit"/>'
                 "<w:tblBorders>"
-                '<w:top w:val="single" w:sz="4" w:space="0" w:color="CBD5E0"/>'
-                '<w:left w:val="single" w:sz="4" w:space="0" w:color="CBD5E0"/>'
-                '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="CBD5E0"/>'
-                '<w:right w:val="single" w:sz="4" w:space="0" w:color="CBD5E0"/>'
-                '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="CBD5E0"/>'
-                '<w:insideV w:val="single" w:sz="4" w:space="0" w:color="CBD5E0"/>'
+                '<w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                '<w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                '<w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                '<w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+                '<w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
                 "</w:tblBorders>"
                 '<w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="90" w:type="dxa"/>'
                 '<w:bottom w:w="60" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar>'
@@ -529,8 +575,8 @@ def export_docx(blocks: list[dict], base_dir: Path, out_docx: Path) -> None:
         '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
         '<w:docDefaults><w:rPrDefault><w:rPr>'
-        '<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>'
-        '<w:sz w:val="21"/><w:szCs w:val="21"/>'
+        '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
+        '<w:sz w:val="22"/><w:szCs w:val="22"/>'
         "</w:rPr></w:rPrDefault></w:docDefaults>"
         "</w:styles>"
     )
@@ -571,9 +617,12 @@ def main() -> None:
 
         out_pdf = STORY_DIR / f"{stem}.pdf"
         out_docx = STORY_DIR / f"{stem}.docx"
-        export_pdf(html_text, out_pdf)
         export_docx(blocks, STORY_DIR, out_docx)
-        print(f"Exported {out_pdf} ({out_pdf.stat().st_size} bytes) and {out_docx} ({out_docx.stat().st_size} bytes)")
+        export_pdf(html_text, out_pdf)
+        print(
+            f"Exported {out_pdf} ({out_pdf.stat().st_size} bytes) and {out_docx} ({out_docx.stat().st_size} bytes)",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":
