@@ -19,6 +19,13 @@ Both forms are locked and the agreement and tracker comparison are complete. Thi
 | Adjudication | 19 disagreements: 18 `unresolved` and `case-0014` `stable` (low confidence); proposed with AI assistance, accepted by Phúc and confirmed by Đăng on 18 December; no independent case-by-case review |
 | Tracker match | A 7/31 (5/26 eligible), B 6/31 (1/26), adjudicated 6/31 (1/26) |
 
+The adjudicated table is not identical to form B: B contains 24 `unresolved`
+and 7 `stable`, while the adjudicated table contains 30 `unresolved` and 1
+`stable`. Six B `stable` labels changed to `unresolved`. Those six cases do
+not match the tracker under either label, so both tables match 6/31 overall
+and 1/26 eligible even though their Cohen kappa values differ. See the cycle
+report and the aggregate confusion tables for the separate calculations.
+
 All five tracker-dissolve cases were labelled `unresolved` by both forms. Reviewer A matched all five tracker-merge cases but also labelled four of five tracker-grow cases `merge`; B and the adjudicated table used neither grow nor merge. The cases are a purposive stratified sample and the results do not estimate dataset-wide label accuracy. Agreement between AI-assisted forms with prior exposure is not independent human agreement. No community-month overlaps the coordinator's 12 earlier cases: the 31 cases use 2015 source months, the 12 cases May 2016–April 2017.
 
 Full report: [WEEK7_LABEL_REVIEW_31_AGREEMENT](WEEK7_LABEL_REVIEW_31_AGREEMENT.md). Aggregate tables: `reports/tables/label-review-31-20261218/`. Raw forms, adjudication and the answer key remain local.
