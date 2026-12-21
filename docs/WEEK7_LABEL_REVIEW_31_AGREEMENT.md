@@ -48,7 +48,7 @@ Ma trận bảy nhãn, hàng là A, cột là B (các hàng và cột toàn 0 b�
 
 ## 3. Phân xử
 
-19 ca bất đồng được chốt thành 18 `unresolved` và `case-0014` là `stable` (độ tin cậy low). 12 ca trùng giữ nguyên. Bảng sau phân xử có 30 `unresolved` và 1 `stable`. Kết quả này **trùng hoàn toàn với phiếu B**, nên mọi chỉ số "sau phân xử so với tracker" bên dưới cũng bằng chỉ số của B.
+19 ca bất đồng được chốt thành 18 `unresolved` và `case-0014` là `stable` (độ tin cậy low). 12 ca trùng giữ nguyên. Bảng sau phân xử có 30 `unresolved` và 1 `stable`; phiếu B gốc có 24 `unresolved` và 7 `stable`. Hai bảng khác nhau ở 6 ca: nhãn `stable` trong B chuyển thành `unresolved` sau phân xử. Sáu ca này đều không trùng tracker ở cả hai bảng, nên số ca trùng tracker như nhau nhưng Cohen kappa khác nhau do phân bố nhãn khác.
 
 ## 4. So từng phiếu với tracker
 
@@ -77,7 +77,7 @@ Mỗi nhãn tracker có 5 ca. Cột "cùng nhãn" là reviewer gán đúng nhãn
 | merge | A | 5 | 0 | 0 |
 | merge | B | 0 | 0 | 5 (unresolved) |
 
-Sau phân xử, kết quả giống hệt hàng B.
+Trong bốn nhóm tracker dissolve/unresolved/grow/merge ở bảng này, số đếm sau phân xử giống hàng B; điều đó không có nghĩa là hai bảng nhãn giống nhau trên toàn bộ 31 ca.
 
 Đọc bảng:
 - **dissolve/unresolved:** cả hai phiếu đều không gán `dissolve` cho ca nào. Với cả 5 ca tracker gán dissolve, hai reviewer đều chọn unresolved. Lý do được ghi trong phiếu: gói ca chỉ có membership trong mạng reply quan sát được, nên việc không thấy successor không chứng minh nhóm đã tan rã (rubric v1.1, mục 3). Đây là khác biệt về quy tắc giữa tracker và rubric review, không phải dấu hiệu tracker sai hay đúng.
