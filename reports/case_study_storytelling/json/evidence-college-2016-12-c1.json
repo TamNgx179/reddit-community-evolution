@@ -1,0 +1,41 @@
+{
+  "bundle_id": "1b12b19762769fff4b244f80fb87ee20e1ea3190970c4339d831e13eabc95140",
+  "cohort_id": "college",
+  "month": "2016-12",
+  "graph_reference": "reply-r-v3-order1:edc8fb6df2f7c5de038ca6914530c2d3398dedf625601bdbc8af83372c44795d",
+  "community": {
+    "id": "c1",
+    "key": [
+      "prospective-ideological-v1:a3706b412806cd2fc59bcbb10880b648cfe9151d7977b87cd8265ac1c53c1340",
+      "2016-12",
+      "c1"
+    ],
+    "size": 242,
+    "color": "#2563eb",
+    "label": null,
+    "status": "loaded_range_boundary",
+    "reason": "Next snapshot is outside the loaded range",
+    "label_reference_id": "2af0f3c9944944ef9b334f8ea1be1f5533e07bb6ab2e7753f68297519d503e47",
+    "successors": [],
+    "pairs": [],
+    "forecast": null,
+    "sample_key": null
+  },
+  "full_counts": {
+    "communities": 26,
+    "edges": 12756,
+    "isolates": 76,
+    "nodes": 2878,
+    "observed_users": 2954
+  },
+  "display_counts": {
+    "nodes": 242,
+    "edges": 536
+  },
+  "sampling": {
+    "seed": 42,
+    "max_nodes": 500,
+    "max_edges": 2000,
+    "policy": "Stable hashed user union, induced edges by descending weight and endpoint tie-break"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "bundle_id": "f268a6abc182fc5543c3d2f9689322310b0c7fc5444d4aa62775786b850c148a",
+  "cohort_id": "hockey",
+  "month": "2018-01",
+  "graph_reference": "reply-r-v3-order1:c4411c4b558bf323b9496d2b8b37c35de272d6903be1d90d7a3026782aab8f77",
+  "community": {
+    "id": "c20",
+    "key": [
+      "prospective-ideological-v1:489310f897b7807f8ae97e01adf9482bb2fa15e1b0738ea45af5b4db04dfcb5a",
+      "2018-01",
+      "c20"
+    ],
+    "size": 4,
+    "color": "#0f766e",
+    "label": "merge",
+    "status": "resolved",
+    "reason": "multiple_predecessors",
+    "label_reference_id": "4efc77b841ed57f50687e4ee28321b3538d57ce63cf25bc6e784285c94afff44",
+    "successors": [
+      {
+        "id": "c0",
+        "size": 13776,
+        "score": 0.625,
+        "month": "2018-02"
+      }
+    ],
+    "pairs": [
+      {
+        "target_community_id": "c0",
+        "shared_members": 3,
+        "inclusion_forward": 0.625,
+        "inclusion_backward": 3.979034800888963e-8,
+        "accepted": 1
+      }
+    ],
+    "forecast": null,
+    "sample_key": {
+      "reference_id": "prospective-ideological-v1:489310f897b7807f8ae97e01adf9482bb2fa15e1b0738ea45af5b4db04dfcb5a",
+      "feature_month": "2018-01",
+      "community_id": "c20",
+      "label_month": "2018-02",
+      "label_reference_id": "4efc77b841ed57f50687e4ee28321b3538d57ce63cf25bc6e784285c94afff44"
+    },
+    "comparison": {
+      "retained_members": 3,
+      "members_not_in_successors": 1,
+      "incoming_members": 13773,
+      "old_members_still_observed": 3,
+      "internal_edges": 3,
+      "retained_internal_edges": 0,
+      "lost_internal_edges": 3
+    }
+  },
+  "full_counts": {
+    "communities": 89,
+    "edges": 217353,
+    "isolates": 373,
+    "nodes": 28151,
+    "observed_users": 28524
+  },
+  "display_counts": {
+    "nodes": 4,
+    "edges": 3
+  },
+  "sampling": {
+    "seed": 42,
+    "max_nodes": 500,
+    "max_edges": 2000,
+    "policy": "Stable hashed user union, induced edges by descending weight and endpoint tie-break"
+  }
+}
