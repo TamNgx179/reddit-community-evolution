@@ -1,0 +1,14 @@
+{
+  "case_conditions": {
+    "filename": "case_conditions.csv",
+    "stage": "observation-stress",
+    "sha256": "41ed7b9e8ce8d988981df9b3e712d4f0cb25e99bff3383577ca80e8842f1821e",
+    "manifest_sha256": "a923f905cef808af6973829bac7d53936fc61d43c2ad6c5f56fa5a13c59279b9"
+  },
+  "predictions": {
+    "filename": "predictions.csv",
+    "stage": "evaluation",
+    "sha256": "498212fe1c757badc5d50ca206057c7abf8ec8544bcf9b4f08f56a0822df3e07",
+    "manifest_sha256": "29ae05c85a884a74465eb6b67ebd001f3bfed0823fc6425ab37d34546d7302ac"
+  }
+}

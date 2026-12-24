@@ -1,0 +1,21 @@
+{
+  "feature_month": "2018-03",
+  "label_month": "2018-04",
+  "source_members": 3,
+  "tracker_outcomes": [
+    "shrink",
+    "dissolve"
+  ],
+  "visible_members": [
+    3,
+    2,
+    0
+  ],
+  "internal_edges": [
+    2,
+    1,
+    0
+  ],
+  "mask_rate": 0.3,
+  "mask_seed": 42
+}

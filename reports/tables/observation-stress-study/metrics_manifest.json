@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "stage": "observation-stress-metrics",
+  "artifact_hashes": {
+    "class_scores.csv": "9a21e4b2dbfcdea2ea50f9dfbb1bd9d4fb3de4a1d1f6b67f1807498a4ca7a39f",
+    "comparisons.csv": "9ca00fd50651c57fe7e9a403fde73b69eadb68ed11353f999f30680ee0e22775",
+    "coverage.csv": "330c96c8204a1d4bf1db6c2520149bae3846183b4052690fc3d24aab207d3f0f",
+    "label_transitions.csv": "7dfb868e7e5cadff6b74eb33f71a5d13a77353ff30810fdd2f7ea8303d467bd3",
+    "provenance.json": "042494395a51e7032b56c18ea377bc302b5c428e7c8ef8d7511976be224dd213",
+    "scores.csv": "0d0ed3e0167c168759040e1c1230d61b99c8eac54c8502826b291eaf54e92751"
+  }
+}

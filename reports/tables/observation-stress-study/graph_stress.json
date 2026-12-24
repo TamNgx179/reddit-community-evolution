@@ -1,0 +1,663 @@
+{
+  "scope": "Retrospective stress of operational labels, not social ground truth",
+  "masking": "Destination undirected reply pairs, nested uniform order per label month and seed",
+  "fixed_partition": "Original target assignments restricted to remaining reply endpoints",
+  "reclustered": "Weighted Leiden RBConfiguration at gamma 1 and seed 0",
+  "tracker": {
+    "alpha": 0.5,
+    "beta": 0.5,
+    "dissolve": 0.1
+  },
+  "frozen_support": {
+    "dissolve": 1167,
+    "grow": 19,
+    "merge": 15,
+    "shrink": 25,
+    "split": 39,
+    "stable": 4,
+    "unresolved": 563
+  },
+  "mask_seeds": [
+    42,
+    43,
+    44
+  ],
+  "mask_percents": [
+    15,
+    30
+  ],
+  "label_artifact_sha256": "7729535bd610d59154e849b4893b3dfb274db4001115e5d27219bcef17977a0c",
+  "case_condition_rows": 23816,
+  "months": [
+    {
+      "label_month": "2018-01",
+      "feature_month": "2017-12",
+      "versions": {
+        "igraph": "1.0.0",
+        "leidenalg": "0.12.0"
+      },
+      "source_manifest_sha256": "7b4c5e2fcadc9ee61da4a2ccb7c3bc65335a2fcd924a8b99e7ffb4398d1bb8ca",
+      "target_manifest_sha256": "0de646eb62897c2b8fe164f530d1a762f7f4882556e14b7528edb8cdfa28c5a8",
+      "original_target_edges": 104561,
+      "zero_mask_verified": true,
+      "conditions": [
+        {
+          "mask_rate": 0,
+          "mask_seed": 42,
+          "graph_sha256": "0803a982b4090c5dc1a04f05b66e065de8c6ab15d26f8f11f33988520a53aa96",
+          "removed_edges": 0,
+          "remaining_edges": 104561,
+          "remaining_users": 32625
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 42,
+          "graph_sha256": "5affedf80fbc1a079b79f5fd46e62189dac9917f6afa8275e044766b84809181",
+          "removed_edges": 15684,
+          "remaining_edges": 88877,
+          "remaining_users": 30627
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 42,
+          "graph_sha256": "ce6a3b0068af5165c600baac3d6fcdbaea1161ca69dfc9f72a513f51206d19aa",
+          "removed_edges": 31368,
+          "remaining_edges": 73193,
+          "remaining_users": 28248
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 43,
+          "graph_sha256": "b157d15991e539000c17030f1b59943c1fbabd8d27e6c47e114dae4d64e22c94",
+          "removed_edges": 15684,
+          "remaining_edges": 88877,
+          "remaining_users": 30674
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 43,
+          "graph_sha256": "86120740ecc7509bca65d067e806d14ee83c5654bfcc90c96a769e3a6bca73e0",
+          "removed_edges": 31368,
+          "remaining_edges": 73193,
+          "remaining_users": 28380
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 44,
+          "graph_sha256": "8b0f0ab09b3a0b98a6622f56538e6f00aa75db19c661721b35abe5083b1aafac",
+          "removed_edges": 15684,
+          "remaining_edges": 88877,
+          "remaining_users": 30639
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 44,
+          "graph_sha256": "1fc3a63f79902cd65338c5cfd11a28913ab6fdda69dc6397f1897b6eece4fee6",
+          "removed_edges": 31368,
+          "remaining_edges": 73193,
+          "remaining_users": 28325
+        }
+      ]
+    },
+    {
+      "label_month": "2018-02",
+      "feature_month": "2018-01",
+      "versions": {
+        "igraph": "1.0.0",
+        "leidenalg": "0.12.0"
+      },
+      "source_manifest_sha256": "0de646eb62897c2b8fe164f530d1a762f7f4882556e14b7528edb8cdfa28c5a8",
+      "target_manifest_sha256": "a126bc04f7d1d6dc92ea2c4c8e18ac4858e080618ae115b1ebfeb89e70c2c4d5",
+      "original_target_edges": 105612,
+      "zero_mask_verified": true,
+      "conditions": [
+        {
+          "mask_rate": 0,
+          "mask_seed": 42,
+          "graph_sha256": "98b13299e09b354d7274dcac4de927b9cb7da2a50c003121ad4e36d76332a027",
+          "removed_edges": 0,
+          "remaining_edges": 105612,
+          "remaining_users": 32969
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 42,
+          "graph_sha256": "a2649fbce05d68311712defd2a04e59c35949de31b70cd8e6dbee18379deafc9",
+          "removed_edges": 15841,
+          "remaining_edges": 89771,
+          "remaining_users": 30962
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 42,
+          "graph_sha256": "891ae43fbd7427015872bdd2e5bc3cf6a832e135e420d0b365feebae637f51e5",
+          "removed_edges": 31683,
+          "remaining_edges": 73929,
+          "remaining_users": 28688
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 43,
+          "graph_sha256": "f3262e56eb231c3889e408ac7e08877d846b9d00ca07850afce7f3428462922b",
+          "removed_edges": 15841,
+          "remaining_edges": 89771,
+          "remaining_users": 30962
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 43,
+          "graph_sha256": "f476f31b7fdb8ef79ac69ba23011468c11a6e1cf81eafef37c67f7a4aa019c07",
+          "removed_edges": 31683,
+          "remaining_edges": 73929,
+          "remaining_users": 28522
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 44,
+          "graph_sha256": "e8ea0a50c4c2d085e0eb68fb99925d7bd29c2f8a703af8d73435d6616006b7f6",
+          "removed_edges": 15841,
+          "remaining_edges": 89771,
+          "remaining_users": 30923
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 44,
+          "graph_sha256": "1d610e013e58ca1d18a1d4ed53aa42b690f1501d5e938dd48603162c24b2cee8",
+          "removed_edges": 31683,
+          "remaining_edges": 73929,
+          "remaining_users": 28590
+        }
+      ]
+    },
+    {
+      "label_month": "2018-03",
+      "feature_month": "2018-02",
+      "versions": {
+        "igraph": "1.0.0",
+        "leidenalg": "0.12.0"
+      },
+      "source_manifest_sha256": "a126bc04f7d1d6dc92ea2c4c8e18ac4858e080618ae115b1ebfeb89e70c2c4d5",
+      "target_manifest_sha256": "a21ba42a337dc30cd5654f2212e5c92ed1cc1d5cc87628bf9c927fd11aa312ea",
+      "original_target_edges": 101893,
+      "zero_mask_verified": true,
+      "conditions": [
+        {
+          "mask_rate": 0,
+          "mask_seed": 42,
+          "graph_sha256": "e07794fed7fd0df04f344deea84da6693aaee6d956994d44eeaf447cbed7be82",
+          "removed_edges": 0,
+          "remaining_edges": 101893,
+          "remaining_users": 31254
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 42,
+          "graph_sha256": "5b87d01e09f6f57d69490abd5cf53b9f279f8c0f1735527d79584cdf8e9169c3",
+          "removed_edges": 15283,
+          "remaining_edges": 86610,
+          "remaining_users": 29386
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 42,
+          "graph_sha256": "53caa87d4381b257f89a713ffca42c0451b1c7476b320e7eb7c1c6c38c5caf55",
+          "removed_edges": 30567,
+          "remaining_edges": 71326,
+          "remaining_users": 27122
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 43,
+          "graph_sha256": "07f6dc9ae3311fc9b02a1dbbbc6ff32cf04b3538753a3489eaa143e3183124df",
+          "removed_edges": 15283,
+          "remaining_edges": 86610,
+          "remaining_users": 29355
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 43,
+          "graph_sha256": "19f85e21084c888b6b262345dd21da599c56aec800cfc14aed26080d7bca3d69",
+          "removed_edges": 30567,
+          "remaining_edges": 71326,
+          "remaining_users": 27055
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 44,
+          "graph_sha256": "fd58568635ab10da96d79961d2a3501904ac99a92d46b9be1ee23fe79f50a67b",
+          "removed_edges": 15283,
+          "remaining_edges": 86610,
+          "remaining_users": 29315
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 44,
+          "graph_sha256": "2da3cc676bbef37228880327dfa76999729dec09b45594767eccae09e4db6e1c",
+          "removed_edges": 30567,
+          "remaining_edges": 71326,
+          "remaining_users": 27100
+        }
+      ]
+    },
+    {
+      "label_month": "2018-04",
+      "feature_month": "2018-03",
+      "versions": {
+        "igraph": "1.0.0",
+        "leidenalg": "0.12.0"
+      },
+      "source_manifest_sha256": "a21ba42a337dc30cd5654f2212e5c92ed1cc1d5cc87628bf9c927fd11aa312ea",
+      "target_manifest_sha256": "3d6da9114a12d83257d2f07f58c3fdfdf0ab86f875e169ba7b9026042a3169d6",
+      "original_target_edges": 87622,
+      "zero_mask_verified": true,
+      "conditions": [
+        {
+          "mask_rate": 0,
+          "mask_seed": 42,
+          "graph_sha256": "3920c09a4ebc624f5b2f83c29113fec9c0b151e6b39805d6cb26b023daad3f72",
+          "removed_edges": 0,
+          "remaining_edges": 87622,
+          "remaining_users": 27728
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 42,
+          "graph_sha256": "6ea3230d2a26956c523818af1eb9533d5777caef4706d3e650b8a531a49b85a5",
+          "removed_edges": 13143,
+          "remaining_edges": 74479,
+          "remaining_users": 26054
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 42,
+          "graph_sha256": "37342308f53b4e9b86ac15b17ae77fde46931aa1fd05611e24dbdf1230af349a",
+          "removed_edges": 26286,
+          "remaining_edges": 61336,
+          "remaining_users": 24076
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 43,
+          "graph_sha256": "43b108291741a6f47c5552f6061cc98c300ac769f7104e4f9435411fd03f5d3d",
+          "removed_edges": 13143,
+          "remaining_edges": 74479,
+          "remaining_users": 26022
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 43,
+          "graph_sha256": "f0ed116619e377eb785d4df96df4c56dc672ecf03a31593ad6ee2bc8768a6be9",
+          "removed_edges": 26286,
+          "remaining_edges": 61336,
+          "remaining_users": 24013
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 44,
+          "graph_sha256": "6b335b9a028c977f9541298e3a0250826633a73816bb9832472e94bca95184c8",
+          "removed_edges": 13143,
+          "remaining_edges": 74479,
+          "remaining_users": 26005
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 44,
+          "graph_sha256": "0a9421bddb368ba84255a8bde7c443087ef00ffd2ac7886e00a44abdc9720179",
+          "removed_edges": 26286,
+          "remaining_edges": 61336,
+          "remaining_users": 23991
+        }
+      ]
+    },
+    {
+      "label_month": "2018-05",
+      "feature_month": "2018-04",
+      "versions": {
+        "igraph": "1.0.0",
+        "leidenalg": "0.12.0"
+      },
+      "source_manifest_sha256": "3d6da9114a12d83257d2f07f58c3fdfdf0ab86f875e169ba7b9026042a3169d6",
+      "target_manifest_sha256": "491046ced5f34365181894879e39c1f52e2da71f30850b539aad4970022ade6d",
+      "original_target_edges": 91644,
+      "zero_mask_verified": true,
+      "conditions": [
+        {
+          "mask_rate": 0,
+          "mask_seed": 42,
+          "graph_sha256": "5a2be3152e577bf7719dd421883cfaf15412fc0f044e36584d21082327a69bf2",
+          "removed_edges": 0,
+          "remaining_edges": 91644,
+          "remaining_users": 28037
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 42,
+          "graph_sha256": "b54e82087ba7c4010a197c9c88c1252a3a1ec2d99a927490e2ea34b8bea72434",
+          "removed_edges": 13746,
+          "remaining_edges": 77898,
+          "remaining_users": 26346
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 42,
+          "graph_sha256": "9593f9d63f1fc1241d28977dcf282fefee610e7c8b2b33021d4805bd21a451b0",
+          "removed_edges": 27493,
+          "remaining_edges": 64151,
+          "remaining_users": 24322
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 43,
+          "graph_sha256": "95404af12fc06f55d6afa352f5a7e55cb140de2b46b6a098cdcf134f82d36309",
+          "removed_edges": 13746,
+          "remaining_edges": 77898,
+          "remaining_users": 26382
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 43,
+          "graph_sha256": "7cc3601bd81ae1d1f2a25067f98941645c999a6113867675cba5c1713bfff705",
+          "removed_edges": 27493,
+          "remaining_edges": 64151,
+          "remaining_users": 24405
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 44,
+          "graph_sha256": "59ba5d1526ade2dd77637d6d136d505ec5202c65ea5099e89e15cc685e552999",
+          "removed_edges": 13746,
+          "remaining_edges": 77898,
+          "remaining_users": 26396
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 44,
+          "graph_sha256": "b82920ce343411210a9c1ed2ccb0c1053483c851847712bf3b8be36244f57aa4",
+          "removed_edges": 27493,
+          "remaining_edges": 64151,
+          "remaining_users": 24484
+        }
+      ]
+    },
+    {
+      "label_month": "2018-06",
+      "feature_month": "2018-05",
+      "versions": {
+        "igraph": "1.0.0",
+        "leidenalg": "0.12.0"
+      },
+      "source_manifest_sha256": "491046ced5f34365181894879e39c1f52e2da71f30850b539aad4970022ade6d",
+      "target_manifest_sha256": "a7c7ff39497fbc51fbcb9a758959dae1a2c428a1e55450f2499b4467c0d63224",
+      "original_target_edges": 104516,
+      "zero_mask_verified": true,
+      "conditions": [
+        {
+          "mask_rate": 0,
+          "mask_seed": 42,
+          "graph_sha256": "7197fa02ae49bb0211f10ffb680f67bb9684aa78492cfa56122d17d8c0df7f3e",
+          "removed_edges": 0,
+          "remaining_edges": 104516,
+          "remaining_users": 30614
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 42,
+          "graph_sha256": "bab8d4071d31ac6b7cd091d3877076cb931c7e8a6260b1a6fb5b483db5abaa8e",
+          "removed_edges": 15677,
+          "remaining_edges": 88839,
+          "remaining_users": 28781
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 42,
+          "graph_sha256": "803f9f32a37594e6fc54477cb1198be6d6f36b85f4f76052c8bec53dfef0820f",
+          "removed_edges": 31354,
+          "remaining_edges": 73162,
+          "remaining_users": 26632
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 43,
+          "graph_sha256": "cbdd14344ef4c66a1f60f11ba6f82f97c0ba5ed4f9698b92c8cd8ee373e5cd9e",
+          "removed_edges": 15677,
+          "remaining_edges": 88839,
+          "remaining_users": 28763
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 43,
+          "graph_sha256": "d931d60551d3ed8f04f73ea4097c57cd735483ad3eab78bf605ae2cdd05e09c8",
+          "removed_edges": 31354,
+          "remaining_edges": 73162,
+          "remaining_users": 26651
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 44,
+          "graph_sha256": "a83264082d3b213301c44e9a303dfbe1af3c33aab2ddc28777b2332854ee53a5",
+          "removed_edges": 15677,
+          "remaining_edges": 88839,
+          "remaining_users": 28818
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 44,
+          "graph_sha256": "a4195e3afc0848e7f4e3cb7587d792fcce6735f6c99a6cdeeccb352d9b7b9afe",
+          "removed_edges": 31354,
+          "remaining_edges": 73162,
+          "remaining_users": 26637
+        }
+      ]
+    },
+    {
+      "label_month": "2018-07",
+      "feature_month": "2018-06",
+      "versions": {
+        "igraph": "1.0.0",
+        "leidenalg": "0.12.0"
+      },
+      "source_manifest_sha256": "a7c7ff39497fbc51fbcb9a758959dae1a2c428a1e55450f2499b4467c0d63224",
+      "target_manifest_sha256": "399383e497b8788c39872ad8e9d0dbcd85d08f7f105172a69a367bd74c3c0374",
+      "original_target_edges": 113569,
+      "zero_mask_verified": true,
+      "conditions": [
+        {
+          "mask_rate": 0,
+          "mask_seed": 42,
+          "graph_sha256": "398da377a0d973d6784450f4c751ec59085b110feb2f6129f89b2604acf4283f",
+          "removed_edges": 0,
+          "remaining_edges": 113569,
+          "remaining_users": 34075
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 42,
+          "graph_sha256": "1ebbcaf0a9584455ecbfdcf8655b432e7b4fc93ead80576ac9bc0e0ddf4a634f",
+          "removed_edges": 17035,
+          "remaining_edges": 96534,
+          "remaining_users": 32075
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 42,
+          "graph_sha256": "eb4e0249165b70d21405b3baf1c9d56e8313ae0696ba9985ef1cca18b02277aa",
+          "removed_edges": 34070,
+          "remaining_edges": 79499,
+          "remaining_users": 29599
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 43,
+          "graph_sha256": "2c742f7fb09c4afac41ce9f809a03484cede49da009f83a396b7b8d47eb37b2b",
+          "removed_edges": 17035,
+          "remaining_edges": 96534,
+          "remaining_users": 31986
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 43,
+          "graph_sha256": "9c399d8af47ac306b0fc8547da2b86f04cafa5ca0896a74d23f9bcb3e6fe71cc",
+          "removed_edges": 34070,
+          "remaining_edges": 79499,
+          "remaining_users": 29548
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 44,
+          "graph_sha256": "c598a73430196932f51b32fc743afffb0790241671b2c00fb66e23a9e73f9e83",
+          "removed_edges": 17035,
+          "remaining_edges": 96534,
+          "remaining_users": 32047
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 44,
+          "graph_sha256": "3b09a5783f5ac4d10d2cb91bc58f8152531dc4951925e4e657bae51751b89186",
+          "removed_edges": 34070,
+          "remaining_edges": 79499,
+          "remaining_users": 29530
+        }
+      ]
+    },
+    {
+      "label_month": "2018-08",
+      "feature_month": "2018-07",
+      "versions": {
+        "igraph": "1.0.0",
+        "leidenalg": "0.12.0"
+      },
+      "source_manifest_sha256": "399383e497b8788c39872ad8e9d0dbcd85d08f7f105172a69a367bd74c3c0374",
+      "target_manifest_sha256": "a674532d1df50155790a6dd56c2caa4fb3de2617c63f7e25118910b1d60df74a",
+      "original_target_edges": 99633,
+      "zero_mask_verified": true,
+      "conditions": [
+        {
+          "mask_rate": 0,
+          "mask_seed": 42,
+          "graph_sha256": "b71853d150914fd7023d4982fbcb529cbba29599138952056d0f8501eab76e58",
+          "removed_edges": 0,
+          "remaining_edges": 99633,
+          "remaining_users": 30026
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 42,
+          "graph_sha256": "228e4280aaa3006d403954cee15407bd656909dc48cb69594c7e15dbb3ae2492",
+          "removed_edges": 14944,
+          "remaining_edges": 84689,
+          "remaining_users": 28228
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 42,
+          "graph_sha256": "633645786b95f9b62572becc445eb18cb8e1a49ea8ee942429ca36d7b8684eec",
+          "removed_edges": 29889,
+          "remaining_edges": 69744,
+          "remaining_users": 26119
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 43,
+          "graph_sha256": "cab64017da95e29342e309ebe4e0a2237c08b0ef05f383b810291cb56617829e",
+          "removed_edges": 14944,
+          "remaining_edges": 84689,
+          "remaining_users": 28206
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 43,
+          "graph_sha256": "f5b449453959fb67d63b8beaea222c1c150f3f8accf99f06f0c23ed33b5eed8e",
+          "removed_edges": 29889,
+          "remaining_edges": 69744,
+          "remaining_users": 26087
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 44,
+          "graph_sha256": "6448c5f638af506c746567391420c9fcadf981160199799ea611ba129b49c257",
+          "removed_edges": 14944,
+          "remaining_edges": 84689,
+          "remaining_users": 28209
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 44,
+          "graph_sha256": "3c41a8302553e34b6c81235e273cf3ce58ad11b560513c27ea06acc0ff21c77c",
+          "removed_edges": 29889,
+          "remaining_edges": 69744,
+          "remaining_users": 26092
+        }
+      ]
+    },
+    {
+      "label_month": "2018-09",
+      "feature_month": "2018-08",
+      "versions": {
+        "igraph": "1.0.0",
+        "leidenalg": "0.12.0"
+      },
+      "source_manifest_sha256": "a674532d1df50155790a6dd56c2caa4fb3de2617c63f7e25118910b1d60df74a",
+      "target_manifest_sha256": "8afdb0fdf7d4c277f549237b22866fea9c248233880622ab1890b6a8a08934ba",
+      "original_target_edges": 105790,
+      "zero_mask_verified": true,
+      "conditions": [
+        {
+          "mask_rate": 0,
+          "mask_seed": 42,
+          "graph_sha256": "01b6e37c75932fec5e86d08cc3bf026c4c06a5ab2d81a4a2607b457821153790",
+          "removed_edges": 0,
+          "remaining_edges": 105790,
+          "remaining_users": 30543
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 42,
+          "graph_sha256": "b46740b8f25eac44bc7e1b4fc7e2c738b1f9786d3d814bcf56a3be33c711801a",
+          "removed_edges": 15868,
+          "remaining_edges": 89922,
+          "remaining_users": 28679
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 42,
+          "graph_sha256": "3002bef85cf3f262407ebdfa369a829954b20ce6b9f8180cb38ce96079e9f8c8",
+          "removed_edges": 31737,
+          "remaining_edges": 74053,
+          "remaining_users": 26551
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 43,
+          "graph_sha256": "dde0c08f6bc3086dce51576ca740effc84484fc67bbed4423eca368a51a899e3",
+          "removed_edges": 15868,
+          "remaining_edges": 89922,
+          "remaining_users": 28769
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 43,
+          "graph_sha256": "5c4631daa7424c2bf4b47264efc8e5adf45b9da8e82e66551cd78c60879b4c23",
+          "removed_edges": 31737,
+          "remaining_edges": 74053,
+          "remaining_users": 26619
+        },
+        {
+          "mask_rate": 0.15,
+          "mask_seed": 44,
+          "graph_sha256": "6fb782ba8feb0b834afaa010365b9e8fc3e00855a18cebd720ce7767682d69bc",
+          "removed_edges": 15868,
+          "remaining_edges": 89922,
+          "remaining_users": 28769
+        },
+        {
+          "mask_rate": 0.3,
+          "mask_seed": 44,
+          "graph_sha256": "f93b11bfbf6449728a98b0493f388bcd4769224b4073f7c347657fa9eac25a56",
+          "removed_edges": 31737,
+          "remaining_edges": 74053,
+          "remaining_users": 26627
+        }
+      ]
+    }
+  ]
+}
