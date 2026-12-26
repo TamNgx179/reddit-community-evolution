@@ -48,3 +48,8 @@ data/processed/**/*.sqlite filter=lfs diff=lfs merge=lfs -text
 
 # Keep the sealed reply-edge stress evidence byte-identical across checkouts.
 /reports/tables/observation-stress-study/** -text
+
+# The matched-budget aggregate manifest binds the exact exported bytes.
+/reports/tables/observation-mechanism-study/** -text
+/src/reddit_sna/evaluation/observation_mechanism.py text eol=lf
+/src/reddit_sna/evaluation/observation_mechanism_metrics.py text eol=lf

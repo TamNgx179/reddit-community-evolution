@@ -1,0 +1,39 @@
+{
+  "status": "complete",
+  "stage": "observation-mechanism-analysis",
+  "sources": {
+    "original": {
+      "labels": "7729535bd610d59154e849b4893b3dfb274db4001115e5d27219bcef17977a0c",
+      "predictions": "29ae05c85a884a74465eb6b67ebd001f3bfed0823fc6425ab37d34546d7302ac",
+      "graph": "14f179acce023f0251442e25c5beb8c5bad38a5ee0e76f573b78c591c2eef47e",
+      "cases": "907b1b0c8919fe59f0a2dd17e340384c6e2c3acabd48547b28d6ee9c2dd0ad7a"
+    },
+    "admissions": {
+      "labels": "404f38704744e8a27a92e7d801f82c8f213e86b501d430dd098ce98cb70fc7e3",
+      "predictions": "85f42e9cba74d3424b272c975a2658b356de0a1b036dc4addff5b73ec04cb386",
+      "graph": "78d8fe9cd734a4011a545b74e2bffd91121c03b503c370d065dc8a555bbdcb1f",
+      "cases": "57aaf8216d4ca766ffb6b0459c335978df511977ff26e0bcea733ac9e080b503"
+    }
+  },
+  "analysis_sha256": "b849b4a5773daf42e0861758a89592932e1b809243f865dfd59335e70f2f8245",
+  "protocol_sha256": "d5e45688435677d5e3fc44143bac13fce5e2c67d97b207fb8bd85c69edaeeeb2",
+  "mask_seeds": [
+    42,
+    43,
+    44
+  ],
+  "bootstrap_seed": 2026,
+  "draws": 2000,
+  "block_months": 3,
+  "primary": "reclustered actor minus uniform pp",
+  "artifact_hashes": {
+    "class_scores.csv": "10c1264430f8cadca947da09d3bf6f5128e18cd898d68cd753cee13aa35afee0",
+    "contrasts.csv": "3c8a406cb2162cb185d4ddea1ebc6e1f01019808a6e6d195748049f8f94b9664",
+    "coverage.csv": "0e4b4ce07dbcfd7323cec0f5120c35267e3a484b9140442a780e977bf1b565b3",
+    "exposure.csv": "3143a1a57bdadae4e0019f84c3bacbb36ce0bab7259a2c661fe62b3e0223f432",
+    "paired_contrasts.png": "79d65746070f27f99bafc1e5569fde88c39d1a571c3a896cf0163e0701e57bd4",
+    "paired_months.csv": "23281cd1be32d2fcb02405c3b3eb4310978262bc2f70706f1b1cc964844444d3",
+    "scores.csv": "36b838fb84085b10f80920c4abdebf84c4d7bc6fed74899d6dd00e19afb38507",
+    "transitions.csv": "dc72e7a02ff838fcb3baa745cd6f60241b3d01e94536874c6d661c0a0922e908"
+  }
+}
