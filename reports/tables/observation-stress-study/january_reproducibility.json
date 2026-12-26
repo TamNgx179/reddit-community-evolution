@@ -1,0 +1,33 @@
+{
+  "label_month": "2018-01",
+  "matching_file_hashes": {
+    "seed-44/mask-30/snapshots/2018-01/node_order.csv": "d0858cf7a6af66bbe4b400d7532af2db63196a68c2014b4b9937dbc8a43d06fb",
+    "seed-44/mask-30/snapshots/2018-01/R.csv": "e17837c202ac1f7960caedb8a1264b01eca6d473d7bf8c9998c1a471f16cee04",
+    "seed-44/mask-30/memberships/2018-01/membership-seed0.csv": "1aadd4b24212e0b5e95f28940d69daf496050f0d7ef2b8329c00830e657af470",
+    "seed-44/mask-15/snapshots/2018-01/node_order.csv": "6cc96fabf7f99891725498fe89de80df6033b7912c87b9d1c4834e059568f9f7",
+    "seed-44/mask-15/snapshots/2018-01/R.csv": "4598dfa5c39a8180927a444bf28d1af91ac592a544d5f3e6dc50dfc0b0008bb9",
+    "seed-44/mask-15/memberships/2018-01/membership-seed0.csv": "c765c054391b23e90d9c8045709e52e83c172723e4dda0d5fe206306cd115042",
+    "seed-43/mask-30/snapshots/2018-01/node_order.csv": "bcdc7efcb11d5da5cece334405da2ea3437ff2509a0e76d2cad8a6ff9846ffa0",
+    "seed-43/mask-30/snapshots/2018-01/R.csv": "2ff6e29148ca1ca1c60a94acaea6606d4b88da74b8eb8246063bbdeb6c6079af",
+    "seed-43/mask-30/memberships/2018-01/membership-seed0.csv": "0792549f299be2d7c94d082f461b3ebbb850848ed0aeac8ab0deb6f9cdd1e230",
+    "seed-43/mask-15/snapshots/2018-01/node_order.csv": "37940c35cea5087b266950f534533382655abb621a5c6245bc550bf53c06ca69",
+    "seed-43/mask-15/snapshots/2018-01/R.csv": "19e09599d8987639961836d3191bf256a3c1c6700e5ed2d75e06dbd74efbe73e",
+    "seed-43/mask-15/memberships/2018-01/membership-seed0.csv": "7270be997a02449c9887093a158d5e7a8502b70e063600073bf441220982bd5e",
+    "seed-42/mask-30/snapshots/2018-01/node_order.csv": "1f7381db365cbd7f36e8c83d8a38bc7e72a464c2a2194bcf032476a8473f3984",
+    "seed-42/mask-30/snapshots/2018-01/R.csv": "6842aacc5f3acac1b6cb4b4c6dd4d577963009fef04c87cb807257576960f07b",
+    "seed-42/mask-30/memberships/2018-01/membership-seed0.csv": "202759283bc3cd7c74e45f763c55de88d2f896c66d118b7b0513370d36e58f70",
+    "seed-42/mask-15/snapshots/2018-01/node_order.csv": "b027a57adea6a4f17cea72e0176ddb4c8b6b0d7d0725969bd4dc13d44d013d60",
+    "seed-42/mask-15/snapshots/2018-01/R.csv": "d3a7216e12cc54c614bb9b10680db7f9695f334316adb7604013dccca6c4dd7b",
+    "seed-42/mask-15/memberships/2018-01/membership-seed0.csv": "e3350316814e8737713b7f4c4be598ba8884a094964fe5759a5e7e85b741292f",
+    "seed-42/mask-0/memberships/2018-01/membership-seed0.csv": "4f629dc1afe6d614a20e3d72c353975b3c7c583007042e57198d08fff0c3432f"
+  },
+  "source_manifest_sha256_before_and_after": {
+    "month-2017-12": "7b4c5e2fcadc9ee61da4a2ccb7c3bc65335a2fcd924a8b99e7ffb4398d1bb8ca",
+    "month-2018-01": "0de646eb62897c2b8fe164f530d1a762f7f4882556e14b7528edb8cdfa28c5a8",
+    "evaluation-samples": "7729535bd610d59154e849b4893b3dfb274db4001115e5d27219bcef17977a0c"
+  },
+  "file_reproducibility": "exact",
+  "paired_rows": 2808,
+  "case_rows_identical": true,
+  "case_conditions_sha256": "41ed7b9e8ce8d988981df9b3e712d4f0cb25e99bff3383577ca80e8842f1821e"
+}
